@@ -261,19 +261,32 @@ jobs:
         with:
           gradle-version: '9.8.0'
 
-      - name: Install virtual display
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb
-
-      - name: Launch Minecraft and require recovered-core initialization
-        shell: bash
+      - name: Install software OpenGL, Vulkan and virtual display
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mesa-vulkan-drivers vulkan-tools xvfb xauth libx11-6 libxtst6 libgl1-mesa-dri libglx-mesa0 libasound2t64
+
+      - name: Launch Minecraft on Mesa Lavapipe Vulkan and require recovered-core initialization
+        shell: bash
+        env:
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          SDL_VIDEODRIVER: x11
+        run: |
+          set -euo pipefail
+          test -f "$VK_ICD_FILENAMES"
+          Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset >/tmp/vape-xvfb.log 2>&1 &
+          export DISPLAY=:99
+          sleep 2
+          vulkaninfo --summary
           set +e
-          VAPE421_GUI_SMOKE=1 xvfb-run -a timeout 120s gradle runClient --args="--demo --width 854 --height 480" > runtime-smoke.txt 2>&1
+          VAPE421_GUI_SMOKE=1 timeout 120s gradle runClient --args="--demo --width 854 --height 480" > runtime-smoke.txt 2>&1
           status=$?
           set -e
           cat runtime-smoke.txt
 
           test -f run/logs/latest.log
+          grep -F "Vape active graphics backend: Vulkan" run/logs/latest.log
           grep -F "Vape 4.21 Fabric bootstrap" run/logs/latest.log
           grep -F "Recovered Vape managers initialized (profiles, modules, settings, notifications)." run/logs/latest.log
           grep -F "Recovered Vape core started through Fabric lifecycle." run/logs/latest.log

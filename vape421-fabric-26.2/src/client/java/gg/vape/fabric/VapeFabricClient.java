@@ -11,6 +11,7 @@ import gg.vape.runtime.PlatformServices;
 import gg.vape.runtime.ProjectionServices;
 import gg.vape.runtime.RenderServices;
 import net.fabricmc.api.ClientModInitializer;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
@@ -46,7 +47,10 @@ public final class VapeFabricClient implements ClientModInitializer {
         LevelRenderEvents.END_MAIN.register(FabricRenderBridge::renderLevel);
 
         ClientLifecycleEvents.CLIENT_STARTED.register(
-                client -> RecoveredCoreLauncher.startIfPresent(client, LOGGER));
+                client -> {
+                    LOGGER.info("Vape active graphics backend: {}", RenderSystem.getDevice().getDeviceInfo().backendName());
+                    RecoveredCoreLauncher.startIfPresent(client, LOGGER);
+                });
 
         // CI-only interaction smoke: actually instantiate and open the native
         // Screen on the real 26.2 render thread. Off in ordinary game sessions.
