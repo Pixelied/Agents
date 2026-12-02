@@ -21,3 +21,6 @@ This branch starts from the verified 26.2 full-core build and advances it to Min
 5. Run macOS ARM64 build and Apple Silicon Vulkan runtime testing before calling the port complete.
 
 No 26.3 or Vulkan compatibility is claimed until the corresponding CI and runtime gates pass.
+
+
+The 26.3 CI runtime smoke uses Mesa Lavapipe with an Xvfb display. The workflow discovers the installed `lvp` ICD manifest dynamically and asserts the backend reported by Minecraft is Vulkan; this verifies the native HUD/screen bootstrap, not yet the original GL-dependent world renderer.
