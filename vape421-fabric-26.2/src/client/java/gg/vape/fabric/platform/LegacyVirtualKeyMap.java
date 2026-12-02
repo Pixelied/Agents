@@ -1,99 +1,125 @@
 package gg.vape.fabric.platform;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Arrays;
-import org.lwjgl.glfw.GLFW;
 
-/**
- * Temporary compatibility map for Vape's recovered Win32-style bind values.
- * GLFW/Minecraft remains the source of truth; this exists only at the legacy
- * core boundary and can disappear once bind persistence is migrated.
- */
+/** Converts the recovered client's Win32 virtual-key values to Minecraft 26.3 SDL scancodes. */
 public final class LegacyVirtualKeyMap {
-    private static final int[] GLFW_TO_VIRTUAL_KEY = new int[GLFW.GLFW_KEY_LAST + 1];
-
-    static {
-        Arrays.fill(GLFW_TO_VIRTUAL_KEY, 0);
-        for (int virtualKey = 1; virtualKey <= 255; virtualKey++) {
-            int glfwKey = key(virtualKey);
-            if (glfwKey >= 0 && glfwKey < GLFW_TO_VIRTUAL_KEY.length) {
-                GLFW_TO_VIRTUAL_KEY[glfwKey] = virtualKey;
-            }
-        }
-        // Prefer distinct left/right VK values over generic modifier aliases.
-        GLFW_TO_VIRTUAL_KEY[GLFW.GLFW_KEY_LEFT_SHIFT] = 160;
-        GLFW_TO_VIRTUAL_KEY[GLFW.GLFW_KEY_RIGHT_SHIFT] = 161;
-        GLFW_TO_VIRTUAL_KEY[GLFW.GLFW_KEY_LEFT_CONTROL] = 162;
-        GLFW_TO_VIRTUAL_KEY[GLFW.GLFW_KEY_RIGHT_CONTROL] = 163;
-        GLFW_TO_VIRTUAL_KEY[GLFW.GLFW_KEY_LEFT_ALT] = 164;
-        GLFW_TO_VIRTUAL_KEY[GLFW.GLFW_KEY_RIGHT_ALT] = 165;
-    }
+    private static final int[] SCANCODE_TO_VIRTUAL_KEY = new int[512];
 
     private LegacyVirtualKeyMap() { }
 
-    public static int mouseButton(int vk) {
-        return switch (vk) {
-            case 1 -> GLFW.GLFW_MOUSE_BUTTON_LEFT;
-            case 2 -> GLFW.GLFW_MOUSE_BUTTON_RIGHT;
-            case 4 -> GLFW.GLFW_MOUSE_BUTTON_MIDDLE;
-            case 5 -> GLFW.GLFW_MOUSE_BUTTON_4;
-            case 6 -> GLFW.GLFW_MOUSE_BUTTON_5;
+    public static int mouseButton(int virtualKey) {
+        return switch (virtualKey) {
+            case 1 -> InputConstants.MOUSE_BUTTON_LEFT;
+            case 2 -> InputConstants.MOUSE_BUTTON_RIGHT;
+            case 4 -> InputConstants.MOUSE_BUTTON_MIDDLE;
+            case 5 -> InputConstants.MOUSE_BUTTON_4;
+            case 6 -> InputConstants.MOUSE_BUTTON_5;
+            default -> -1;
+        };
+    }
+
+    public static int virtualMouseButton(int sdlButton) {
+        return switch (sdlButton) {
+            case InputConstants.MOUSE_BUTTON_LEFT -> 0;
+            case InputConstants.MOUSE_BUTTON_RIGHT -> 1;
+            case InputConstants.MOUSE_BUTTON_MIDDLE -> 2;
+            case InputConstants.MOUSE_BUTTON_4 -> 3;
+            case InputConstants.MOUSE_BUTTON_5 -> 4;
             default -> -1;
         };
     }
 
     public static int key(int vk) {
-        if (vk >= '0' && vk <= '9') return vk;
-        if (vk >= 'A' && vk <= 'Z') return vk;
-        if (vk >= 112 && vk <= 135) return GLFW.GLFW_KEY_F1 + (vk - 112);
-        if (vk >= 96 && vk <= 105) return GLFW.GLFW_KEY_KP_0 + (vk - 96);
+        if (vk >= 'A' && vk <= 'Z') return InputConstants.KEY_A + (vk - 'A');
+        if (vk >= '1' && vk <= '9') return InputConstants.KEY_1 + (vk - '1');
+        if (vk == '0') return InputConstants.KEY_0;
+        if (vk >= 112 && vk <= 123) return InputConstants.KEY_F1 + (vk - 112);
+        if (vk >= 124 && vk <= 135) return 104 + (vk - 124); // SDL F13-F24
+        if (vk >= 96 && vk <= 105) {
+            return switch (vk - 96) {
+                case 0 -> InputConstants.KEY_NUMPAD0;
+                case 1 -> InputConstants.KEY_NUMPAD1;
+                case 2 -> InputConstants.KEY_NUMPAD2;
+                case 3 -> InputConstants.KEY_NUMPAD3;
+                case 4 -> InputConstants.KEY_NUMPAD4;
+                case 5 -> InputConstants.KEY_NUMPAD5;
+                case 6 -> InputConstants.KEY_NUMPAD6;
+                case 7 -> InputConstants.KEY_NUMPAD7;
+                case 8 -> InputConstants.KEY_NUMPAD8;
+                default -> InputConstants.KEY_NUMPAD9;
+            };
+        }
         return switch (vk) {
-            case 8 -> GLFW.GLFW_KEY_BACKSPACE;
-            case 9 -> GLFW.GLFW_KEY_TAB;
-            case 13 -> GLFW.GLFW_KEY_ENTER;
-            case 16, 160 -> GLFW.GLFW_KEY_LEFT_SHIFT;
-            case 161 -> GLFW.GLFW_KEY_RIGHT_SHIFT;
-            case 17, 162 -> GLFW.GLFW_KEY_LEFT_CONTROL;
-            case 163 -> GLFW.GLFW_KEY_RIGHT_CONTROL;
-            case 18, 164 -> GLFW.GLFW_KEY_LEFT_ALT;
-            case 165 -> GLFW.GLFW_KEY_RIGHT_ALT;
-            case 19 -> GLFW.GLFW_KEY_PAUSE;
-            case 20 -> GLFW.GLFW_KEY_CAPS_LOCK;
-            case 27 -> GLFW.GLFW_KEY_ESCAPE;
-            case 32 -> GLFW.GLFW_KEY_SPACE;
-            case 33 -> GLFW.GLFW_KEY_PAGE_UP;
-            case 34 -> GLFW.GLFW_KEY_PAGE_DOWN;
-            case 35 -> GLFW.GLFW_KEY_END;
-            case 36 -> GLFW.GLFW_KEY_HOME;
-            case 37 -> GLFW.GLFW_KEY_LEFT;
-            case 38 -> GLFW.GLFW_KEY_UP;
-            case 39 -> GLFW.GLFW_KEY_RIGHT;
-            case 40 -> GLFW.GLFW_KEY_DOWN;
-            case 45 -> GLFW.GLFW_KEY_INSERT;
-            case 46 -> GLFW.GLFW_KEY_DELETE;
-            case 106 -> GLFW.GLFW_KEY_KP_MULTIPLY;
-            case 107 -> GLFW.GLFW_KEY_KP_ADD;
-            case 109 -> GLFW.GLFW_KEY_KP_SUBTRACT;
-            case 110 -> GLFW.GLFW_KEY_KP_DECIMAL;
-            case 111 -> GLFW.GLFW_KEY_KP_DIVIDE;
-            case 144 -> GLFW.GLFW_KEY_NUM_LOCK;
-            case 145 -> GLFW.GLFW_KEY_SCROLL_LOCK;
-            case 186 -> GLFW.GLFW_KEY_SEMICOLON;
-            case 187 -> GLFW.GLFW_KEY_EQUAL;
-            case 188 -> GLFW.GLFW_KEY_COMMA;
-            case 189 -> GLFW.GLFW_KEY_MINUS;
-            case 190 -> GLFW.GLFW_KEY_PERIOD;
-            case 191 -> GLFW.GLFW_KEY_SLASH;
-            case 192 -> GLFW.GLFW_KEY_GRAVE_ACCENT;
-            case 219 -> GLFW.GLFW_KEY_LEFT_BRACKET;
-            case 220 -> GLFW.GLFW_KEY_BACKSLASH;
-            case 221 -> GLFW.GLFW_KEY_RIGHT_BRACKET;
-            case 222 -> GLFW.GLFW_KEY_APOSTROPHE;
-            default -> GLFW.GLFW_KEY_UNKNOWN;
+            case 8 -> InputConstants.KEY_BACKSPACE;
+            case 9 -> InputConstants.KEY_TAB;
+            case 12 -> InputConstants.KEY_NUMPAD5;
+            case 13 -> InputConstants.KEY_RETURN;
+            case 16, 160 -> InputConstants.KEY_LSHIFT;
+            case 161 -> InputConstants.KEY_RSHIFT;
+            case 17, 162 -> InputConstants.KEY_LCONTROL;
+            case 163 -> InputConstants.KEY_RCONTROL;
+            case 18, 164 -> InputConstants.KEY_LALT;
+            case 165 -> InputConstants.KEY_RALT;
+            case 19 -> InputConstants.KEY_PAUSE;
+            case 20 -> InputConstants.KEY_CAPSLOCK;
+            case 27 -> InputConstants.KEY_ESCAPE;
+            case 32 -> InputConstants.KEY_SPACE;
+            case 33 -> InputConstants.KEY_PAGEUP;
+            case 34 -> InputConstants.KEY_PAGEDOWN;
+            case 35 -> InputConstants.KEY_END;
+            case 36 -> InputConstants.KEY_HOME;
+            case 37 -> InputConstants.KEY_LEFT;
+            case 38 -> InputConstants.KEY_UP;
+            case 39 -> InputConstants.KEY_RIGHT;
+            case 40 -> InputConstants.KEY_DOWN;
+            case 44 -> InputConstants.KEY_PRINTSCREEN;
+            case 45 -> InputConstants.KEY_INSERT;
+            case 46 -> InputConstants.KEY_DELETE;
+            case 91 -> InputConstants.KEY_LGUI;
+            case 92 -> InputConstants.KEY_RGUI;
+            case 93 -> 101; // SDL APPLICATION
+            case 106 -> InputConstants.KEY_MULTIPLY;
+            case 107 -> InputConstants.KEY_ADD;
+            case 109 -> 86; // SDL keypad subtract
+            case 110 -> 99; // SDL keypad decimal
+            case 111 -> 84; // SDL keypad divide
+            case 144 -> InputConstants.KEY_NUMLOCK;
+            case 145 -> InputConstants.KEY_SCROLLLOCK;
+            case 186 -> InputConstants.KEY_SEMICOLON;
+            case 187 -> InputConstants.KEY_EQUALS;
+            case 188 -> InputConstants.KEY_COMMA;
+            case 189 -> InputConstants.KEY_MINUS;
+            case 190 -> InputConstants.KEY_PERIOD;
+            case 191 -> InputConstants.KEY_SLASH;
+            case 192 -> InputConstants.KEY_GRAVE;
+            case 219 -> InputConstants.KEY_LBRACKET;
+            case 220 -> InputConstants.KEY_BACKSLASH;
+            case 221 -> InputConstants.KEY_RBRACKET;
+            case 222 -> InputConstants.KEY_APOSTROPHE;
+            case 226 -> 100; // SDL WORLD_1
+            default -> 0;
         };
     }
 
-    public static int virtualKey(int glfwKey) {
-        if (glfwKey < 0 || glfwKey >= GLFW_TO_VIRTUAL_KEY.length) return 0;
-        return GLFW_TO_VIRTUAL_KEY[glfwKey];
+    public static int virtualKey(int scancode) {
+        if (scancode < 0 || scancode >= SCANCODE_TO_VIRTUAL_KEY.length) return 0;
+        return SCANCODE_TO_VIRTUAL_KEY[scancode];
+    }
+
+    static {
+        Arrays.fill(SCANCODE_TO_VIRTUAL_KEY, 0);
+        for (int vk = 1; vk <= 255; vk++) {
+            int scancode = key(vk);
+            if (scancode > 0 && scancode < SCANCODE_TO_VIRTUAL_KEY.length) SCANCODE_TO_VIRTUAL_KEY[scancode] = vk;
+        }
+        // Preserve distinct Win32 left/right modifier codes.
+        SCANCODE_TO_VIRTUAL_KEY[InputConstants.KEY_LSHIFT] = 160;
+        SCANCODE_TO_VIRTUAL_KEY[InputConstants.KEY_RSHIFT] = 161;
+        SCANCODE_TO_VIRTUAL_KEY[InputConstants.KEY_LCONTROL] = 162;
+        SCANCODE_TO_VIRTUAL_KEY[InputConstants.KEY_RCONTROL] = 163;
+        SCANCODE_TO_VIRTUAL_KEY[InputConstants.KEY_LALT] = 164;
+        SCANCODE_TO_VIRTUAL_KEY[InputConstants.KEY_RALT] = 165;
     }
 }

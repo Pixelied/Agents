@@ -8,7 +8,7 @@ import java.net.URI;
 import java.nio.file.Path;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 import org.slf4j.Logger;
 
 public final class FabricPlatformServices extends FileBackedPlatformServices {
@@ -21,8 +21,6 @@ public final class FabricPlatformServices extends FileBackedPlatformServices {
         this.logger = logger;
     }
 
-    private long window() { return Minecraft.getInstance().getWindow().handle(); }
-
     @Override
     public String accessToken() {
         String token = System.getProperty("vape.accessToken");
@@ -33,24 +31,26 @@ public final class FabricPlatformServices extends FileBackedPlatformServices {
     @Override
     public boolean isKeyDown(int legacyVirtualKey) {
         int mouse = LegacyVirtualKeyMap.mouseButton(legacyVirtualKey);
-        if (mouse >= 0) return GLFW.glfwGetMouseButton(window(), mouse) == GLFW.GLFW_PRESS;
-        int key = LegacyVirtualKeyMap.key(legacyVirtualKey);
-        return key != GLFW.GLFW_KEY_UNKNOWN && GLFW.glfwGetKey(window(), key) == GLFW.GLFW_PRESS;
+        if (mouse >= 0) {
+            int mask = 1 << (mouse - 1);
+            return (SDLMouse.SDL_GetMouseState(null, null) & mask) != 0;
+        }
+        int scancode = LegacyVirtualKeyMap.key(legacyVirtualKey);
+        return scancode != 0 && InputConstants.isKeyDown(scancode);
     }
 
     @Override
     public String keyName(long keyMetadata) {
-        int scanCode = (int)((keyMetadata >>> 16) & 0xffffL);
-        String name = GLFW.glfwGetKeyName(GLFW.GLFW_KEY_UNKNOWN, scanCode);
-        return name == null ? "Unknown" : name;
+        int scancode = (int)((keyMetadata >>> 16) & 0xffffL);
+        return InputConstants.Type.KEYBOARD.getOrCreate(scancode).getDisplayName().getString();
     }
 
     @Override
     public void sendMouse(int mode, int message) {
         int button = switch (message) {
-            case 513, 514 -> GLFW.GLFW_MOUSE_BUTTON_LEFT;
-            case 516, 517 -> GLFW.GLFW_MOUSE_BUTTON_RIGHT;
-            case 519, 520 -> GLFW.GLFW_MOUSE_BUTTON_MIDDLE;
+            case 513, 514 -> InputConstants.MOUSE_BUTTON_LEFT;
+            case 516, 517 -> InputConstants.MOUSE_BUTTON_RIGHT;
+            case 519, 520 -> InputConstants.MOUSE_BUTTON_MIDDLE;
             default -> -1;
         };
         if (button < 0) return;
@@ -66,10 +66,10 @@ public final class FabricPlatformServices extends FileBackedPlatformServices {
             case 513, 514, 516, 517, 519, 520 -> { sendMouse(0, message); return true; }
             case 523, 524 -> {
                 int xButton = (int)((firstArgument >>> 16) & 0xffffL);
-                int glfwButton = xButton == 1 ? GLFW.GLFW_MOUSE_BUTTON_4
-                        : xButton == 2 ? GLFW.GLFW_MOUSE_BUTTON_5 : -1;
-                if (glfwButton >= 0) {
-                    dispatchMouseButton(glfwButton, message == 523);
+                int sdlButton = xButton == 1 ? InputConstants.MOUSE_BUTTON_4
+                        : xButton == 2 ? InputConstants.MOUSE_BUTTON_5 : -1;
+                if (sdlButton >= 0) {
+                    dispatchMouseButton(sdlButton, message == 523);
                     return true;
                 }
             }
@@ -79,18 +79,19 @@ public final class FabricPlatformServices extends FileBackedPlatformServices {
     }
 
     private void dispatchKeyboardKey(int legacyVirtualKey, boolean pressed) {
-        int glfwKey = LegacyVirtualKeyMap.key(legacyVirtualKey);
-        if (glfwKey == GLFW.GLFW_KEY_UNKNOWN) return;
-        int scancode = GLFW.glfwGetKeyScancode(glfwKey);
-        FabricInputBridge.onKey(glfwKey, scancode, pressed ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE, 0);
-        InputConstants.Key key = InputConstants.Type.KEYSYM.getOrCreate(glfwKey);
+        int scancode = LegacyVirtualKeyMap.key(legacyVirtualKey);
+        if (scancode == 0) return;
+        int action = pressed ? InputConstants.PRESS : InputConstants.RELEASE;
+        FabricInputBridge.onKey(scancode, 0, action, 0);
+        InputConstants.Key key = InputConstants.Type.KEYBOARD.getOrCreate(scancode);
         KeyMapping.set(key, pressed);
         if (pressed) KeyMapping.click(key);
     }
 
-    private void dispatchMouseButton(int glfwButton, boolean pressed) {
-        FabricInputBridge.onMouseButton(glfwButton, pressed ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE, 0);
-        InputConstants.Key key = InputConstants.Type.MOUSE.getOrCreate(glfwButton);
+    private void dispatchMouseButton(int sdlButton, boolean pressed) {
+        int action = pressed ? InputConstants.PRESS : InputConstants.RELEASE;
+        FabricInputBridge.onMouseButton(sdlButton, action, 0);
+        InputConstants.Key key = InputConstants.Type.MOUSE.getOrCreate(sdlButton);
         KeyMapping.set(key, pressed);
         if (pressed) KeyMapping.click(key);
     }
