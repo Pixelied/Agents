@@ -24,3 +24,5 @@ No 26.3 or Vulkan compatibility is claimed until the corresponding CI and runtim
 
 
 The 26.3 CI runtime smoke uses Mesa Lavapipe with an Xvfb display. The workflow discovers the installed `lvp` ICD manifest dynamically and asserts the backend reported by Minecraft is Vulkan; this verifies the native HUD/screen bootstrap, not yet the original GL-dependent world renderer.
+
+API inspection in the Ubuntu build job prints the exact mapped Minecraft 26.3 RenderPearl, texture, GUI-state and vertex-buffer signatures to CI logs for renderer migration.

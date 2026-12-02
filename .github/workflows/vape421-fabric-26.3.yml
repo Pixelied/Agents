@@ -229,6 +229,35 @@ jobs:
           test -n "$nested_lib"
           echo "Javassist bundled: $nested_lib"
 
+      - name: Inspect mapped Minecraft 26.3 RenderPearl APIs
+        if: matrix.os == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mc_jar="$(find .gradle/loom-cache/minecraftMaven -name 'minecraft-clientOnly-*.jar' -print -quit)"
+          test -n "$mc_jar"
+          echo "Mapped client jar: $mc_jar"
+          for cls in \
+            com.mojang.blaze3d.systems.GpuDevice \
+            com.mojang.renderpearl.api.device.GpuDevice \
+            com.mojang.renderpearl.api.CommandEncoder \
+            com.mojang.renderpearl.api.commands.CommandEncoder \
+            com.mojang.renderpearl.api.textures.GpuTexture \
+            com.mojang.renderpearl.api.textures.GpuTextureView \
+            com.mojang.renderpearl.api.textures.GpuSampler \
+            com.mojang.renderpearl.api.textures.TextureUsage \
+            com.mojang.renderpearl.api.pipeline.RenderPipeline \
+            com.mojang.renderpearl.api.vertex.VertexFormat \
+            com.mojang.renderpearl.api.GpuFormat \
+            net.minecraft.client.renderer.texture.DynamicTexture \
+            net.minecraft.client.renderer.texture.AbstractTexture \
+            net.minecraft.client.gui.GuiGraphicsExtractor \
+            com.mojang.blaze3d.vertex.BufferBuilder \
+            net.minecraft.client.renderer.state.gui.GuiElementRenderState; do
+            echo "--- $cls ---"
+            javap -p -classpath "$mc_jar" "$cls" 2>&1 || true
+          done
+
       - uses: actions/upload-artifact@v7
         with:
           name: vape421-full-${{ matrix.os }}
