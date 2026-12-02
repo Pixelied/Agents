@@ -269,12 +269,15 @@ jobs:
       - name: Launch Minecraft on Mesa Lavapipe Vulkan and require recovered-core initialization
         shell: bash
         env:
-          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
           LIBGL_ALWAYS_SOFTWARE: "1"
           SDL_VIDEODRIVER: x11
         run: |
           set -euo pipefail
-          test -f "$VK_ICD_FILENAMES"
+          echo "Installed Vulkan ICD manifests:"
+          find /usr/share/vulkan/icd.d -maxdepth 1 -type f -print
+          ICD="$(find /usr/share/vulkan/icd.d -maxdepth 1 -type f -iname '*lvp*.json' -print -quit)"
+          test -n "$ICD"
+          export VK_ICD_FILENAMES="$ICD"
           Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset >/tmp/vape-xvfb.log 2>&1 &
           export DISPLAY=:99
           sleep 2
