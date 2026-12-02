@@ -5,8 +5,8 @@ This branch starts from the verified 26.2 full-core build and advances it to Min
 ## Toolchain
 - Minecraft 26.3
 - Fabric Loader 0.20.1
-- Fabric Loom 1.19-SNAPSHOT
-- Gradle 9.6.0
+- Fabric Loom 1.19.7
+- Gradle 9.8.0
 - Fabric API 0.167.0+26.3
 - Java 25
 
