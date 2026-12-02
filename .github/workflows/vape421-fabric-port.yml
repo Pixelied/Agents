@@ -1,8 +1,8 @@
-name: Vape Fabric 26.2 full-core CI
+name: Vape Fabric 26.3 full-core CI
 on:
   push:
     paths:
-      - 'vape421-fabric-26.2/**'
+      - 'vape421-fabric-26.3/**'
       - '.github/workflows/vape421-fabric-port.yml'
   pull_request:
     paths:
@@ -28,7 +28,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
         with:
-          gradle-version: '9.5.1'
+          gradle-version: '9.6.0'
 
       - name: Recover the exact source revision supplied by the user
         shell: bash

@@ -8,4 +8,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'vape421-fabric-26.2'
+rootProject.name = 'vape421-fabric-26.3'

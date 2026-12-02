@@ -107,7 +107,7 @@ processResources {
  */
 tasks.register('coreCompileProbe', JavaCompile) {
     group = 'verification'
-    description = 'Compiles the recovered Vape bootstrap dependency graph against Minecraft 26.2.'
+    description = 'Compiles the recovered Vape bootstrap dependency graph against Minecraft 26.3.'
     dependsOn tasks.named('compileClientJava')
 
     def coreRoot = file(providers.gradleProperty('recoveredCoreDir')
