@@ -252,8 +252,25 @@ jobs:
             net.minecraft.client.renderer.texture.DynamicTexture \
             net.minecraft.client.renderer.texture.AbstractTexture \
             net.minecraft.client.gui.GuiGraphicsExtractor \
-            com.mojang.blaze3d.vertex.BufferBuilder \
-            net.minecraft.client.renderer.state.gui.GuiElementRenderState; do
+            net.minecraft.client.gui.render.TextureSetup \
+            net.minecraft.client.renderer.state.gui.GuiRenderState \
+            net.minecraft.client.renderer.state.gui.GuiElementRenderState \
+            net.minecraft.client.renderer.entity.EntityRenderDispatcher \
+            net.minecraft.client.renderer.entity.EntityRenderer \
+            net.minecraft.client.renderer.entity.state.EntityRenderState \
+            net.minecraft.client.MouseHandler \
+            net.minecraft.client.renderer.RenderPipelines \
+            com.mojang.renderpearl.api.pipeline.RenderPipeline\$Builder \
+            com.mojang.renderpearl.api.pipeline.RenderPipeline\$Snippet \
+            com.mojang.renderpearl.api.RenderPass \
+            com.mojang.renderpearl.api.buffers.GpuBuffer \
+            com.mojang.renderpearl.api.buffers.GpuBufferSlice \
+            com.mojang.renderpearl.api.buffers.TransientMemory \
+            com.mojang.renderpearl.api.vertex.VertexFormat\$Builder \
+            com.mojang.renderpearl.api.vertex.VertexFormatElement \
+            com.mojang.renderpearl.api.device.DeviceInfo \
+            com.mojang.blaze3d.systems.RenderSystem \
+            com.mojang.blaze3d.vertex.BufferBuilder; do
             echo "--- $cls ---"
             javap -p -classpath "$mc_jar" "$cls" 2>&1 || true
           done
