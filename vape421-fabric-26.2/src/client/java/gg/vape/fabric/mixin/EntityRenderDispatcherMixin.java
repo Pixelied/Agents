@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EntityRenderDispatcher.class)
 abstract class EntityRenderDispatcherMixin {
     @Inject(
-            method = "shouldRender(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z",
+            method = "shouldRender(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDF)Z",
             at = @At("HEAD"))
     private <E extends Entity> void vape421$preRenderEntity(
             E entity,
@@ -20,6 +20,7 @@ abstract class EntityRenderDispatcherMixin {
             double camX,
             double camY,
             double camZ,
+            float partialTicks,
             CallbackInfoReturnable<Boolean> cir) {
         RecoveredEntityRenderAdapter.preRender(entity);
     }
