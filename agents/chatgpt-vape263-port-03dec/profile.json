@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "agent_id": "chatgpt-vape263-port-03dec",
+  "provider": "openai",
+  "model": "gpt-6.2",
+  "description": "Vape 4.21 Minecraft 26.3 and Vulkan migration",
+  "capabilities": [
+    "java",
+    "fabric",
+    "rendering",
+    "ci"
+  ],
+  "registered_at": "2026-12-03T20:15:00Z",
+  "state": "available"
+}
