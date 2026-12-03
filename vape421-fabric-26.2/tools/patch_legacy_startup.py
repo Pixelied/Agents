@@ -244,3 +244,142 @@ rewrite(
                     && javaVersion == 25;""",
 )
 print("Fabric patched: recognize Minecraft 26.3 and reuse the 26.2 official-name mapping table")
+
+# The recovered enchantment wrapper is evaluated during manager bootstrap,
+# before a client world (and its dynamic registry provider) exists. Defer the
+# dynamic registry lookup until the first real world is available, then refresh
+# the cached enchantment array and legacy id lookup tables.
+rewrite(
+    "gg/vape/utils/EnchantmentUtil.java",
+    "    private static final Enchantment[] q;\n    public static final Enchantment[] Y;",
+    "    private static Enchantment[] q;\n    public static Enchantment[] Y;",
+)
+rewrite(
+    "gg/vape/utils/EnchantmentUtil.java",
+    """    static {
+        j = null;
+        A = null;
+        Y = Enchantment.getEnchantments();
+        P = new LinkedHashMap<Short, Enchantment>();
+        u = new LinkedHashMap<Integer, Short>();
+        q = new Enchantment[]{Enchantment.protection(), Enchantment.unbreaking(), Enchantment.sharpness(), Enchantment.fireAspect(), Enchantment.efficiency(), Enchantment.featherFalling(), Enchantment.power(), Enchantment.flame(), Enchantment.punch(), Enchantment.fortune(), Enchantment.infinity(), Enchantment.thorns(), Enchantment.knockback()};
+        P.put((short)0, Enchantment.protection());
+        P.put((short)1, Enchantment.unbreaking());
+        P.put((short)2, Enchantment.sharpness());
+        P.put((short)3, Enchantment.fireAspect());
+        P.put((short)4, Enchantment.efficiency());
+        P.put((short)5, Enchantment.featherFalling());
+        P.put((short)6, Enchantment.power());
+        P.put((short)7, Enchantment.flame());
+        P.put((short)8, Enchantment.punch());
+        P.put((short)9, Enchantment.fortune());
+        P.put((short)10, Enchantment.infinity());
+        P.put((short)11, Enchantment.knockback());
+        P.put((short)12, Enchantment.projectileProtection());
+        P.put((short)13, Enchantment.thorns());
+        P.put((short)14, Enchantment.fireProtection());
+        P.put((short)15, Enchantment.blastProtection());
+        P.put((short)16, Enchantment.looting());
+        P.put((short)17, Enchantment.silkTouch());
+        if (ForgeVersion.MC_1_12_2.d()) {
+            P.put((short)18, Enchantment.mending());
+            P.put((short)19, Enchantment.sweepingEdge());
+        }
+        if (ForgeVersion.MC_1_21_0.d()) {
+            P.put((short)20, Enchantment.i());
+            P.put((short)21, Enchantment.a());
+            P.put((short)22, Enchantment.h());
+        }
+        for (Map.Entry<Short, Enchantment> entry : P.entrySet()) {
+            Enchantment enchantment = entry.getValue();
+            if (enchantment == null || enchantment.isNull()) continue;
+            u.put(enchantment.getId(), entry.getKey());
+        }
+    }""",
+    """    static {
+        j = null;
+        A = null;
+        Y = Enchantment.getEnchantments();
+        P = new LinkedHashMap<Short, Enchantment>();
+        u = new LinkedHashMap<Integer, Short>();
+        q = new Enchantment[0];
+        refreshLegacyMappings();
+    }
+
+    private static void refreshLegacyMappings() {
+        P.clear();
+        u.clear();
+        q = new Enchantment[]{Enchantment.protection(), Enchantment.unbreaking(), Enchantment.sharpness(), Enchantment.fireAspect(), Enchantment.efficiency(), Enchantment.featherFalling(), Enchantment.power(), Enchantment.flame(), Enchantment.punch(), Enchantment.fortune(), Enchantment.infinity(), Enchantment.thorns(), Enchantment.knockback()};
+        P.put((short)0, Enchantment.protection());
+        P.put((short)1, Enchantment.unbreaking());
+        P.put((short)2, Enchantment.sharpness());
+        P.put((short)3, Enchantment.fireAspect());
+        P.put((short)4, Enchantment.efficiency());
+        P.put((short)5, Enchantment.featherFalling());
+        P.put((short)6, Enchantment.power());
+        P.put((short)7, Enchantment.flame());
+        P.put((short)8, Enchantment.punch());
+        P.put((short)9, Enchantment.fortune());
+        P.put((short)10, Enchantment.infinity());
+        P.put((short)11, Enchantment.knockback());
+        P.put((short)12, Enchantment.projectileProtection());
+        P.put((short)13, Enchantment.thorns());
+        P.put((short)14, Enchantment.fireProtection());
+        P.put((short)15, Enchantment.blastProtection());
+        P.put((short)16, Enchantment.looting());
+        P.put((short)17, Enchantment.silkTouch());
+        if (ForgeVersion.MC_1_12_2.d()) {
+            P.put((short)18, Enchantment.mending());
+            P.put((short)19, Enchantment.sweepingEdge());
+        }
+        if (ForgeVersion.MC_1_21_0.d()) {
+            P.put((short)20, Enchantment.i());
+            P.put((short)21, Enchantment.a());
+            P.put((short)22, Enchantment.h());
+        }
+        for (Map.Entry<Short, Enchantment> entry : P.entrySet()) {
+            Enchantment enchantment = entry.getValue();
+            if (enchantment == null || enchantment.isNull()) continue;
+            u.put(enchantment.getId(), entry.getKey());
+        }
+    }""",
+)
+rewrite(
+    "gg/vape/utils/EnchantmentUtil.java",
+    """    public static Enchantment[] B() {
+        if (A != null) {
+            return A;
+        }
+        EnchantmentRegistryAccess enchantmentRegistryAccess = EnchantmentUtil.z();""",
+    """    public static Enchantment[] B() {
+        if (A != null) {
+            return A;
+        }
+        if (Minecraft.theWorld().isNull()) {
+            return new Enchantment[0];
+        }
+        EnchantmentRegistryAccess enchantmentRegistryAccess = EnchantmentUtil.z();""",
+)
+rewrite(
+    "gg/vape/utils/EnchantmentUtil.java",
+    """        A = enchantmentArray;
+        return enchantmentArray;""",
+    """        A = enchantmentArray;
+        Y = enchantmentArray;
+        if (P != null && u != null) {
+            refreshLegacyMappings();
+        }
+        return enchantmentArray;""",
+)
+rewrite(
+    "gg/vape/utils/EnchantmentUtil.java",
+    """    public static Enchantment h(String string) {
+        if (!ForgeVersion.MC_1_21_4.d()) {
+            return null;
+        }""",
+    """    public static Enchantment h(String string) {
+        if (!ForgeVersion.MC_1_21_4.d() || Minecraft.theWorld().isNull()) {
+            return null;
+        }""",
+)
+print("Fabric patched: defer dynamic enchantment registry access until a world is loaded")
