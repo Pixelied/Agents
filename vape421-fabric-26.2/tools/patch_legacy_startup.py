@@ -218,3 +218,29 @@ rewrite(
         this.initializationStarted = false;""",
 )
 print("Fabric patched: unavailable online registration does not invoke abandoned GUI")
+
+
+# Minecraft 26.3 retains the unobfuscated official class names used by the
+# 26.2 mapping tables, but its version.json no longer matches the 26.2-only
+# guard. Reuse the 26.2 runtime name table until a distinct 26.3 table is
+# needed; the Fabric API adapters carry the 26.3 signature changes.
+rewrite(
+    "gg/vape/reflect/Vanilla262Mappings.java",
+    ```            return "26.2".equals(getString(version, "id"))
+                    && "26.2".equals(getString(version, "name"))
+                    && getInteger(version, "world_version") == 4903
+                    && getInteger(version, "protocol_version") == 776
+                    && getInteger(version, "java_version") == 25;```,
+    ```            String id = getString(version, "id");
+            String name = getString(version, "name");
+            int javaVersion = getInteger(version, "java_version");
+            if ("26.3".equals(id) && "26.3".equals(name)) {
+                return javaVersion == 25;
+            }
+            return "26.2".equals(id)
+                    && "26.2".equals(name)
+                    && getInteger(version, "world_version") == 4903
+                    && getInteger(version, "protocol_version") == 776
+                    && javaVersion == 25;```,
+)
+print("Fabric patched: recognize Minecraft 26.3 and reuse the 26.2 official-name mapping table")
