@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 
 public final class RecoveredCoreLauncher {
     private static final AtomicBoolean ATTEMPTED = new AtomicBoolean();
+    private static volatile boolean coreStarted;
     private static final String BOOTSTRAP_CLASS = "gg.vape.runtime.VapeBootstrap";
 
     private RecoveredCoreLauncher() { }
@@ -37,6 +38,7 @@ public final class RecoveredCoreLauncher {
             // from initializeManagers(). A returned start() is NOT proof that
             // modules, profiles or the GUI are usable.
             requireInitializedCore(logger);
+            coreStarted = true;
 
             RecoveredInputAdapter.install(logger);
             RecoveredLifecycleAdapter.install(logger);
@@ -62,6 +64,10 @@ public final class RecoveredCoreLauncher {
         } catch (LinkageError missingRuntimeDependency) {
             logger.error("Recovered Vape core is missing a runtime dependency", missingRuntimeDependency);
         }
+    }
+
+    public static boolean isCoreStarted() {
+        return coreStarted;
     }
 
     private static void requireInitializedCore(Logger logger)
