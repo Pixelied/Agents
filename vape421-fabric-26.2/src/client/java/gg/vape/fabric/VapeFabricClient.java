@@ -13,6 +13,7 @@ import gg.vape.runtime.RenderServices;
 import net.fabricmc.api.ClientModInitializer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
@@ -51,6 +52,20 @@ public final class VapeFabricClient implements ClientModInitializer {
                     LOGGER.info("Vape active graphics backend: {}", RenderSystem.getDevice().getDeviceInfo().backendName());
                     RecoveredCoreLauncher.startIfPresent(client, LOGGER);
                 });
+
+        // Minecraft's dynamic enchantment registry is world-scoped. Vape may
+        // initialize in the main menu, so populate the recovered cache once
+        // the first client world has a live registry provider.
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.level != null && RecoveredCoreLauncher.isCoreStarted()) {
+                try {
+                    gg.vape.utils.EnchantmentUtil.B();
+                } catch (Throwable registryNotReadyYet) {
+                    LOGGER.debug("Vape enchantment registry is not ready yet; retrying next tick",
+                            registryNotReadyYet);
+                }
+            }
+        });
 
         // CI-only interaction smoke: actually instantiate and open the native
         // Screen on the real 26.2 render thread. Off in ordinary game sessions.
