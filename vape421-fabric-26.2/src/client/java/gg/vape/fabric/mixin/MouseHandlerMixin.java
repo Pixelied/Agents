@@ -15,8 +15,12 @@ abstract class MouseHandlerMixin {
         if (FabricInputBridge.onMouseButton(info.button(), action, info.modifiers())) ci.cancel();
     }
 
+    // Minecraft 26.3's SDL3 mouse-motion callback includes absolute cursor
+    // coordinates and relative motion deltas. Keep the recovered input model
+    // fed with absolute coordinates; the delta pair is intentionally ignored.
     @Inject(method = "onMove", at = @At("HEAD"))
-    private void vape421$onMove(long handle, double x, double y, CallbackInfo ci) {
+    private void vape421$onMove(
+            long handle, double x, double y, double deltaX, double deltaY, CallbackInfo ci) {
         FabricInputBridge.onMouseMove(x, y);
     }
 
