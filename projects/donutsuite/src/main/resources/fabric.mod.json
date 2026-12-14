@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "donutsuite",
+  "version": "${version}",
+  "name": "Donut Suite",
+  "description": "A standalone client-side DonutSMP utility suite with configurable scanners, alerts and macros.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.donutsuite.DonutSuiteClient"],
+    "modmenu": ["com.donutsuite.integration.DonutSuiteModMenu"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {"modmenu": "*"}
+}
