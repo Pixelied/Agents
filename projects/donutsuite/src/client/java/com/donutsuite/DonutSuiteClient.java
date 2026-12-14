@@ -15,6 +15,8 @@ public final class DonutSuiteClient implements ClientModInitializer {
             Identifier.fromNamespaceAndPath("donutsuite", "main"));
     private static KeyMapping openMenu;
     private static boolean smokeRan;
+    private static int previewTicks;
+    private static boolean settingsShown;
 
     @Override
     public void onInitializeClient() {
@@ -29,7 +31,7 @@ public final class DonutSuiteClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ModuleManager.tick(client);
             if (!smokeRan && "1".equals(System.getenv("DONUTSUITE_CI_SMOKE"))
-                    && client.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen) {
+                    && client.gui.screen() != null && ++previewTicks >= 80) {
                 smokeRan = true;
                 if (ModuleManager.all().size() != 35
                         || ModuleManager.all().stream().map(com.donutsuite.core.Module::id).distinct().count() != 35
@@ -45,6 +47,13 @@ public final class DonutSuiteClient implements ClientModInitializer {
                     throw new IllegalStateException("Donut Suite Mod Menu factory did not open configuration");
                 }
                 System.out.println("[Donut Suite] CI smoke PASS: 35 unique modules, disabled defaults, Mod Menu configuration opened.");
+            }
+            if (smokeRan && !settingsShown && "1".equals(System.getenv("DONUTSUITE_CI_SMOKE"))
+                    && java.nio.file.Files.exists(java.nio.file.Path.of("preview-settings.flag"))) {
+                settingsShown = true;
+                client.gui.setScreen(new com.donutsuite.ui.ModuleSettingsScreen(client.gui.screen(),
+                        ModuleManager.find("ancient_debris_finder")));
+                System.out.println("[Donut Suite] PREVIEW SETTINGS OPEN");
             }
             while (openMenu.consumeClick()) {
                 client.gui.setScreen(new DonutSuiteConfigScreen(client.gui.screen()));
