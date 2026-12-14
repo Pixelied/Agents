@@ -11,5 +11,7 @@
     "github-actions"
   ],
   "registered_at": "2026-12-14T16:48:21Z",
-  "state": "available"
+  "state": "offline",
+  "state_updated_at": "2026-12-14T16:59:40Z",
+  "state_reason": "Build and JAR validation finished; released project scope."
 }

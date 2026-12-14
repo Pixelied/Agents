@@ -1,0 +1,17 @@
+{
+  "project_branch": "project/donutsuite-26-3",
+  "commit": "393f52b84c049470ee6e03ea1e6b512d7ee96d59",
+  "workflow_run_id": 49341299362,
+  "build_job_id": 151837001180,
+  "artifact_id": 16785480878,
+  "jar_sha256": "8a73eb92aa80e3ab06c3bcc52ab5ab529821b42a0675859bf537f7b1acdc082c",
+  "artifact_sha256": "303e427fc79e19a65ef2862040137c656a2d2c67384d9121086827eee5900259",
+  "expires_at": "2027-03-14T16:56:37Z",
+  "build": "passed",
+  "scan_budget_test": "passed",
+  "jar_metadata_test": "passed",
+  "runtime_smoke": "in_progress when last inspected",
+  "runtime_job_id": 151837669956,
+  "server_gameplay_test": "not performed",
+  "workspace_validation": "failed due to four pre-existing insect-project handoffs referring to unregistered agents; no unrelated records changed"
+}
