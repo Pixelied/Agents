@@ -1,0 +1,18 @@
+{
+  "acceptance_criteria": [
+    "Public host compilation and actual GUI startup are tested without proprietary inputs",
+    "Source-composite artifacts are verified privately and labeled distinctly"
+  ],
+  "created_at": "2026-12-14T22:19:19+00:00",
+  "created_by": "astra-donutsuite-port-a61f",
+  "objective": "Update project CI to validate the public host without publishing proprietary original ports or reporting obsolete placeholder parity",
+  "priority": "high",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scopes": [
+    "ci/donutsuite-26-3"
+  ],
+  "status": "open",
+  "task_id": "donutsuite-source-host-ci-20261214",
+  "title": "Validate the standalone source-port host"
+}

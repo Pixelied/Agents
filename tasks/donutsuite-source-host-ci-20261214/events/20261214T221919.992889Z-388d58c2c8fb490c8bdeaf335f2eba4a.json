@@ -1,0 +1,11 @@
+{
+  "agent_id": "astra-donutsuite-port-a61f",
+  "created_at": "2026-12-14T22:19:19+00:00",
+  "data": {},
+  "event_id": "388d58c2c8fb490c8bdeaf335f2eba4a",
+  "message": "Coordination unit suite:35tests pass. Whole-workspace validator retains four pre-existing unrelated unknown handoff-recipient failures in insect tasks; no unrelated records modified. Logical CI scope used because CLI rejects leading-dot scope names.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "donutsuite-source-host-ci-20261214",
+  "type": "verification"
+}

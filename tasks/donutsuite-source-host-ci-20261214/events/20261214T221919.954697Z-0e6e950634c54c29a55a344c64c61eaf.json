@@ -1,0 +1,13 @@
+{
+  "agent_id": "astra-donutsuite-port-a61f",
+  "created_at": "2026-12-14T22:19:19+00:00",
+  "data": {
+    "scope": "ci/donutsuite-26-3"
+  },
+  "event_id": "0e6e950634c54c29a55a344c64c61eaf",
+  "message": "Claimed ci/donutsuite-26-3",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "donutsuite-source-host-ci-20261214",
+  "type": "scope_claimed"
+}
