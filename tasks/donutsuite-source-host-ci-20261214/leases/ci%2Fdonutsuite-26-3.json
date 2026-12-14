@@ -6,8 +6,10 @@
   "intent": "Logical project CI scope maps only to .github/workflows/donutsuite-26-3.yml; replace obsolete40module claims with provider-host verification",
   "owner": "astra-donutsuite-port-a61f",
   "protocol_version": "1.0",
+  "release_reason": "Repository work and final verification recorded; private owner packaging proceeds outside the public repository.",
+  "released_at": "2026-12-14T23:38:25+00:00",
   "schema_version": 1,
   "scope": "ci/donutsuite-26-3",
-  "state": "active",
+  "state": "released",
   "task_id": "donutsuite-source-host-ci-20261214"
 }

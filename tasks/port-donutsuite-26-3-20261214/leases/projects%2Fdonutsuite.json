@@ -6,8 +6,10 @@
   "intent": "Audit full originals, preserve algorithms, migrate privately and validate target runtime; public source only when permitted",
   "owner": "astra-donutsuite-port-a61f",
   "protocol_version": "1.0",
+  "release_reason": "Repository work and final verification recorded; private owner packaging proceeds outside the public repository.",
+  "released_at": "2026-12-14T23:38:25+00:00",
   "schema_version": 1,
   "scope": "projects/donutsuite",
-  "state": "active",
+  "state": "released",
   "task_id": "port-donutsuite-26-3-20261214"
 }

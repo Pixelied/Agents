@@ -1,0 +1,14 @@
+{
+  "agent_id": "astra-donutsuite-port-a61f",
+  "created_at": "2026-12-14T23:38:24+00:00",
+  "data": {
+    "artifact": "artifacts/a61f-source-port-verification.json",
+    "host_commit": "6d4f94c23d105c1875d9446c252b52f5af5b9b72"
+  },
+  "event_id": "6b80746fbb384e8bbd42e0d0d48a2dbb",
+  "message": "Prepared the private original-source composite:73 loaded entries,791 controls, clean Java25 build, controlled world and both-backend GPU tests, actual production-JAR startup and restart persistence. All named priority modules reconciled. Independent host commit6d4f94c2 and three-job GitHub CI passed. Full parity remains explicitly unqualified; proprietary implementations/assets stay private.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "port-donutsuite-26-3-20261214",
+  "type": "verification"
+}

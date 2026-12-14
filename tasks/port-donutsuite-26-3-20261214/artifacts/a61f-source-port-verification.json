@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "agent": "astra-donutsuite-port-a61f",
+  "host_branch": "feat/donutsuite-complete-port-a61f",
+  "host_commit": "6d4f94c23d105c1875d9446c252b52f5af5b9b72",
+  "private_source_published": false,
+  "original_source_rights": "Original and adapted source/assets remain private",
+  "private_jar_sha256": "247d353c46073ffa2e0be9dc231b9b2f03c6450ad78ac766fbc71ef47a37d372",
+  "production_source_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+  "registered_entries": 73,
+  "toggleable_tools": 68,
+  "settings_pages": 5,
+  "registered_controls": 791,
+  "source_owned_controls": 786,
+  "production_java_classes": 2362,
+  "java_class_version": 69,
+  "clean_private_build": "PASS",
+  "production_jar_vulkan_write": "PASS",
+  "production_jar_opengl_restart_read": "PASS",
+  "source_gui_and_render_backends": [
+    "OpenGL",
+    "Vulkan"
+  ],
+  "source_kernel_and_world_evidence": "Private owner delivery; individual scenario coverage recorded without blanket parity claims",
+  "public_host_workflow": {
+    "run_id": 49420212047,
+    "url": "https://github.com/Pixelied/Agents/actions/runs/49420212047",
+    "jobs": "3 of 3 succeeded",
+    "scope": "Independent public host only"
+  },
+  "complete_feature_parity": "NOT CERTIFIED",
+  "remaining_verification": [
+    "Live DonutSMP menu/transaction/plugin acceptance",
+    "Apple Silicon hardware and long-run performance",
+    "Complete positive workflow coverage for every module/setting combination"
+  ],
+  "unavailable_original_services": [
+    "Cooperative builder backend absent from supplied inputs",
+    "Original disabled webhooks remain disabled"
+  ],
+  "coordination_tests": "35 passed",
+  "workspace_validation": "Four pre-existing unknown-recipient errors in unrelated insect handoffs; no unrelated changes",
+  "private_delivery_names": [
+    "DonutSuite-0.3.0-mc26.3.jar",
+    "DonutSuite-0.3.0-private-source.zip",
+    "DonutSuite-0.3.0-verification.zip",
+    "DonutSuite-0.3.0-report.md",
+    "DonutSuite-0.3.0-module-inventory.md",
+    "DonutSuite-0.3.0-feature-parity.json",
+    "DonutSuite-0.3.0-all-settings.csv"
+  ]
+}
