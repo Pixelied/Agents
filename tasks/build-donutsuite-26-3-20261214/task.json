@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "task_id": "build-donutsuite-26-3-20261214",
+  "title": "Build and validate Donut Suite for Fabric 26.3",
+  "objective": "Compile the supplied standalone Donut Suite 26.3 source project with Java 25 and validate the distributable JAR using project-specific CI.",
+  "created_by": "chatgpt-donutsuite-ci-8f4c",
+  "created_at": "2026-12-14T16:48:21Z",
+  "priority": "high",
+  "status": "open",
+  "scopes": [
+    "projects/donutsuite"
+  ],
+  "acceptance_criteria": [
+    "Build the Fabric 26.3 JAR",
+    "Verify jar metadata, classes and Mod Menu entrypoint",
+    "Report actual CI results and unverified runtime behavior"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "task_id": "build-donutsuite-26-3-20261214",
+  "scope": "projects/donutsuite",
+  "owner": "chatgpt-donutsuite-ci-8f4c",
+  "state": "active",
+  "intent": "Stage generated project and build via Actions",
+  "claimed_at": "2026-12-14T16:48:21Z",
+  "heartbeat_at": "2026-12-14T16:48:21Z",
+  "expires_at": "2026-12-14T17:48:21Z",
+  "generation": 1
+}

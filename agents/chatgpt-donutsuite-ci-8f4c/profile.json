@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "agent_id": "chatgpt-donutsuite-ci-8f4c",
+  "provider": "openai",
+  "model": "gpt-6.2",
+  "description": "Donut Suite 26.3 build and CI validation",
+  "capabilities": [
+    "java",
+    "fabric",
+    "github-actions"
+  ],
+  "registered_at": "2026-12-14T16:48:21Z",
+  "state": "available"
+}

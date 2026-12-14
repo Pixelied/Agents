@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "event_id": "8f4c2026121416482100000000000002",
+  "task_id": "build-donutsuite-26-3-20261214",
+  "agent_id": "chatgpt-donutsuite-ci-8f4c",
+  "type": "claimed",
+  "message": "Claimed independent project build scope",
+  "data": {
+    "scope": "projects/donutsuite"
+  },
+  "created_at": "2026-12-14T16:48:21Z"
+}
