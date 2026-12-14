@@ -20,7 +20,9 @@ import java.util.function.Predicate;
  * Bounded, client-side scan of already-loaded block states. It never requests
  * chunks from the server and cannot reveal states hidden by server anti-xray.
  */
-public class BlockScannerModule extends Module {
+public class BlockScannerModule extends Module implements com.donutsuite.render.VisualSource {
+    private final com.donutsuite.render.VisualSettings visuals;
+    private volatile java.util.List<com.donutsuite.render.VisualTarget> visualSnapshot=java.util.List.of();
     private final Predicate<BlockState> matcher;
     private final boolean netherOnly;
     private final Setting.Bool exposedOnly;
@@ -50,11 +52,13 @@ public class BlockScannerModule extends Module {
         this.blocksPerTick = add(new Setting.Int("budget", "Blocks per tick", "Maximum block states checked per client tick, subject to the shared global budget.", 8000, 1000, 16000, 1000));
         this.refreshDelay = add(new Setting.Int("refresh", "Refresh delay", "Ticks to wait after each complete scan.", 40, 0, 400, 20));
         this.exposedOnly = add(new Setting.Bool("exposed_only", "Exposed only", "Only report target blocks adjacent to air. OFF includes buried blocks.", defaultExposedOnly));
+        visuals=new com.donutsuite.render.VisualSettings(this::add,com.donutsuite.render.VisualSettings.colorFor(id),id.contains("ancient_debris"),false);
     }
 
     @Override
     protected void onEnable() {
         hits.clear();
+        visualSnapshot=java.util.List.of();
         scanActive = false;
         ticksUntilScan = 0;
     }
@@ -62,6 +66,7 @@ public class BlockScannerModule extends Module {
     @Override
     protected void onDisable() {
         scanActive = false;
+        hits.clear(); visualSnapshot=java.util.List.of();
     }
 
     public boolean canScan(Minecraft client) {
@@ -71,7 +76,7 @@ public class BlockScannerModule extends Module {
 
     @Override
     public void tick(Minecraft client) {
-        if (client.level == null || client.player == null) return;
+        if (client.level == null || client.player == null) { hits.clear(); visualSnapshot=java.util.List.of(); scanActive=false; return; }
         String dimension = client.level.dimension().toString();
         if (!dimension.equals(lastDimension)) {
             lastDimension = dimension;
@@ -79,7 +84,9 @@ public class BlockScannerModule extends Module {
             scanActive = false;
             ticksUntilScan = 0;
         }
-        if (!canScan(client)) return;
+        if (!canScan(client)) { visualSnapshot=java.util.List.of(); return; }
+        hits.keySet().removeIf(p -> !client.level.hasChunkAt(p) || !matcher.test(client.level.getBlockState(p)) || (exposedOnly.get() && !isExposed(client,p)));
+        publishVisuals();
         if (scanActive && (Math.abs(client.player.blockPosition().getX() - originX) > range.get() / 2
                 || Math.abs(client.player.blockPosition().getZ() - originZ) > range.get() / 2)) {
             scanActive = false;
@@ -129,7 +136,12 @@ public class BlockScannerModule extends Module {
                 // Quiet by default; no repetitive "nothing found" spam.
             }
         }
+        publishVisuals();
     }
+
+    private void publishVisuals(){visualSnapshot=hits.keySet().stream().limit(96).map(p->com.donutsuite.render.VisualTarget.block(p,name())).toList();}
+    @Override public java.util.List<com.donutsuite.render.VisualTarget> visualTargets(){return visualSnapshot;}
+    @Override public com.donutsuite.render.VisualSettings visualSettings(){return visuals;}
 
     private void beginScan(Minecraft client) {
         originX = client.player.blockPosition().getX();

@@ -105,17 +105,14 @@ public final class DonutModules {
                 "Use after teleporting to scan nearby loaded blocks for storage and spawners.",
                 state -> isStorage(state) || state.is(Blocks.SPAWNER), false, 48, false));
 
-        modules.add(new PlayerTrackerModule("deep_player_finder", "Deep Player Finder",
-                "Alerts for other player entities currently tracked by the client, including underground entities when sent by the server.",
-                name -> true));
-        modules.add(new PlayerTrackerModule("staff_list", "Staff Tracker",
-                "Alerts for visible player names containing common staff terms. Server rank formats vary.",
-                name -> name.contains("admin") || name.contains("staff") || name.contains("helper")
-                        || name.contains("moderator") || name.contains("mod") || name.contains("owner")
-                        || name.contains("developer")));
-        modules.add(new TraderFinderModule());
-        modules.add(new ElytraItemFinderModule());
-        modules.add(new VillagerFinderModule());
+        modules.add(new EntityVisualModule("deep_player_finder","Deep Player Finder","Tracks loaded player entities; highlights and labels them.",ModuleCategory.ESP,e->e instanceof net.minecraft.world.entity.player.Player,0xFFAA33,true));
+        modules.add(new EntityVisualModule("staff_list","Staff Tracker","Matches tracked player names with staff terms; not a vanish detector.",ModuleCategory.ESP,e->e instanceof net.minecraft.world.entity.player.Player&&e.getName().getString().toLowerCase(java.util.Locale.ROOT).matches(".*(admin|staff|helper|moderator|owner|developer).*"),0xFF5555,true));
+        modules.add(new EntityVisualModule("trader_finder","Wandering Trader Finder","Tracks wandering traders.",ModuleCategory.ESP,e->e.getType()==net.minecraft.world.entity.EntityTypes.WANDERING_TRADER,0x55D6FF,true));
+        modules.add(new EntityVisualModule("elytra_item_finder","Elytra Finder","Tracks dropped elytra items.",ModuleCategory.ESP,e->e instanceof net.minecraft.world.entity.item.ItemEntity i&&i.getItem().is(net.minecraft.world.item.Items.ELYTRA),0xDD77FF,true));
+        modules.add(new EntityVisualModule("villager_trade_alert","Villager Trade Finder","Tracks villagers and their positions.",ModuleCategory.UTILITY,e->e.getType()==net.minecraft.world.entity.EntityTypes.VILLAGER,0x99DD55,true));
+        modules.add(new EntityVisualModule("player_esp","Player ESP","Configurable player geometry, tracers and labels.",ModuleCategory.ESP,e->e instanceof net.minecraft.world.entity.player.Player,0x55D6FF,false));
+        modules.add(new EntityVisualModule("mob_esp","Mob ESP","Configurable mob geometry and labels.",ModuleCategory.ESP,e->e instanceof net.minecraft.world.entity.Mob,0xFFAA33,false));
+        modules.add(new EntityVisualModule("loot_esp","Loot ESP","Configurable dropped item geometry and labels.",ModuleCategory.ESP,e->e instanceof net.minecraft.world.entity.item.ItemEntity,0x99FF88,false));
         modules.add(new SpawnerProtectModule());
         modules.add(new WorldInfoModule("region_map", "Region / Coordinate Info",
                 "Reports current coordinates, chunk coordinates and dimension every ten seconds.", WorldInfoModule.Kind.REGION));
