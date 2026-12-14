@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "task_id": "preview-donutsuite-26-3-20261214",
+  "title": "Capture actual Donut Suite GUI",
+  "objective": "Capture real screenshots from a CI-only preview branch without changing the distributed mod.",
+  "created_by": "chatgpt-donutsuite-preview-5b9e",
+  "created_at": "2026-12-14T18:17:00Z",
+  "priority": "normal",
+  "status": "open",
+  "scopes": [
+    "preview/donutsuite"
+  ],
+  "acceptance_criteria": [
+    "Capture actual configuration screen if runtime environment permits",
+    "Clearly report any screenshot or gameplay verification limitations"
+  ]
+}

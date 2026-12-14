@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "agent_id": "chatgpt-donutsuite-preview-5b9e",
+  "provider": "openai",
+  "model": "gpt-6.2",
+  "description": "Capture Donut Suite GUI screenshots in isolated CI",
+  "capabilities": [
+    "github-actions",
+    "java",
+    "minecraft-fabric",
+    "testing"
+  ],
+  "registered_at": "2026-12-14T18:17:00Z",
+  "state": "available"
+}
