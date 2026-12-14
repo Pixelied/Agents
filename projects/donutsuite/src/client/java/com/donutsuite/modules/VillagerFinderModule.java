@@ -5,7 +5,8 @@ import com.donutsuite.core.ModuleCategory;
 import com.donutsuite.core.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -28,7 +29,8 @@ public final class VillagerFinderModule extends Module {
         if (client.level == null || client.player == null || cooldown-- > 0) return;
         cooldown = 40;
         var box = client.player.getBoundingBox().inflate(range.get());
-        for (Villager villager : client.level.getEntitiesOfClass(Villager.class, box)) {
+        for (Entity villager : client.level.getEntitiesOfClass(Entity.class, box)) {
+            if (villager.getType() != EntityType.VILLAGER) continue;
             if (reported.add(villager.getUUID().toString())) {
                 client.player.sendSystemMessage(Component.literal("[Donut Suite] Villager at "
                         + villager.blockPosition().getX() + " " + villager.blockPosition().getY() + " "

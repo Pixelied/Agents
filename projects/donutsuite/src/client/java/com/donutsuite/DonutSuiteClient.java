@@ -14,6 +14,7 @@ public final class DonutSuiteClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("donutsuite", "main"));
     private static KeyMapping openMenu;
+    private static boolean smokeRan;
 
     @Override
     public void onInitializeClient() {
@@ -27,6 +28,24 @@ public final class DonutSuiteClient implements ClientModInitializer {
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ModuleManager.tick(client);
+            if (!smokeRan && "1".equals(System.getenv("DONUTSUITE_CI_SMOKE"))
+                    && client.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen) {
+                smokeRan = true;
+                if (ModuleManager.all().size() != 35
+                        || ModuleManager.all().stream().map(com.donutsuite.core.Module::id).distinct().count() != 35
+                        || ModuleManager.all().stream().anyMatch(com.donutsuite.core.Module::enabled)) {
+                    throw new IllegalStateException("Donut Suite registry smoke validation failed");
+                }
+                if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("modmenu")) {
+                    throw new IllegalStateException("Mod Menu is absent from the CI smoke test");
+                }
+                client.gui.setScreen(new com.donutsuite.integration.DonutSuiteModMenu()
+                        .getModConfigScreenFactory().create(client.gui.screen()));
+                if (!(client.gui.screen() instanceof DonutSuiteConfigScreen)) {
+                    throw new IllegalStateException("Donut Suite Mod Menu factory did not open configuration");
+                }
+                System.out.println("[Donut Suite] CI smoke PASS: 35 unique modules, disabled defaults, Mod Menu configuration opened.");
+            }
             while (openMenu.consumeClick()) {
                 client.gui.setScreen(new DonutSuiteConfigScreen(client.gui.screen()));
             }

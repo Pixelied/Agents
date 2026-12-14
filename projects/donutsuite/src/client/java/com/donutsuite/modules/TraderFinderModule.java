@@ -5,7 +5,8 @@ import com.donutsuite.core.ModuleCategory;
 import com.donutsuite.core.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.npc.WanderingTrader;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -28,7 +29,8 @@ public final class TraderFinderModule extends Module {
         if (client.level == null || client.player == null || cooldown-- > 0) return;
         cooldown = 20;
         var box = client.player.getBoundingBox().inflate(range.get());
-        for (WanderingTrader trader : client.level.getEntitiesOfClass(WanderingTrader.class, box)) {
+        for (Entity trader : client.level.getEntitiesOfClass(Entity.class, box)) {
+            if (trader.getType() != EntityType.WANDERING_TRADER) continue;
             String id = trader.getUUID().toString();
             if (reported.add(id)) {
                 client.player.sendSystemMessage(Component.literal("[Donut Suite] Trader at "
