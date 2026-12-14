@@ -8,7 +8,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Keeps full source panels usable when a window cannot fit three columns. */
-final class ModulePanelScreen extends Screen {
+final class ModulePanelScreen extends Screen implements ThemedScreen {
     private final Screen parent;
     private final Module module;
     private SuiteUi.Rect panel;
@@ -18,11 +18,14 @@ final class ModulePanelScreen extends Screen {
         addRenderableWidget(new SuiteUi.Button(new SuiteUi.Rect(width - 86, 14, 70, 24), "Back", false, this::onClose));
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.fill(0, 0, width, height, SuiteUi.BACKDROP);
+        try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, new SuiteUi.Rect(8,8,width-16,height-16), mx, my, dt)) {
+        theme.background();
         SuiteUi.text(g, module.name() + " · Preview", 16, 22, SuiteUi.TEXT);
         if (module.panel() != null) module.panel().extract(g, panel.x(), panel.y(), panel.w(), panel.h(), mx, my, dt);
         else SuiteUi.text(g, "Enable the module's panel setting to show its preview.", 16, 60, SuiteUi.MUTED);
         super.extractRenderState(g, mx, my, dt);
+        theme.foreground();
+        }
     }
     @Override public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
         return super.mouseClicked(event, twice) || module.panel() != null && module.panel().mouseClicked(event, twice);
@@ -36,6 +39,7 @@ final class ModulePanelScreen extends Screen {
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
         return module.panel() != null && module.panel().mouseScrolled(x, y, horizontal, vertical) || super.mouseScrolled(x, y, horizontal, vertical);
     }
+    @Override public void removed() { SuiteUi.removed(); super.removed(); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { Minecraft.getInstance().gui.setScreen(parent); }
 }

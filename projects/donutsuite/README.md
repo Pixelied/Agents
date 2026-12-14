@@ -60,6 +60,12 @@ provider. Dedicated editors handle numbers, colors, ranges, JSON, lists and
 keyboard or mouse binds. Large setting collections scroll and reflow with window
 size; custom source panels can be opened through the same interface.
 
+Providers can supply their original theme effects through the generic `GuiTheme`
+interface. The host and its editor screens share the `ThemedScreen` marker, and
+dynamic palette choices remain connected to the source controls. Native module
+bindings can synchronize both ways, including source actions that reserve a key
+or limit a toggle to particular container screens.
+
 Configuration is saved under `config/donutsuite.json`, with the previous valid
 snapshot in `config/donutsuite.json.bak`. Named presets live in
 `config/donutsuite/presets/`. Unknown metadata is retained so opening a different

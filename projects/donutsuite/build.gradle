@@ -29,6 +29,12 @@ loom {
     if (providers.gradleProperty('donutsuiteClientTests').isPresent()) {
         runs.client.vmArg '-Dfabric.client.gametest'
         runs.client.vmArg '-Dfabric.client.gametest.modid=donutsuite'
+        if (providers.gradleProperty('donutsuiteValidationScenes').isPresent()) {
+            runs.client.vmArg '-Ddonutsuite.validationScenes=' + providers.gradleProperty('donutsuiteValidationScenes').get()
+        }
+        if (providers.gradleProperty('donutsuiteRenderScenes').isPresent()) {
+            runs.client.vmArg '-Ddonutsuite.renderScenarios=' + providers.gradleProperty('donutsuiteRenderScenes').get()
+        }
     }
 }
 
@@ -40,7 +46,8 @@ if (privatePortDir != null) {
     sourceSets.client.java.srcDir(new File(privatePortDir, 'src/main/java'))
     sourceSets.main.resources.srcDir(new File(privatePortDir, 'src/main/resources'))
     if (!providers.gradleProperty('donutsuiteClientTests').isPresent()) {
-        sourceSets.client.java.exclude('com/donutsuite/source/test/**', 'com/donutsuite/ui/SourceGuiInteractionTest.java')
+        sourceSets.client.java.exclude('com/donutsuite/source/test/**', 'com/donutsuite/ui/Source*Test.java')
+        sourceSets.main.resources.exclude('donutsuite-render-tests.mixins.json', 'assets/donutsuite_render_test/**')
     }
 }
 
@@ -64,7 +71,10 @@ dependencies {
 
 processResources {
     inputs.property 'version', project.version
-    inputs.property 'source_mixins', privatePortDir == null ? [] : fileTree(new File(privatePortDir, 'src/main/resources')).matching { include 'donutsuite*.mixins.json' }.files.collect { it.name }.sort()
+    inputs.property 'source_mixins', privatePortDir == null ? [] : fileTree(new File(privatePortDir, 'src/main/resources')).matching {
+        include 'donutsuite*.mixins.json'
+        if (!providers.gradleProperty('donutsuiteClientTests').isPresent()) exclude 'donutsuite-render-tests.mixins.json'
+    }.files.collect { it.name }.sort()
     inputs.property 'artifact_license', privatePortDir == null ? 'MIT' : 'LicenseRef-Private-Source-Composite'
     inputs.property 'client_tests', providers.gradleProperty('donutsuiteClientTests').isPresent()
     inputs.property 'client_test_class', providers.gradleProperty('donutsuiteTestClass').getOrElse('com.donutsuite.ci.HostClientGameTest')

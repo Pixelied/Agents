@@ -11,7 +11,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-final class KeybindCaptureScreen extends Screen {
+final class KeybindCaptureScreen extends Screen implements ThemedScreen {
     private final Screen parent;
     private final String label;
     private final int previous;
@@ -27,13 +27,15 @@ final class KeybindCaptureScreen extends Screen {
         addRenderableWidget(new SuiteUi.Button(new SuiteUi.Rect(box.x() + w / 2 + 4, box.bottom() - 40, (w - 40) / 2, 24), "Cancel", false, this::onClose));
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
-        g.fill(0, 0, width, height, SuiteUi.BACKDROP);
-        SuiteUi.rounded(g, box.x(), box.y(), box.w(), box.h(), SuiteUi.SURFACE);
+        try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, dt)) {
+        theme.background();
         SuiteUi.text(g, "PRESS A KEY OR MOUSE BUTTON", box.x() + 16, box.y() + 18, SuiteUi.ACCENT);
         SuiteUi.text(g, SuiteUi.fit(font, label, box.w() - 32), box.x() + 16, box.y() + 43, SuiteUi.TEXT);
         SuiteUi.text(g, "Current: " + InputBindings.label(previous), box.x() + 16, box.y() + 66, SuiteUi.MUTED);
         SuiteUi.text(g, "Escape cancels. Backspace clears.", box.x() + 16, box.y() + 88, SuiteUi.MUTED);
         super.extractRenderState(g, mx, my, dt);
+        theme.foreground();
+        }
     }
     private void apply(int bind) { write.accept(bind); ModuleManager.saveNow(); onClose(); }
     @Override public boolean keyPressed(KeyEvent event) {
@@ -47,6 +49,7 @@ final class KeybindCaptureScreen extends Screen {
         if (event.button() >= 1 && event.button() <= 8) { apply(InputBindings.mouse(event.button())); return true; }
         return false;
     }
+    @Override public void removed() { SuiteUi.removed(); super.removed(); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { Minecraft.getInstance().gui.setScreen(parent); }
 }

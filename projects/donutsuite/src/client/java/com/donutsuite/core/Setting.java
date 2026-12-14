@@ -128,6 +128,7 @@ public abstract class Setting<T> {
         private final String group;
         private final double min, max, step;
         private final List<String> choices;
+        private Supplier<List<String>> liveChoices;
 
         public Bound(String id, String label, String description, Editor editor, String group,
                      double min, double max, double step, List<String> choices,
@@ -143,7 +144,9 @@ public abstract class Setting<T> {
         @Override public double minimum() { return min; }
         @Override public double maximum() { return max; }
         @Override public double increment() { return step; }
-        @Override public List<String> options() { return choices; }
+        /** Choices that follow their source owner, including season-dependent presets. */
+        public Bound withOptions(Supplier<List<String>> options) { this.liveChoices = options; return this; }
+        @Override public List<String> options() { return liveChoices == null ? choices : List.copyOf(liveChoices.get()); }
         @Override public boolean visible() { return shown == null || shown.get(); }
         @Override public JsonElement get() {
             JsonElement json = read.get();
@@ -160,6 +163,7 @@ public abstract class Setting<T> {
                 case ACTION -> { if (action != null) action.run(); }
                 case BOOLEAN -> set(new JsonPrimitive(!get().getAsBoolean()));
                 case CHOICE -> {
+                    List<String> choices = options();
                     if (!choices.isEmpty()) {
                         int index = choices.indexOf(get().getAsString());
                         set(new JsonPrimitive(choices.get((index + 1) % choices.size())));

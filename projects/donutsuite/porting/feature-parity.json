@@ -7,23 +7,298 @@
   },
   "baseline_commit": "273cfbc6a67493d020742f4f54887f0587dc5929",
   "notes": [
-    "Audited is not ported. Compiled is not behaviorally verified.",
-    "Setting counts are static definitions and can include conditional settings.",
-    "Supporting helper classes are not counted as standalone modules."
+    "Compiled records source inclusion and target compilation, not complete behavioral parity.",
+    "Runtime settings are the exact source objects; hidden and action settings are counted.",
+    "Fixture passes prove only their stated scenarios. Live DonutSMP and Apple Silicon are not claimed.",
+    "The private source revision hashes production sources and assets, excluding development tests.",
+    "Public host CI contains no proprietary source providers."
   ],
   "modules": [
     {
-      "id": "activity-inspector",
-      "display_name": "ActivityInspector",
+      "id": "gooba_freecam",
+      "display_name": "Freecam",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Gooba",
-          "class": "ActivityInspector",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ActivityInspector.java",
-          "sha256": "e28d7ef3337eabebd5d6360438e81e054944554dd0df1061eb4ed01ebddc6273",
-          "lines": 274,
+          "class": "ru.avdeeeeeva.module.impl.misc.Freecam",
+          "path": "ru/avdeeeeeva/module/impl/misc/Freecam.java",
+          "sha256": "9c022f83a2a3dfe3087b70dfbff58f7c79ed4e50fa5587035c3a58470c3e95c7",
+          "lines": 567
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 11,
+        "original_setting_objects": 11,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "e525dd5baa5ccf61055d9e0c8d9dc9cd0dba3a0969e1bef2dceafd9fdc8a16a9"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-advanced-miner-test1.log",
+          "combined-mining-test1.log",
+          "theme-gui-vulkan-test1.log: final full source GUI passed"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_area_dig",
+      "display_name": "Area Dig",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AreaDig",
+          "path": "ru/avdeeeeeva/module/impl/donut/AreaDig.java",
+          "sha256": "57c9d28881ff4aedda5737482a3db8ff896c63ecdfab8602b8a0ed4b0a2f6aba",
+          "lines": 973,
+          "setting_definitions": 15
+        }
+      ],
+      "required_features": [
+        "original layer and pass traversal",
+        "pathfinding and stuck recovery",
+        "rotation and movement arbitration",
+        "tool selection and inventory swaps",
+        "durability repair",
+        "food handling",
+        "fluid and obstacle handling",
+        "safe region boundaries",
+        "leftover cleanup",
+        "all original settings",
+        "selection and path previews",
+        "stop and disconnect input release"
+      ],
+      "runtime": {
+        "setting_objects": 20,
+        "original_setting_objects": 15,
+        "settings_only": false,
+        "category": "MINING",
+        "source_class_sha256": "8aab2f1c625be410543dcc865953fa073606406c171fd188a4941c6c8ffe627b"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-client-world-test1.log",
+          "source-advanced-miner-test1.log",
+          "combined-mining-test1.log",
+          "audit/gooba/ENGINE_PORT_STATUS.md"
+        ],
+        "limitations": [
+          "The server-specific 3×3 drill effect is explicitly emulated by the local server fixture.",
+          "Inventory management includes tool, material, food and XP handling plus full-inventory pause. Automatic chest unloading is not provided by this original engine."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_auto_sell",
+      "display_name": "Auto Sell",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoSell",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoSell.java",
+          "sha256": "df0fa58dff0341ec61b6a7a27256d6431101910321fc34924754789b59cfffd5",
+          "lines": 543,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original menu state machine",
+        "item selection policy",
+        "all original settings",
+        "acknowledged inventory changes"
+      ],
+      "runtime": {
+        "setting_objects": 11,
+        "original_setting_objects": 11,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "3d8609030ba21c25c52844733ffcf41401a9f1f93c995749ed55836f5c906fcb"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/utility-kernel-final.log",
+          "audit/gooba/utility-menu-regression-final.log"
+        ],
+        "limitations": [
+          "Requires the corresponding live server menu/command contract.",
+          "The equipment protection option on Gooba Auto Sell is a deliberate additional safety control."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_auto_spawner_sell",
+      "display_name": "Auto Spawner Sell",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoSpawnerSell",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoSpawnerSell.java",
+          "sha256": "e1eae85a501bde05a7f5d8dfd310b6abe9f4834ee3ddfe56eb55a8aea4bc9ccf",
+          "lines": 293,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "spawner container cycle",
+        "menu recognition",
+        "all original settings",
+        "acknowledged inventory changes"
+      ],
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "b2019af1de41092cb8b8a84cd65f417cb76c937a2eca2b4405a5442e8676ebb6"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/utility-kernel-final.log",
+          "audit/gooba/utility-menu-regression-final.log"
+        ],
+        "limitations": [
+          "Requires the corresponding live server menu/command contract."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_spawner_dropper",
+      "display_name": "Spawner Dropper",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.SpawnerDropper",
+          "path": "ru/avdeeeeeva/module/impl/donut/SpawnerDropper.java",
+          "sha256": "e48cbe3b508c0607cd5f02290b7f8db3d98cf1d173af2639c5837bc5ef290b50",
+          "lines": 237,
+          "setting_definitions": 4
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 4,
+        "original_setting_objects": 4,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "01bc905a349bbe2afd969e98b48fb0c0b3aaa532aa83a300243901f058e4abc6"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/utility-kernel-final.log",
+          "audit/gooba/utility-menu-regression-final.log"
+        ],
+        "limitations": [
+          "Requires the corresponding live server menu/command contract."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_auto_sell_axe",
+      "display_name": "Auto Sell Axe",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoSellAxe",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoSellAxe.java",
+          "sha256": "3feb867b4989e0a363a30f84cf5d0188292cf5279515a65efda76c0219bbdec1",
+          "lines": 66,
+          "setting_definitions": 0
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 0,
+        "original_setting_objects": 0,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "9ac6be2faec23b14e7460390c8dc57ac87359a1ea9c0f34a0f4914ebe538deda"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "combined-mining-test1.log",
+          "audit/gooba/utility-kernel-final.log",
+          "audit/gooba/utility-menu-regression-final.log"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_panic_order",
+      "display_name": "Panic Order",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.PanicOrder",
+          "path": "ru/avdeeeeeva/module/impl/donut/PanicOrder.java",
+          "sha256": "a1bf646c3a70a87af8e4817a4837886f737bbf7706af8c1908756bd9e02a449a",
+          "lines": 290,
           "setting_definitions": 6
         }
       ],
@@ -31,18 +306,381 @@
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 6,
+        "original_setting_objects": 6,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "2a6e89915c14aab2b673f3fccd6c3e5f9188e3edce0fed84c257425d8e1c6ad8"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/utility-kernel-final.log",
+          "audit/gooba/utility-menu-regression-final.log"
+        ],
+        "limitations": [
+          "Requires the corresponding live server menu/command contract."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "amethyst-esp",
-      "display_name": "AmethystEsp",
+      "id": "gooba_auto_rtp",
+      "display_name": "Auto RTP",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Gooba",
-          "class": "AmethystEsp",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AmethystEsp.java",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoRTP",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoRTP.java",
+          "sha256": "b30c2b34fea516a54e88799f076ced82532e6d9c80f97fc3a6ffaff1f426b257",
+          "lines": 84,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "ae95781f1f9faf149f824b31481b1196520aa7c78bc1878f3689da903a9d9ff7"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_auto_tpahere",
+      "display_name": "Auto Tpahere",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoTpahere",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoTpahere.java",
+          "sha256": "ca2eb40c441cbee4bdffb6e1772d4f766a64f9fed9fd47a6c5a233ebdbc5a79b",
+          "lines": 75,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "f43e649c0c2920e303b9f8550605a6e156fbd850c98948dba3abc398209d5d23"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_auto_relog_method",
+      "display_name": "Auto Relog Method",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoRelogMethod",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoRelogMethod.java",
+          "sha256": "da2b6685b0317d071f8ff7f79b11a447c5f71018aa812415d3505ca8e2188e14",
+          "lines": 141,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "b919403977f1b536ad87d6e6e98b916a5f9c1f39b53f05af9ff885345ad179fe"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_home_method",
+      "display_name": "Home Method",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.HomeMethod",
+          "path": "ru/avdeeeeeva/module/impl/donut/HomeMethod.java",
+          "sha256": "e90be58e2f18268205582184bcb57eb95cc1d8106bebd66eb592f366ced5c4dc",
+          "lines": 132,
+          "setting_definitions": 0
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 0,
+        "original_setting_objects": 0,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "6339f99b96ddbc99436509dae49b99f6312ea9de152598c05eaad32a966fa840"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_silent_home_setter",
+      "display_name": "Silent Home Setter",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.SilentHomeSetter",
+          "path": "ru/avdeeeeeva/module/impl/donut/SilentHomeSetter.java",
+          "sha256": "3d3e760b2d355893fd44a13d6adf2fec7edc4e669d6ad5b5d3ef5c9db95f7223",
+          "lines": 97,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 6,
+        "original_setting_objects": 6,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "30abf1b1d0a277cd6dd6432b153ecb8f56f312f9c9ccec7ba7f2bad246204ac8"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_better_trident",
+      "display_name": "Better Trident",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.BetterTrident",
+          "path": "ru/avdeeeeeva/module/impl/donut/BetterTrident.java",
+          "sha256": "64378a4977643b2a06be30d1262068a3a5c57c8b2eacfd3538afb3ee4a5d3a7e",
+          "lines": 44,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "52083dfb23811d72cc424cacb9dc4d18f94fee201a872bd72d86aa54cd46b89d"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_spawner_breaker",
+      "display_name": "Spawner Breaker",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.SpawnerBreaker",
+          "path": "ru/avdeeeeeva/module/impl/donut/SpawnerBreaker.java",
+          "sha256": "cc6ebb15a725b8b0a10ff293b66e9bdac6362ab2cbf12223c429b02252b9954d",
+          "lines": 177,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 2,
+        "original_setting_objects": 2,
+        "settings_only": false,
+        "category": "MINING",
+        "source_class_sha256": "305f89062c6e03f62d948a2bb05b1df17a1e617138c5fcb67d9a6d63a5e2c82d"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_spawner_protect",
+      "display_name": "Spawner Protect",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.SpawnerProtect",
+          "path": "ru/avdeeeeeva/module/impl/donut/SpawnerProtect.java",
+          "sha256": "1f1b22de8f98d1033f4726c63e2299b7e5a62659d8a6745d1843f4ab6ea94ec5",
+          "lines": 609,
+          "setting_definitions": 4
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 4,
+        "original_setting_objects": 4,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "788cfc0bc09fbbff107a4d1c9c5212f4bf0a6fc7defc45c8bc8c83d5e4773bfc"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_tracers",
+      "display_name": "Tracers",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.render.Tracers",
+          "path": "ru/avdeeeeeva/module/impl/render/Tracers.java",
+          "sha256": "dbc268242f326eab2cb7684c62664d993d3ec27fd1b6937a0115267999d100e9",
+          "lines": 28
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": true,
+        "category": "ESP",
+        "source_class_sha256": "7908331de74398e286d5a0682ed061afd2119cf4ae01bbef9803d1d24bdc7e7f"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_amethyst_esp",
+      "display_name": "Amethyst ESP (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AmethystEsp",
+          "path": "ru/avdeeeeeva/module/impl/donut/AmethystEsp.java",
           "sha256": "92ed3580510fa832ddd068a29c6d16d114ff02f7a68e99b506eb053cf2e3e035",
           "lines": 421,
           "setting_definitions": 9
@@ -52,76 +690,523 @@
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 9,
+        "original_setting_objects": 9,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "afe3f3d0573c89696515799f5dace15413d21233409de9f1e1b766656b8221e4"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log",
+          "world-lifecycle-vulkan-test2.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "anchor-hunter",
-      "display_name": "AnchorHunter",
+      "id": "gooba_prime_chunk_finder",
+      "display_name": "Direction Finder (Gooba)",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
-          "client": "Corz",
-          "class": "com.corz.client.categories.bots.AnchorHunter",
-          "path": "com/corz/client/categories/bots/AnchorHunter.java",
-          "sha256": "69620504d7f4a5fd6ee583ab1cd0028c474c9a128bd2800aa98028b148bc9e1e",
-          "lines": 2192,
-          "setting_definitions": 11
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.PrimeChunkFinder",
+          "path": "ru/avdeeeeeva/module/impl/donut/PrimeChunkFinder.java",
+          "sha256": "ab394a5390718975075845c1b4d5300f97afd5083ea48ce990e36232b381f838",
+          "lines": 320,
+          "setting_definitions": 3
         }
       ],
       "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "b5e810067645ce21a66ea91fb255794675141998d165869fcb9f58bbf4a63e2a"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "anti-vanish",
-      "display_name": "AntiVanish",
+      "id": "gooba_bedrock_void_esp",
+      "display_name": "Bedrock Void ESP (Gooba)",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.AntiVanish",
-          "path": "com/corz/client/categories/donutsmp/AntiVanish.java",
-          "sha256": "f324fb9a02793330a5df1d818c3b29e7b5a60b82d2b258b54ef71bd46e91850b",
-          "lines": 526,
-          "setting_definitions": 0
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.BedrockVoidEsp",
+          "path": "ru/avdeeeeeva/module/impl/donut/BedrockVoidEsp.java",
+          "sha256": "e41d47f97c345ab1535ab491326a0272db38b0acaa85a5729d05851ac840f3ba",
+          "lines": 606,
+          "setting_definitions": 7
         }
       ],
       "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 7,
+        "original_setting_objects": 7,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "349072235ae7593a2d9b89f9d05c15996de0746542ef7aa8ab9d667d4e00bd62"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "area-miner",
-      "display_name": "AutoAreaMiner",
+      "id": "gooba_chunk_finder",
+      "display_name": "Chunk Finder (Gooba)",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
-          "client": "Corz",
-          "class": "com.corz.client.categories.bots.AutoAreaMiner",
-          "path": "com/corz/client/categories/bots/AutoAreaMiner.java",
-          "sha256": "6abf6806d53df80e68cb317164430e3dae40172d9001919794b4f05e7f8d5595",
-          "lines": 573,
-          "setting_definitions": 31
-        },
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.ChunkFinder",
+          "path": "ru/avdeeeeeva/module/impl/donut/ChunkFinder.java",
+          "sha256": "be24800593e60cad4904603d63423b8c8565ec4a8ca8dd39dfb6bb8d0d0f4ffe",
+          "lines": 530,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 8,
+        "original_setting_objects": 8,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "bc98e480e9a48497030daaf4024750362c486bec7299635305b3cb645f0d7775"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_sus_chunk_finder",
+      "display_name": "Sus Chunk Finder (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
         {
           "client": "Gooba",
-          "class": "AreaDig",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AreaDig.java",
-          "sha256": "57c9d28881ff4aedda5737482a3db8ff896c63ecdfab8602b8a0ed4b0a2f6aba",
-          "lines": 973,
-          "setting_definitions": 15
-        },
+          "class": "ru.avdeeeeeva.module.impl.donut.SusChunkFinder",
+          "path": "ru/avdeeeeeva/module/impl/donut/SusChunkFinder.java",
+          "sha256": "aeb4576128397c05d2e29782202cd7cb75579d32bd9eb9c5e3ede42b5e671de1",
+          "lines": 1324,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 5,
+        "original_setting_objects": 5,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "767b742e6160253a620b210a5b431ba7a9100a7a73e3d44ef68e417aa2ff6254"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_sus_chunk_v2",
+      "display_name": "Sus Chunk V2 (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
         {
           "client": "Gooba",
-          "class": "AutoAreaDigger",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoAreaDigger.java",
+          "class": "ru.avdeeeeeva.module.impl.donut.SusChunkV2",
+          "path": "ru/avdeeeeeva/module/impl/donut/SusChunkV2.java",
+          "sha256": "79d069f549e238c894256768730df39e4af11ef129c4566d6cbdcd7ea0502188",
+          "lines": 696,
+          "setting_definitions": 14
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 14,
+        "original_setting_objects": 14,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "70ac274315ed5d5e682115d4bd54272c3c35e1dbe3b29f0003e9ee842057451d"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_block_esp",
+      "display_name": "Block ESP (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.render.BlockEsp",
+          "path": "ru/avdeeeeeva/module/impl/render/BlockEsp.java",
+          "sha256": "cda9b6e9e10e1366ded4b4cf1fa72b7f73ff969d72372dd40362665a495bde70",
+          "lines": 357
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 5,
+        "original_setting_objects": 5,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "2c8c84b892d06b2389f08eb51bdee994d997cc6c89192999ca34d3a35396c32d"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log",
+          "world-lifecycle-vulkan-test2.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_tunnel_base_finder",
+      "display_name": "Tunnel Base Finder (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.TunnelBaseFinder",
+          "path": "ru/avdeeeeeva/module/impl/donut/TunnelBaseFinder.java",
+          "sha256": "379660d2636fa1ae41ba3971e03ec32bcfd2543df27cefced7752f73e97b85c9",
+          "lines": 1111,
+          "setting_definitions": 17
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 17,
+        "original_setting_objects": 17,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "a176180b85e8dd56eca209dc29b9419edf8c96d86e998454aed47005a6f8e08e"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "audit/gooba/detectors-kernel-final.log",
+          "world-lifecycle-vulkan-test2.log"
+        ],
+        "limitations": [
+          "Heuristic results depend on server-sent data; they are not guaranteed underground detection.",
+          "Tunnel Base Finder's original webhook helper is disabled in the supplied input."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_activity_inspector",
+      "display_name": "Activity Inspector (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.ActivityInspector",
+          "path": "ru/avdeeeeeva/module/impl/donut/ActivityInspector.java",
+          "sha256": "e28d7ef3337eabebd5d6360438e81e054944554dd0df1061eb4ed01ebddc6273",
+          "lines": 274,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 6,
+        "original_setting_objects": 6,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "c6c87af58a0b68111e480a9eb5d282faae57e5d8fd30295dc9240256c837f2d2"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "scanners-legacy-vulkan-test1.log",
+          "audit/gooba/scanners26-kernel-run.log"
+        ],
+        "limitations": [
+          "Heuristic flags are evidence signals, not proof of a base or hidden player.",
+          "Activity lighting classification used an explicitly controlled server light pattern; the transport and other chunk/light/section observations used actual vanilla packet delivery.",
+          "Seed-based comparisons depend on the selected seed, generator and server data."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_chunk_scanner",
+      "display_name": "Chunk Scanner (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.ChunkScanner",
+          "path": "ru/avdeeeeeva/module/impl/donut/ChunkScanner.java",
+          "sha256": "b6f0ebf488aa38c95cd58d24c2893dd65a6bf0a82579c6d3ffa3a2116c92ab44",
+          "lines": 987,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 8,
+        "original_setting_objects": 8,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "8073cd9ee8e08ea1291a3ac234d84b2fd46ffcfe8c50d051ad6572e4290dd398"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "scanners-legacy-vulkan-test1.log",
+          "audit/gooba/scanners26-kernel-run.log"
+        ],
+        "limitations": [
+          "Heuristic flags are evidence signals, not proof of a base or hidden player.",
+          "Activity lighting classification used an explicitly controlled server light pattern; the transport and other chunk/light/section observations used actual vanilla packet delivery.",
+          "Seed-based comparisons depend on the selected seed, generator and server data."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_motion_scanner",
+      "display_name": "Motion Scanner (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.MotionScanner",
+          "path": "ru/avdeeeeeva/module/impl/donut/MotionScanner.java",
+          "sha256": "f58a47bd6d35007c5eac668e657a663383b0118472aa8c381992feb80cc74232",
+          "lines": 728,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 10,
+        "original_setting_objects": 10,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "c8d6be6130e6f43fc7c6c75e65266966ad15a64f177d2459c7d0d399a5bb2ca9"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "scanners-legacy-vulkan-test1.log",
+          "audit/gooba/scanners26-kernel-run.log"
+        ],
+        "limitations": [
+          "Heuristic flags are evidence signals, not proof of a base or hidden player.",
+          "Activity lighting classification used an explicitly controlled server light pattern; the transport and other chunk/light/section observations used actual vanilla packet delivery.",
+          "Seed-based comparisons depend on the selected seed, generator and server data."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_velocity_detector",
+      "display_name": "Velocity Detector (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.VelocityDetector",
+          "path": "ru/avdeeeeeva/module/impl/donut/VelocityDetector.java",
+          "sha256": "86232546a32afd189e0074bede2ea50a19f1c51c6e781d401d649aba33821b20",
+          "lines": 874,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 8,
+        "original_setting_objects": 8,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "6bfc1058682d90615f5f1942f1527f4df45712388082a01be7b28f0b1cae5a72"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "scanners-legacy-vulkan-test1.log",
+          "audit/gooba/scanners26-kernel-run.log"
+        ],
+        "limitations": [
+          "Heuristic flags are evidence signals, not proof of a base or hidden player.",
+          "Activity lighting classification used an explicitly controlled server light pattern; the transport and other chunk/light/section observations used actual vanilla packet delivery.",
+          "Seed-based comparisons depend on the selected seed, generator and server data."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "gooba_auto_area_digger",
+      "display_name": "Auto Area Digger (Gooba)",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.donut.AutoAreaDigger",
+          "path": "ru/avdeeeeeva/module/impl/donut/AutoAreaDigger.java",
           "sha256": "14bc80b3afd9d93019c92ee13b3d0de6a10ccda6126c9d9b9d441fb8d98d2e0b",
           "lines": 4848,
           "setting_definitions": 12
@@ -141,13 +1226,80 @@
         "selection and path previews",
         "stop and disconnect input release"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 12,
+        "original_setting_objects": 12,
+        "settings_only": false,
+        "category": "MINING",
+        "source_class_sha256": "905453a90c7af1027a35a6479f3ebb0efa231d1e01a60c3225d9b65534cdc042"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "scanners-legacy-vulkan-test1.log",
+          "audit/gooba/MINING_ENGINE_COMPARISON.md"
+        ],
+        "limitations": [
+          "Original constraints: dry area, three-block lane dimensions, minimum Y of -59 and top-floor start.",
+          "The original engine may skip unreachable cells after bounded retries; the positive fixture separately verified every selected cell.",
+          "Crawl/tower/gravel/totem branches are retained but do not each have a positive live scenario.",
+          "Original webhook helpers supplied with the input are disabled."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "auto-auction-flipper",
+      "id": "gooba_shader_esp",
+      "display_name": "Shader ESP",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ru.avdeeeeeva.module.impl.render.ShaderEsp",
+          "path": "ru/avdeeeeeva/module/impl/render/ShaderEsp.java",
+          "sha256": "d4f74658a2a6b431f50a18bfd5e1a9bb812bb4f7e18854a8d7486ffd3b20d5b4",
+          "lines": 161
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 13,
+        "original_setting_objects": 13,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "af3ff5aba29b182d824a58ea1df47b03ef72f1c8aefe9d4e62e17e4c71667d27"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "shaderesp-vulkan-test1.log",
+          "shader-keybinds-opengl-test1.log: shader component passed"
+        ],
+        "limitations": [
+          "Uses the game's actual shared entity outline mask. Externally glowing entities can participate as in the original client."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_auction_flipper",
       "display_name": "AutoAuctionFlipper",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
@@ -165,13 +1317,1149 @@
         "chat receipt handling",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 32,
+        "original_setting_objects": 32,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "d44868cbdddf10d3f32f8124a0b4d65aa323cee01c7b707e63568b3e147f9d2e"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "auto-builder",
-      "display_name": "AutoBuilder",
+      "id": "corz_villager_trade_bot",
+      "display_name": "Auto Villager Trade",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.VillagerTradeBot",
+          "path": "com/corz/client/categories/bots/VillagerTradeBot.java",
+          "sha256": "d85126a5599fe9a6498024779774c4f0e00c4137086ec26519e94d919913a3ad",
+          "lines": 4237,
+          "setting_definitions": 35
+        }
+      ],
+      "required_features": [
+        "villager selection",
+        "trade selection",
+        "material and inventory management",
+        "movement and recovery",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 35,
+        "original_setting_objects": 35,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "c244e6187110282665ebf8b847b988d8b2a6d32965143b63689abf928ac72aa2"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_anti_vanish",
+      "display_name": "AntiVanish",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AntiVanish",
+          "path": "com/corz/client/categories/donutsmp/AntiVanish.java",
+          "sha256": "f324fb9a02793330a5df1d818c3b29e7b5a60b82d2b258b54ef71bd46e91850b",
+          "lines": 526,
+          "setting_definitions": 0
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 0,
+        "original_setting_objects": 0,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "52f87fde520204ece77b6d85d69e3313813ea0d9b1d18d25b590c06b545eb1f9"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_mine",
+      "display_name": "AutoMine",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AutoMine",
+          "path": "com/corz/client/categories/donutsmp/AutoMine.java",
+          "sha256": "6b04660f67742f84db7e968821170f25ffb048d5794f6bf50e427f81ee90dd3a",
+          "lines": 238,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 7,
+        "original_setting_objects": 7,
+        "settings_only": false,
+        "category": "MINING",
+        "source_class_sha256": "e7d24c234ecbb16ae3dc6ec52013a93fd864536e9910848c7c7877cd84fd3a96"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "combined-mining-test1.log"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_sell",
+      "display_name": "AutoSell",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AutoSell",
+          "path": "com/corz/client/categories/donutsmp/AutoSell.java",
+          "sha256": "5fbf64d0a48610cad16ae5f19e3fd971d4706bfe6c0c15ad05d8a4d9445b4b49",
+          "lines": 167,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original menu state machine",
+        "item selection policy",
+        "all original settings",
+        "acknowledged inventory changes"
+      ],
+      "runtime": {
+        "setting_objects": 6,
+        "original_setting_objects": 6,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "0867b3baccf398ff1bff83cede2c751693db932546546d583f15105fe6ba3673"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-validation-opengl-test1.log: economy component passed",
+          "audit/corz/economy-kernel-after.log"
+        ],
+        "limitations": [
+          "Controlled local menus are not current live DonutSMP menus. Requests/confirmations are recorded honestly; no live proceeds or completed sale are claimed."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_sell_chest",
+      "display_name": "Auto Sell Chest",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AutoSellChest",
+          "path": "com/corz/client/categories/donutsmp/AutoSellChest.java",
+          "sha256": "d99e00497ef06d06a1170a314b9b6106e2dd734c18e71b152f440f7ab816c341",
+          "lines": 433,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "chest retrieval state machine",
+        "sale menu cycle",
+        "all original settings",
+        "container identity and acknowledgement"
+      ],
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "94fa278ee8b02848c41821111e5ecfec2ae9b1e2bedf57684c8ecff0d39a909b"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-validation-opengl-test1.log: economy component passed",
+          "audit/corz/economy-kernel-after.log"
+        ],
+        "limitations": [
+          "Controlled local menus are not current live DonutSMP menus. Requests/confirmations are recorded honestly; no live proceeds or completed sale are claimed."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_bloodhound",
+      "display_name": "Bloodhound",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.Bloodhound",
+          "path": "com/corz/client/categories/donutsmp/Bloodhound.java",
+          "sha256": "bde6c2427c5f6c2095688b71c9eeabbbddd9b69f37a7f3211f30c8ef498f0c4e",
+          "lines": 628,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 11,
+        "original_setting_objects": 11,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "488564e21a64679f627528406f4f33ed6a43bc3a00a62f46360f1efd650db3b5"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_bone_dropper",
+      "display_name": "BoneDropper",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.BoneDropper",
+          "path": "com/corz/client/categories/donutsmp/BoneDropper.java",
+          "sha256": "0886d28f22e77eb83bba6d6c9ef5394347f4d1670ba83b256296f1ebce9184e1",
+          "lines": 846,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "db03829067f9d89a1403443183eadf1fec4860fba7cd7c9982d6b35161a95c1e"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "shader-keybinds-opengl-test1.log: keybinds component passed"
+        ],
+        "limitations": [
+          "Server-specific transaction or interaction behavior beyond the named fixture remains untested."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_chunk_finder",
+      "display_name": "ChunkFinder",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.ChunkFinder",
+          "path": "com/corz/client/categories/donutsmp/ChunkFinder.java",
+          "sha256": "1b8cefc793e8536e5b7679101f23e0afb0fce30b4164392c6a6c423530ef7310",
+          "lines": 2184,
+          "setting_definitions": 13
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 13,
+        "original_setting_objects": 13,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "605cb78742e56d9e80a5b4396974f0ed1d05c37f567ce25dea1c6b8073c7a8d9"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_chunk_finder_v2",
+      "display_name": "ChunkFinderV2",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.ChunkFinderV2",
+          "path": "com/corz/client/categories/donutsmp/ChunkFinderV2.java",
+          "sha256": "be7b281bd73ab7ad12f223ea142dd6002c093f462c8deba1efad4e722f37a726",
+          "lines": 1895,
+          "setting_definitions": 13
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 13,
+        "original_setting_objects": 13,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "0951ff43686f24fb06f0c4db056a4811489b2f14b5637b8f329ce86cbc15ab6e"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_deep_player_finder",
+      "display_name": "Deep Player Finder",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.DeepPlayerFinder",
+          "path": "com/corz/client/categories/donutsmp/DeepPlayerFinder.java",
+          "sha256": "237e5335c1d7becfa588ac181940a353da3516b5df72b18bbf982b3fa23cdc51",
+          "lines": 242,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 7,
+        "original_setting_objects": 7,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "1231ebc28cf6f9fbd236d14ed8c56f5e851a6a1337a899043f39ee72cd0ac07d"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_netherite_finder",
+      "display_name": "Netherite Finder",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.NetheriteFinder",
+          "path": "com/corz/client/categories/donutsmp/NetheriteFinder.java",
+          "sha256": "12844edae34291c49b8fdd48e3b37f546e5a6d19d369cb47656675051fe91aa2",
+          "lines": 440,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 5,
+        "original_setting_objects": 5,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "b0423de6ea5eb84ea196e07e7e28be6be821963b0460438b1964690e182e078f"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-validation-opengl-test1.log: debris component passed",
+          "scanners-legacy-vulkan-test1.log: debris component passed"
+        ],
+        "limitations": [
+          "The client can only inspect block data delivered by the server; this does not recover data withheld by server-side filtering."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_region_map",
+      "display_name": "RegionMap",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.RegionMap",
+          "path": "com/corz/client/categories/donutsmp/RegionMap.java",
+          "sha256": "377adfacdd5e58dea591e498a23140235068b3c9c9faf69b08480c485b1751f5",
+          "lines": 583,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 5,
+        "original_setting_objects": 5,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "8c98c67c52e6aefd7cc224431e329d55b5e917ccd74f0557d65702a4887a4ec2"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_relog",
+      "display_name": "Relog Method",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.Relog",
+          "path": "com/corz/client/categories/donutsmp/Relog.java",
+          "sha256": "b84671c90f9dad80641cbc535470bc0a5baaa44470ed1145087fef0e7205974a",
+          "lines": 169,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "b526dd1d7b45602e764537db139f4fbca34b27e43689b3596598dd6f53fe7e1e"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_seed_analyzer",
+      "display_name": "SeedAnalyzer",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SeedAnalyzer",
+          "path": "com/corz/client/categories/donutsmp/SeedAnalyzer.java",
+          "sha256": "d4d6b2b307484780995c33dc417d2ea21e4551f119a9822e1d365fae33415eb4",
+          "lines": 55,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 2,
+        "original_setting_objects": 2,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "92069585178b76b6704df91a7c01c8ddebadadf02d354c2fe453b97c2902ac77"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_silent_home",
+      "display_name": "Silent Home",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SilentHome",
+          "path": "com/corz/client/categories/donutsmp/SilentHome.java",
+          "sha256": "5db6496e67ddb3444e091531c48262b623065b9c09832d7c6b53787ea806c850",
+          "lines": 332,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 3,
+        "original_setting_objects": 3,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "f3988e357059605d52aeb002b9980c67cafe39dfaeb8979be9408d0988a5ac45"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_special_item_buyer",
+      "display_name": "SpecialItemBuyer",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SpecialItemBuyer",
+          "path": "com/corz/client/categories/donutsmp/SpecialItemBuyer.java",
+          "sha256": "e310402c653f5c1e57b018ea2aeb324622d51e911445b7f284457bdef2f26c3d",
+          "lines": 2087,
+          "setting_definitions": 24
+        }
+      ],
+      "required_features": [
+        "item matching",
+        "price limits",
+        "purchase confirmation",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 24,
+        "original_setting_objects": 24,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "7e0c5990dc723ce96c69d03ed3dc8e962e70956919b50838d4ca45e9d9a5c679"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "shader-keybinds-opengl-test1.log: keybinds component passed"
+        ],
+        "limitations": [
+          "Server-specific transaction or interaction behavior beyond the named fixture remains untested."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_staff_list",
+      "display_name": "Staff List",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.StaffList",
+          "path": "com/corz/client/categories/donutsmp/StaffList.java",
+          "sha256": "3a5ddb2dad5c3c4929f4341705d4f83e4ba11962a84633d51d2300422a1484f8",
+          "lines": 432,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 2,
+        "original_setting_objects": 2,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "aaef754f479dd00c943b1598744d18b52c834edcae6c91574bd1562c7425cdde"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_sus_chunk_finder",
+      "display_name": "Sus Chunk Finder",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SusChunkFinder",
+          "path": "com/corz/client/categories/donutsmp/SusChunkFinder.java",
+          "sha256": "be68a16b5e0fd0de8a411664d9a9622ff4beefae3f11d31949f60dcf09eccf09",
+          "lines": 554,
+          "setting_definitions": 13
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 13,
+        "original_setting_objects": 13,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "0a32110c0debf40aea8ac0a1632cf3e2a3199a704a364192225ce4e09d2a2712"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_sus_chunk_finder_v2",
+      "display_name": "SusChunkFinderV2",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SusChunkFinderV2",
+          "path": "com/corz/client/categories/donutsmp/SusChunkFinderV2.java",
+          "sha256": "373c4909487db80a3a46cd647a1eeff641735626b717534054fbe70e1f8d724f",
+          "lines": 577,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 10,
+        "original_setting_objects": 10,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "f7991f549668a6d95812843c00a9fb8bfcfa4b93e64301690b0a0c62ef6879cf"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_wandering_trader_finder",
+      "display_name": "TraderFinder",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.WanderingTraderFinder",
+          "path": "com/corz/client/categories/donutsmp/WanderingTraderFinder.java",
+          "sha256": "8298c22910c9b83369f27e4b96685102ba67ecc5502d277c4094502182158743",
+          "lines": 329,
+          "setting_definitions": 15
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 15,
+        "original_setting_objects": 15,
+        "settings_only": false,
+        "category": "ECONOMY",
+        "source_class_sha256": "d542a23482103631dd58b92aa57d82b78a123aaeb7a2232919927188e3cc7229"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_tool",
+      "display_name": "AutoTool",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.misc.AutoTool",
+          "path": "com/corz/client/categories/misc/AutoTool.java",
+          "sha256": "3e6136ed22e15ae68f0a84e7f1386bbe4b1e02136bb12a319851ab18e0a0a4d9",
+          "lines": 86,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "cfcccc14855e56d89f1fe261ae1864baf54cd357e8c2615894c8eaa61fdf71bd"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "shader-keybinds-opengl-test1.log: keybinds component passed"
+        ],
+        "limitations": [
+          "Server-specific transaction or interaction behavior beyond the named fixture remains untested."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_inventory_cleaner",
+      "display_name": "Inventory Cleaner",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.misc.InventoryCleaner",
+          "path": "com/corz/client/categories/misc/InventoryCleaner.java",
+          "sha256": "78230924a82ed8ce557011f1230575b67ea909d2f685dab73e0efa7e2cd886e5",
+          "lines": 273,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 7,
+        "original_setting_objects": 7,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "b3ca49fe260b3214f70017ce8b008243214f857be32eb88c3a4a6cd9327b2e01"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_block_esp",
+      "display_name": "BlockESP",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.BlockESP",
+          "path": "com/corz/client/categories/visuals/BlockESP.java",
+          "sha256": "aacb3f43a948679e586c8a9af935a6794432e1b5378479c63ce53d1fefbaaf2c",
+          "lines": 249,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 7,
+        "original_setting_objects": 7,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "9c74f9cfd675d8acf6e57584ed9c0c2b27d6bfebda05ddef508d0a57c23e0a23"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_loot_esp",
+      "display_name": "LootESP",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.LootESP",
+          "path": "com/corz/client/categories/visuals/LootESP.java",
+          "sha256": "ab9f5ba5ab493e25f427e26e9fb31be08f52b80f3475d17dcbcaf85c20012d3c",
+          "lines": 412,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 11,
+        "original_setting_objects": 11,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "6969cec773f024c72ca7c3f9f8a5315e2899da6f1b702b06dce4efb66ccf234a"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_mob_esp",
+      "display_name": "Mob ESP",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.MobESP",
+          "path": "com/corz/client/categories/visuals/MobESP.java",
+          "sha256": "64b2abfae5ad2c6d94f4fbbe1ec007149f9f2229af743fb670b7915f54caecf8",
+          "lines": 170,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 2,
+        "original_setting_objects": 2,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "b465132ccd1bb851a545cef8615f07a7d35de1caef397e202ec6a361d587700a"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-render-vulkan-test4.log",
+          "source-validation-opengl-test1.log: render component passed"
+        ],
+        "limitations": [
+          "The player fixture is not an authenticated second client.",
+          "Gooba Shader ESP owns the same entity mask and is coordinated as an alternative to these modules; the two Corz modules can coexist."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_player_esp",
+      "display_name": "PlayerESP",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.PlayerESP",
+          "path": "com/corz/client/categories/visuals/PlayerESP.java",
+          "sha256": "37a929a5536816ee5ce80517ceda2d6fb3bbdee0efd0dd9e6748ea9fe80096ef",
+          "lines": 345,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 8,
+        "original_setting_objects": 8,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "df4035df3a52d91bac37a58d74d4edd3ad47038c8d1f5e35c6de648042f65a38"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-render-vulkan-test4.log",
+          "source-validation-opengl-test1.log: render component passed"
+        ],
+        "limitations": [
+          "The player fixture is not an authenticated second client.",
+          "Gooba Shader ESP owns the same entity mask and is coordinated as an alternative to these modules; the two Corz modules can coexist."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_spawner_finder",
+      "display_name": "Spawner Finder",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.SpawnerFinder",
+          "path": "com/corz/client/categories/visuals/SpawnerFinder.java",
+          "sha256": "af3640119d22a6bc3b513c140698a6d938dda03e9349cb60ad35ee765b891f3b",
+          "lines": 822,
+          "setting_definitions": 25
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 25,
+        "original_setting_objects": 25,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "9aea727bdde05bb012b4d7b81b36cf7c318f55a5d26ee451a2c057dd2d96c4cb"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_storage_esp",
+      "display_name": "StorageESP",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.StorageESP",
+          "path": "com/corz/client/categories/visuals/StorageESP.java",
+          "sha256": "f34d1b3c46b0f7740e5902f77d027951b01fd525a61f05b3aaf64ec53c0cd54f",
+          "lines": 236,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 10,
+        "original_setting_objects": 10,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "ff4c7da2db7d8a795fcea89f78c352d3cdb590fdb5da1c7aaea082a27dbdafa8"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-render-vulkan-test4.log",
+          "source-validation-opengl-test1.log: render component passed"
+        ],
+        "limitations": [
+          "Storage information is limited to server-delivered block and block-entity data."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_builder",
+      "display_name": "Auto Builder",
+      "required": true,
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
@@ -194,13 +2482,138 @@
         "schematic and route previews",
         "world change cleanup"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 149,
+        "original_setting_objects": 149,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "a6a11bf70f10ef7e26c57a65efc42c68e305de209468e92d7635bd4812972e06"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "corz-world-test2.log",
+          "advanced-builder-opengl-test2.log",
+          "source-render-vulkan-test4.log",
+          "source-validation-opengl-test1.log: render component passed",
+          "audit/corz/double-slab-kernel.log",
+          "audit/corz/loader-race-after.log",
+          "builder-ui-advanced-opengl-test3.log",
+          "audit/gooba/builder-ui26-compile2.log",
+          "final-gui-render-vulkan-test1.log: builder_ui and render components passed",
+          "scissor-vulkan-test2.log: original clipping hooks and actual source shader pixels passed"
+        ],
+        "limitations": [
+          "Cooperative/team session settings and client algorithms are retained, but the supplied source has no usable backend/API token or server implementation; cooperative network sessions are unavailable.",
+          "Modern Sponge .schem/.schematic and .litematic parsers are present. Classic numeric-ID MCEdit schematic files are not supported by the supplied parser.",
+          "Auction restocking, large multilevel builds and every specialized block interaction have not all been exercised end to end."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "auto-elytra-finder",
-      "display_name": "AutoElytraFinder",
+      "id": "corz_auto_area_miner",
+      "display_name": "Auto Area Miner",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoAreaMiner",
+          "path": "com/corz/client/categories/bots/AutoAreaMiner.java",
+          "sha256": "6abf6806d53df80e68cb317164430e3dae40172d9001919794b4f05e7f8d5595",
+          "lines": 573,
+          "setting_definitions": 31
+        }
+      ],
+      "required_features": [
+        "original layer and pass traversal",
+        "pathfinding and stuck recovery",
+        "rotation and movement arbitration",
+        "tool selection and inventory swaps",
+        "durability repair",
+        "food handling",
+        "fluid and obstacle handling",
+        "safe region boundaries",
+        "leftover cleanup",
+        "all original settings",
+        "selection and path previews",
+        "stop and disconnect input release"
+      ],
+      "runtime": {
+        "setting_objects": 31,
+        "original_setting_objects": 31,
+        "settings_only": false,
+        "category": "MINING",
+        "source_class_sha256": "3665d6eaafa8125a6626f732c2ff78723132cb995d50222d6dddafdf5d47ee1f"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "corz-world-test2.log",
+          "combined-mining-test1.log",
+          "audit/corz/MINER_INTEGRATION.md"
+        ],
+        "limitations": [
+          "Exact schematic demolition delegation and owner handoff were checked; a complete large schematic demolition job was not run.",
+          "Inventory handling does not imply an automatic loot-storage/unloading system."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_anchor_hunter",
+      "display_name": "Anchor Hunter",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AnchorHunter",
+          "path": "com/corz/client/categories/bots/AnchorHunter.java",
+          "sha256": "69620504d7f4a5fd6ee583ab1cd0028c474c9a128bd2800aa98028b148bc9e1e",
+          "lines": 2192,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 11,
+        "original_setting_objects": 11,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "60bf4b7385884d0a144a10749c4567b13f33528d9f3491bfcb56315a06e027e7"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_auto_elytra_finder",
+      "display_name": "Auto Elytra Finder",
+      "required": true,
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
@@ -215,13 +2628,30 @@
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 9,
+        "original_setting_objects": 9,
+        "settings_only": false,
+        "category": "SCANNERS",
+        "source_class_sha256": "8907de4c2287c1831b53e17e820198fdab771490ec6e84d05ffbae238a0b8519"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "auto-elytra-pilot",
-      "display_name": "AutoElytraPilot",
+      "id": "corz_auto_elytra_pilot",
+      "display_name": "Auto Elytra Pilot",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
@@ -236,318 +2666,75 @@
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 13,
+        "original_setting_objects": 13,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "ba644956ba52deaed48b3cd5c9e834e3a2257098b2f85ceddadd7cef94f900fa"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "auto-mine",
-      "display_name": "AutoMine",
+      "id": "corz_rtp_base_alert",
+      "display_name": "RTP Base Alert",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.AutoMine",
-          "path": "com/corz/client/categories/donutsmp/AutoMine.java",
-          "sha256": "6b04660f67742f84db7e968821170f25ffb048d5794f6bf50e427f81ee90dd3a",
-          "lines": 238,
-          "setting_definitions": 7
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-relog-method",
-      "display_name": "AutoRelogMethod",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "AutoRelogMethod",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoRelogMethod.java",
-          "sha256": "da2b6685b0317d071f8ff7f79b11a447c5f71018aa812415d3505ca8e2188e14",
-          "lines": 141,
-          "setting_definitions": 1
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-rtp",
-      "display_name": "AutoRTP",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "AutoRTP",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoRTP.java",
-          "sha256": "b30c2b34fea516a54e88799f076ced82532e6d9c80f97fc3a6ffaff1f426b257",
-          "lines": 84,
-          "setting_definitions": 3
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-sell",
-      "display_name": "AutoSell",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.AutoSell",
-          "path": "com/corz/client/categories/donutsmp/AutoSell.java",
-          "sha256": "5fbf64d0a48610cad16ae5f19e3fd971d4706bfe6c0c15ad05d8a4d9445b4b49",
-          "lines": 167,
-          "setting_definitions": 6
-        },
-        {
-          "client": "Gooba",
-          "class": "AutoSell",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoSell.java",
-          "sha256": "df0fa58dff0341ec61b6a7a27256d6431101910321fc34924754789b59cfffd5",
-          "lines": 543,
+          "class": "com.corz.client.categories.bots.RtpBaseAlert",
+          "path": "com/corz/client/categories/bots/RtpBaseAlert.java",
+          "sha256": "92938dc66a9375d79bdb4bd4a86507ab7538892b1cfec36b051e21189843b95e",
+          "lines": 362,
           "setting_definitions": 10
         }
       ],
       "required_features": [
-        "original menu state machine",
-        "item selection policy",
-        "all original settings",
-        "acknowledged inventory changes"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-sell-axe",
-      "display_name": "AutoSellAxe",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "AutoSellAxe",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoSellAxe.java",
-          "sha256": "3feb867b4989e0a363a30f84cf5d0188292cf5279515a65efda76c0219bbdec1",
-          "lines": 66,
-          "setting_definitions": 0
-        }
-      ],
-      "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 10,
+        "original_setting_objects": 10,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "6ce3b0c80d37a99d575c955b4e4c807175306fd5b387c72eec44e809612fe33b"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "auto-sell-chest",
-      "display_name": "AutoSellChest",
+      "id": "corz_spawner_protect",
+      "display_name": "SpawnerProtect",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.AutoSellChest",
-          "path": "com/corz/client/categories/donutsmp/AutoSellChest.java",
-          "sha256": "d99e00497ef06d06a1170a314b9b6106e2dd734c18e71b152f440f7ab816c341",
-          "lines": 433,
-          "setting_definitions": 1
-        }
-      ],
-      "required_features": [
-        "chest retrieval state machine",
-        "sale menu cycle",
-        "all original settings",
-        "container identity and acknowledgement"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-spawner-sell",
-      "display_name": "AutoSpawnerSell",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "AutoSpawnerSell",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoSpawnerSell.java",
-          "sha256": "e1eae85a501bde05a7f5d8dfd310b6abe9f4834ee3ddfe56eb55a8aea4bc9ccf",
-          "lines": 293,
-          "setting_definitions": 3
-        }
-      ],
-      "required_features": [
-        "spawner container cycle",
-        "menu recognition",
-        "all original settings",
-        "acknowledged inventory changes"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-tool",
-      "display_name": "AutoTool",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.misc.AutoTool",
-          "path": "com/corz/client/categories/misc/AutoTool.java",
-          "sha256": "3e6136ed22e15ae68f0a84e7f1386bbe4b1e02136bb12a319851ab18e0a0a4d9",
-          "lines": 86,
-          "setting_definitions": 1
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-tpa-here",
-      "display_name": "AutoTpaHere",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.bots.AutoTpaHere",
-          "path": "com/corz/client/categories/bots/AutoTpaHere.java",
-          "sha256": "923fc2afe1a07f3db8a30e9c20d549815acad7aaa77b76831c38424442eb189e",
-          "lines": 403,
-          "setting_definitions": 7
-        },
-        {
-          "client": "Gooba",
-          "class": "AutoTpahere",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoTpahere.java",
-          "sha256": "ca2eb40c441cbee4bdffb6e1772d4f766a64f9fed9fd47a6c5a233ebdbc5a79b",
-          "lines": 75,
-          "setting_definitions": 3
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "auto-villager-trade",
-      "display_name": "VillagerTradeBot",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.bots.VillagerTradeBot",
-          "path": "com/corz/client/categories/bots/VillagerTradeBot.java",
-          "sha256": "d85126a5599fe9a6498024779774c4f0e00c4137086ec26519e94d919913a3ad",
-          "lines": 4237,
-          "setting_definitions": 35
-        }
-      ],
-      "required_features": [
-        "villager selection",
-        "trade selection",
-        "material and inventory management",
-        "movement and recovery",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "bedrock-void-esp",
-      "display_name": "BedrockVoidEsp",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "BedrockVoidEsp",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/BedrockVoidEsp.java",
-          "sha256": "e41d47f97c345ab1535ab491326a0272db38b0acaa85a5729d05851ac840f3ba",
-          "lines": 606,
-          "setting_definitions": 7
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "better-trident",
-      "display_name": "BetterTrident",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "BetterTrident",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/BetterTrident.java",
-          "sha256": "64378a4977643b2a06be30d1262068a3a5c57c8b2eacfd3538afb3ee4a5d3a7e",
-          "lines": 44,
-          "setting_definitions": 3
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "block-esp",
-      "display_name": "BlockESP",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.visuals.BlockESP",
-          "path": "com/corz/client/categories/visuals/BlockESP.java",
-          "sha256": "aacb3f43a948679e586c8a9af935a6794432e1b5378479c63ce53d1fefbaaf2c",
-          "lines": 249,
-          "setting_definitions": 7
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "bloodhound",
-      "display_name": "Bloodhound",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.Bloodhound",
-          "path": "com/corz/client/categories/donutsmp/Bloodhound.java",
-          "sha256": "bde6c2427c5f6c2095688b71c9eeabbbddd9b69f37a7f3211f30c8ef498f0c4e",
-          "lines": 628,
+          "class": "com.corz.client.categories.bots.SpawnerProtect",
+          "path": "com/corz/client/categories/bots/SpawnerProtect.java",
+          "sha256": "e9adca426bee02763351b607e680a58891b60b2584048babd4e3df0d3ffd4a3e",
+          "lines": 559,
           "setting_definitions": 11
         }
       ],
@@ -555,99 +2742,306 @@
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 11,
+        "original_setting_objects": 11,
+        "settings_only": false,
+        "category": "AUTOMATION",
+        "source_class_sha256": "ef656e654b376233460e04171b55100a8d1fac812998c187f85762f96a75333c"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "bone-dropper",
-      "display_name": "BoneDropper",
+      "id": "corz_client_sounds",
+      "display_name": "Client Sounds",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.BoneDropper",
-          "path": "com/corz/client/categories/donutsmp/BoneDropper.java",
-          "sha256": "0886d28f22e77eb83bba6d6c9ef5394347f4d1670ba83b256296f1ebce9184e1",
-          "lines": 846,
-          "setting_definitions": 3
+          "class": "com.corz.client.categories.settings.ClientSounds",
+          "path": "com/corz/client/categories/settings/ClientSounds.java",
+          "sha256": "b026d1b1317dfcf132b1e086a7d83d3a2307317652696a0f27d26c714e6965f6",
+          "lines": 106
         }
       ],
       "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 8,
+        "original_setting_objects": 8,
+        "settings_only": true,
+        "category": "UTILITY",
+        "source_class_sha256": "2f67262d31058f9a5d6e65f0ba5245f138acb841db9303fc30777960c79af5f0"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "chunk-finder",
-      "display_name": "ChunkFinder",
+      "id": "corz_notifications",
+      "display_name": "Notifications",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.ChunkFinder",
-          "path": "com/corz/client/categories/donutsmp/ChunkFinder.java",
-          "sha256": "1b8cefc793e8536e5b7679101f23e0afb0fce30b4164392c6a6c423530ef7310",
-          "lines": 2184,
-          "setting_definitions": 13
-        },
-        {
-          "client": "Gooba",
-          "class": "ChunkFinder",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ChunkFinder.java",
-          "sha256": "be24800593e60cad4904603d63423b8c8565ec4a8ca8dd39dfb6bb8d0d0f4ffe",
-          "lines": 530,
-          "setting_definitions": 8
+          "class": "com.corz.client.categories.settings.Notifications",
+          "path": "com/corz/client/categories/settings/Notifications.java",
+          "sha256": "292a3ac2516a5dd63da5031e25b71af92a062971e6a25513472da940c70f4a08",
+          "lines": 26
         }
       ],
       "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 2,
+        "original_setting_objects": 2,
+        "settings_only": true,
+        "category": "UTILITY",
+        "source_class_sha256": "292a3ac2516a5dd63da5031e25b71af92a062971e6a25513472da940c70f4a08"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "chunk-finder-v2",
-      "display_name": "ChunkFinderV2",
+      "id": "corz_panic",
+      "display_name": "Panic",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
           "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.ChunkFinderV2",
-          "path": "com/corz/client/categories/donutsmp/ChunkFinderV2.java",
-          "sha256": "be7b281bd73ab7ad12f223ea142dd6002c093f462c8deba1efad4e722f37a726",
-          "lines": 1895,
-          "setting_definitions": 13
+          "class": "com.corz.client.categories.settings.Panic",
+          "path": "com/corz/client/categories/settings/Panic.java",
+          "sha256": "be95bf6b508aca80269046458fae77fa6dc74b1a7f71ae81722bcc78f897239d",
+          "lines": 73
         }
       ],
       "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": false,
+        "category": "UTILITY",
+        "source_class_sha256": "be95bf6b508aca80269046458fae77fa6dc74b1a7f71ae81722bcc78f897239d"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "combined-mining-test1.log"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
-      "id": "chunk-scanner",
-      "display_name": "ChunkScanner",
+      "id": "corz_theme_customizer",
+      "display_name": "Theme Customizer",
       "required": true,
-      "state": "audited",
+      "state": "compiled",
       "origins": [
         {
-          "client": "Gooba",
-          "class": "ChunkScanner",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ChunkScanner.java",
-          "sha256": "b6f0ebf488aa38c95cd58d24c2893dd65a6bf0a82579c6d3ffa3a2116c92ab44",
-          "lines": 987,
-          "setting_definitions": 8
+          "client": "Corz",
+          "class": "com.corz.client.categories.theme.ThemeCustomizer",
+          "path": "com/corz/client/categories/theme/ThemeCustomizer.java",
+          "sha256": "208dc38019b2b22cb759ce7ecbf671933d41e52608f01d17af8e5ae07aea2457",
+          "lines": 137
         }
       ],
       "required_features": [
         "original algorithm and supporting hooks",
         "all original settings"
       ],
-      "evidence": {}
+      "runtime": {
+        "setting_objects": 21,
+        "original_setting_objects": 21,
+        "settings_only": true,
+        "category": "UTILITY",
+        "source_class_sha256": "208dc38019b2b22cb759ce7ecbf671933d41e52608f01d17af8e5ae07aea2457"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "theme-gui-vulkan-test1.log: theme component passed",
+          "shaderesp-vulkan-test1.log: shared theme binding passed",
+          "theme-render-opengl-test2.log: all theme and rendering cases passed",
+          "audio-lifecycle-builder-ui-test2.log: audio component passed",
+          "audit/theme-audio-kernel.log",
+          "audit/theme-audio-target-descriptors.txt",
+          "scissor-vulkan-test2.log: original clipping hooks and actual source shader pixels passed"
+        ],
+        "limitations": [
+          "Hardware color/display and Apple Silicon driver performance are not tested.",
+          "Audio was measured through real OpenAL No Output channels; physical speaker output was not tested."
+        ],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_friends",
+      "display_name": "Friends",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.socials.Friends",
+          "path": "com/corz/client/categories/socials/Friends.java",
+          "sha256": "953df38dfb28d3d62d96fdf685fc9b69068673e1e26d06d97f7a5dfb2608fd7b",
+          "lines": 20
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 1,
+        "original_setting_objects": 1,
+        "settings_only": true,
+        "category": "UTILITY",
+        "source_class_sha256": "953df38dfb28d3d62d96fdf685fc9b69068673e1e26d06d97f7a5dfb2608fd7b"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "shaderesp-vulkan-test1.log: source Friends preflight passed"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_name_tags",
+      "display_name": "Name Tags",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.NameTags",
+          "path": "com/corz/client/categories/visuals/NameTags.java",
+          "sha256": "dba2528fdddd250375569fbc641c4b4d8190609cd3b384e9a9ea5412f8d730a3",
+          "lines": 1606
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 21,
+        "original_setting_objects": 21,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "4d2e19794563519c49d0b3082ac2bd99838d247b939a6536a4af50606e9003a2"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-render-vulkan-test4.log",
+          "source-validation-opengl-test1.log: render component passed",
+          "scanners-legacy-vulkan-test1.log: nametags/reload passed",
+          "scissor-vulkan-test2.log: original clipping hooks and actual source shader pixels passed"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
+    },
+    {
+      "id": "corz_hand_shader",
+      "display_name": "HandShader",
+      "required": true,
+      "state": "compiled",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.HandShader",
+          "path": "com/corz/client/categories/visuals/HandShader.java",
+          "sha256": "b7b0cf96e99e8f4853cd14140cb3b1e767fec1ef996bd9ff1fbfc838c45e6eb4",
+          "lines": 195
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "runtime": {
+        "setting_objects": 21,
+        "original_setting_objects": 21,
+        "settings_only": false,
+        "category": "ESP",
+        "source_class_sha256": "a0355fad18f38695547d37b14d0a369326e83e66c644fbc0d32acb4b517da799"
+      },
+      "evidence": {
+        "build": "Private full-source Java25/Fabric26.3 build; see delivered build and installed-JAR logs.",
+        "port_revision": "sha256:86a81db1c5dbf6cb05742ee72287e4e9d04a6b0537df40036f5347ce100e9cfc",
+        "source_review": "Private original/migrated source manifests and hook audits.",
+        "setting_bindings": "RuntimeInventory checks identity of source objects captured by getters and writers.",
+        "controlled_behavior": [
+          "source-render-vulkan-test4.log",
+          "source-validation-opengl-test1.log: render component passed"
+        ],
+        "limitations": [],
+        "complete_behavior_parity": "not claimed",
+        "live_donutsmp": "not tested",
+        "apple_silicon_hardware": "not tested"
+      }
     },
     {
       "id": "crystal-pvp-bot",
@@ -670,27 +3064,6 @@
       ],
       "evidence": {},
       "reason": "Combat bot outside the utility scope."
-    },
-    {
-      "id": "deep-player-finder",
-      "display_name": "DeepPlayerFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.DeepPlayerFinder",
-          "path": "com/corz/client/categories/donutsmp/DeepPlayerFinder.java",
-          "sha256": "237e5335c1d7becfa588ac181940a353da3516b5df72b18bbf982b3fa23cdc51",
-          "lines": 242,
-          "setting_definitions": 7
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
     },
     {
       "id": "fake-pay",
@@ -803,536 +3176,6 @@
       "reason": "Not part of the mining, building, detection or economy utility scope."
     },
     {
-      "id": "home-method",
-      "display_name": "HomeMethod",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "HomeMethod",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/HomeMethod.java",
-          "sha256": "e90be58e2f18268205582184bcb57eb95cc1d8106bebd66eb592f366ced5c4dc",
-          "lines": 132,
-          "setting_definitions": 0
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "inventory-cleaner",
-      "display_name": "InventoryCleaner",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.misc.InventoryCleaner",
-          "path": "com/corz/client/categories/misc/InventoryCleaner.java",
-          "sha256": "78230924a82ed8ce557011f1230575b67ea909d2f685dab73e0efa7e2cd886e5",
-          "lines": 273,
-          "setting_definitions": 7
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "loot-esp",
-      "display_name": "LootESP",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.visuals.LootESP",
-          "path": "com/corz/client/categories/visuals/LootESP.java",
-          "sha256": "ab9f5ba5ab493e25f427e26e9fb31be08f52b80f3475d17dcbcaf85c20012d3c",
-          "lines": 412,
-          "setting_definitions": 11
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "mob-esp",
-      "display_name": "MobESP",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.visuals.MobESP",
-          "path": "com/corz/client/categories/visuals/MobESP.java",
-          "sha256": "64b2abfae5ad2c6d94f4fbbe1ec007149f9f2229af743fb670b7915f54caecf8",
-          "lines": 170,
-          "setting_definitions": 2
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "motion-scanner",
-      "display_name": "MotionScanner",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "MotionScanner",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/MotionScanner.java",
-          "sha256": "f58a47bd6d35007c5eac668e657a663383b0118472aa8c381992feb80cc74232",
-          "lines": 728,
-          "setting_definitions": 10
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "netherite-finder",
-      "display_name": "NetheriteFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.NetheriteFinder",
-          "path": "com/corz/client/categories/donutsmp/NetheriteFinder.java",
-          "sha256": "12844edae34291c49b8fdd48e3b37f546e5a6d19d369cb47656675051fe91aa2",
-          "lines": 440,
-          "setting_definitions": 5
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "panic-order",
-      "display_name": "PanicOrder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "PanicOrder",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/PanicOrder.java",
-          "sha256": "a1bf646c3a70a87af8e4817a4837886f737bbf7706af8c1908756bd9e02a449a",
-          "lines": 290,
-          "setting_definitions": 6
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "player-esp",
-      "display_name": "PlayerESP",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.visuals.PlayerESP",
-          "path": "com/corz/client/categories/visuals/PlayerESP.java",
-          "sha256": "37a929a5536816ee5ce80517ceda2d6fb3bbdee0efd0dd9e6748ea9fe80096ef",
-          "lines": 345,
-          "setting_definitions": 8
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "prime-chunk-finder",
-      "display_name": "PrimeChunkFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "PrimeChunkFinder",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/PrimeChunkFinder.java",
-          "sha256": "ab394a5390718975075845c1b4d5300f97afd5083ea48ce990e36232b381f838",
-          "lines": 320,
-          "setting_definitions": 3
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "region-map",
-      "display_name": "RegionMap",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.RegionMap",
-          "path": "com/corz/client/categories/donutsmp/RegionMap.java",
-          "sha256": "377adfacdd5e58dea591e498a23140235068b3c9c9faf69b08480c485b1751f5",
-          "lines": 583,
-          "setting_definitions": 5
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "relog",
-      "display_name": "Relog",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.Relog",
-          "path": "com/corz/client/categories/donutsmp/Relog.java",
-          "sha256": "b84671c90f9dad80641cbc535470bc0a5baaa44470ed1145087fef0e7205974a",
-          "lines": 169,
-          "setting_definitions": 1
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "rtp-base-alert",
-      "display_name": "RtpBaseAlert",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.bots.RtpBaseAlert",
-          "path": "com/corz/client/categories/bots/RtpBaseAlert.java",
-          "sha256": "92938dc66a9375d79bdb4bd4a86507ab7538892b1cfec36b051e21189843b95e",
-          "lines": 362,
-          "setting_definitions": 10
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "seed-analyzer",
-      "display_name": "SeedAnalyzer",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.SeedAnalyzer",
-          "path": "com/corz/client/categories/donutsmp/SeedAnalyzer.java",
-          "sha256": "d4d6b2b307484780995c33dc417d2ea21e4551f119a9822e1d365fae33415eb4",
-          "lines": 55,
-          "setting_definitions": 2
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "silent-home",
-      "display_name": "SilentHome",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.SilentHome",
-          "path": "com/corz/client/categories/donutsmp/SilentHome.java",
-          "sha256": "5db6496e67ddb3444e091531c48262b623065b9c09832d7c6b53787ea806c850",
-          "lines": 332,
-          "setting_definitions": 3
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "silent-home-setter",
-      "display_name": "SilentHomeSetter",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "SilentHomeSetter",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SilentHomeSetter.java",
-          "sha256": "3d3e760b2d355893fd44a13d6adf2fec7edc4e669d6ad5b5d3ef5c9db95f7223",
-          "lines": 97,
-          "setting_definitions": 6
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "spawner-breaker",
-      "display_name": "SpawnerBreaker",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "SpawnerBreaker",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SpawnerBreaker.java",
-          "sha256": "cc6ebb15a725b8b0a10ff293b66e9bdac6362ab2cbf12223c429b02252b9954d",
-          "lines": 177,
-          "setting_definitions": 2
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "spawner-dropper",
-      "display_name": "SpawnerDropper",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "SpawnerDropper",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SpawnerDropper.java",
-          "sha256": "e48cbe3b508c0607cd5f02290b7f8db3d98cf1d173af2639c5837bc5ef290b50",
-          "lines": 237,
-          "setting_definitions": 4
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "spawner-finder",
-      "display_name": "SpawnerFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.visuals.SpawnerFinder",
-          "path": "com/corz/client/categories/visuals/SpawnerFinder.java",
-          "sha256": "af3640119d22a6bc3b513c140698a6d938dda03e9349cb60ad35ee765b891f3b",
-          "lines": 822,
-          "setting_definitions": 25
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "spawner-protect",
-      "display_name": "SpawnerProtect",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.bots.SpawnerProtect",
-          "path": "com/corz/client/categories/bots/SpawnerProtect.java",
-          "sha256": "e9adca426bee02763351b607e680a58891b60b2584048babd4e3df0d3ffd4a3e",
-          "lines": 559,
-          "setting_definitions": 11
-        },
-        {
-          "client": "Gooba",
-          "class": "SpawnerProtect",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SpawnerProtect.java",
-          "sha256": "1f1b22de8f98d1033f4726c63e2299b7e5a62659d8a6745d1843f4ab6ea94ec5",
-          "lines": 609,
-          "setting_definitions": 4
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "special-item-buyer",
-      "display_name": "SpecialItemBuyer",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.SpecialItemBuyer",
-          "path": "com/corz/client/categories/donutsmp/SpecialItemBuyer.java",
-          "sha256": "e310402c653f5c1e57b018ea2aeb324622d51e911445b7f284457bdef2f26c3d",
-          "lines": 2087,
-          "setting_definitions": 24
-        }
-      ],
-      "required_features": [
-        "item matching",
-        "price limits",
-        "purchase confirmation",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "staff-list",
-      "display_name": "StaffList",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.StaffList",
-          "path": "com/corz/client/categories/donutsmp/StaffList.java",
-          "sha256": "3a5ddb2dad5c3c4929f4341705d4f83e4ba11962a84633d51d2300422a1484f8",
-          "lines": 432,
-          "setting_definitions": 2
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "storage-esp",
-      "display_name": "StorageESP",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.visuals.StorageESP",
-          "path": "com/corz/client/categories/visuals/StorageESP.java",
-          "sha256": "f34d1b3c46b0f7740e5902f77d027951b01fd525a61f05b3aaf64ec53c0cd54f",
-          "lines": 236,
-          "setting_definitions": 10
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "sus-chunk-finder",
-      "display_name": "SusChunkFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.SusChunkFinder",
-          "path": "com/corz/client/categories/donutsmp/SusChunkFinder.java",
-          "sha256": "be68a16b5e0fd0de8a411664d9a9622ff4beefae3f11d31949f60dcf09eccf09",
-          "lines": 554,
-          "setting_definitions": 13
-        },
-        {
-          "client": "Gooba",
-          "class": "SusChunkFinder",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SusChunkFinder.java",
-          "sha256": "aeb4576128397c05d2e29782202cd7cb75579d32bd9eb9c5e3ede42b5e671de1",
-          "lines": 1324,
-          "setting_definitions": 5
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "sus-chunk-finder-v2",
-      "display_name": "SusChunkFinderV2",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.SusChunkFinderV2",
-          "path": "com/corz/client/categories/donutsmp/SusChunkFinderV2.java",
-          "sha256": "373c4909487db80a3a46cd647a1eeff641735626b717534054fbe70e1f8d724f",
-          "lines": 577,
-          "setting_definitions": 10
-        },
-        {
-          "client": "Gooba",
-          "class": "SusChunkV2",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SusChunkV2.java",
-          "sha256": "79d069f549e238c894256768730df39e4af11ef129c4566d6cbdcd7ea0502188",
-          "lines": 696,
-          "setting_definitions": 14
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
       "id": "sword-pvp-bot",
       "display_name": "SwordPvpBot",
       "required": false,
@@ -1353,69 +3196,6 @@
       ],
       "evidence": {},
       "reason": "Combat bot outside the utility scope."
-    },
-    {
-      "id": "tunnel-base-finder",
-      "display_name": "TunnelBaseFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "TunnelBaseFinder",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/TunnelBaseFinder.java",
-          "sha256": "379660d2636fa1ae41ba3971e03ec32bcfd2543df27cefced7752f73e97b85c9",
-          "lines": 1111,
-          "setting_definitions": 17
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "velocity-detector",
-      "display_name": "VelocityDetector",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Gooba",
-          "class": "VelocityDetector",
-          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/VelocityDetector.java",
-          "sha256": "86232546a32afd189e0074bede2ea50a19f1c51c6e781d401d649aba33821b20",
-          "lines": 874,
-          "setting_definitions": 8
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
-    },
-    {
-      "id": "wandering-trader-finder",
-      "display_name": "WanderingTraderFinder",
-      "required": true,
-      "state": "audited",
-      "origins": [
-        {
-          "client": "Corz",
-          "class": "com.corz.client.categories.donutsmp.WanderingTraderFinder",
-          "path": "com/corz/client/categories/donutsmp/WanderingTraderFinder.java",
-          "sha256": "8298c22910c9b83369f27e4b96685102ba67ecc5502d277c4094502182158743",
-          "lines": 329,
-          "setting_definitions": 15
-        }
-      ],
-      "required_features": [
-        "original algorithm and supporting hooks",
-        "all original settings"
-      ],
-      "evidence": {}
     }
   ],
   "supporting_helpers": [

@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 public final class ModuleManager {
     private static final List<Module> MODULES = new ArrayList<>();
+    private static List<ModuleProvider> providers = List.of();
     private static final AtomicBoolean CONFIG_DIRTY = new AtomicBoolean(false);
     private static int saveCooldown;
     private static boolean loading;
@@ -22,7 +23,7 @@ public final class ModuleManager {
 
     public static void initialize() {
         MODULES.clear();
-        List<ModuleProvider> providers = ServiceLoader.load(ModuleProvider.class).stream()
+        providers = ServiceLoader.load(ModuleProvider.class).stream()
                 .map(ServiceLoader.Provider::get).toList();
         for (ModuleProvider provider : providers) provider.register(MODULES);
         if (MODULES.stream().map(Module::id).distinct().count() != MODULES.size()) {
@@ -47,6 +48,23 @@ public final class ModuleManager {
     }
 
     public static List<Module> all() { return Collections.unmodifiableList(MODULES); }
+
+    public static com.donutsuite.ui.GuiTheme guiTheme() {
+        for (ModuleProvider provider : providers) {
+            com.donutsuite.ui.GuiTheme theme = provider.guiTheme();
+            if (theme != null) return theme;
+        }
+        return null;
+    }
+
+    public static void uiAction(ModuleProvider.UiAction action, Module module) {
+        for (ModuleProvider provider : providers) {
+            try { provider.onUiAction(action, module); }
+            catch (RuntimeException error) {
+                LoggerFactory.getLogger("DonutSuite").warn("Source UI feedback failed for {}", action, error);
+            }
+        }
+    }
 
     public static List<Module> byCategory(ModuleCategory category) {
         return MODULES.stream().filter(module -> module.category() == category).toList();
@@ -86,7 +104,9 @@ public final class ModuleManager {
             if (key == -1) continue;
             boolean down = InputBindings.isDown(key);
             if (down) current.add(key);
-            boolean inGame = client.gui.screen() == null && client.player != null;
+            boolean inGame = client.player != null
+                    && module.allowsKeybindWithScreen(client.gui.screen())
+                    && !module.keybindReservedBySetting();
             if (module.holdKeybind()) {
                 module.setEnabled(down && inGame);
             } else if (down && !DOWN_KEYS.contains(key) && inGame) {

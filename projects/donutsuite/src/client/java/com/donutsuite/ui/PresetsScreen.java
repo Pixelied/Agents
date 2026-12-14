@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-final class PresetsScreen extends Screen {
+final class PresetsScreen extends Screen implements ThemedScreen {
     private final Screen parent;
     private SuiteUi.Rect box, list, field;
     private EditBox name;
@@ -57,8 +57,9 @@ final class PresetsScreen extends Screen {
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         long now = System.nanoTime(); scroll.update(lastFrame == 0 ? 1.0 / 60 : Math.min(0.1, (now - lastFrame) / 1.0E9)); lastFrame = now;
-        rows.clear(); g.fill(0, 0, width, height, SuiteUi.BACKDROP);
-        SuiteUi.rounded(g, box.x(), box.y(), box.w(), box.h(), SuiteUi.SURFACE);
+        rows.clear();
+        try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, dt)) {
+        theme.background();
         SuiteUi.text(g, "PRESETS", box.x() + 16, box.y() + 17, SuiteUi.TEXT);
         SuiteUi.text(g, SuiteUi.fit(font, "Module states, keybinds and every setting, saved together.", box.w() - 32), box.x() + 16, box.y() + 36, SuiteUi.MUTED);
         SuiteUi.rounded(g, field.x(), field.y(), field.w(), field.h(), SuiteUi.PANEL);
@@ -79,6 +80,8 @@ final class PresetsScreen extends Screen {
         g.disableScissor(); SuiteUi.scrollbar(g, list, scroll.current, presets.size() * 34);
         if (!message.isBlank()) SuiteUi.text(g, SuiteUi.fit(font, message, box.w() - 32), box.x() + 16, box.bottom() - 63, failed ? SuiteUi.ERROR : SuiteUi.GOOD);
         super.extractRenderState(g, mx, my, dt);
+        theme.foreground();
+        }
     }
     @Override public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
         if (super.mouseClicked(event, twice)) return true;
@@ -91,6 +94,7 @@ final class PresetsScreen extends Screen {
         if (list.contains(x, y)) { scroll.wheel(v, Math.max(0, presets.size() * 34 - list.h())); return true; }
         return super.mouseScrolled(x, y, h, v);
     }
+    @Override public void removed() { SuiteUi.removed(); super.removed(); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() {
         if (parent instanceof DonutSuiteConfigScreen suite) suite.refresh();

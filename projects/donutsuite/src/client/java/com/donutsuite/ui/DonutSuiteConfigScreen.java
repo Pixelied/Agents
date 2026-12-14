@@ -5,6 +5,7 @@ import com.donutsuite.core.InputBindings;
 import com.donutsuite.core.Module;
 import com.donutsuite.core.ModuleCategory;
 import com.donutsuite.core.ModuleManager;
+import com.donutsuite.core.ModuleProvider.UiAction;
 import com.donutsuite.core.Setting;
 import com.google.gson.JsonPrimitive;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -21,9 +22,10 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Public, independently authored host for source modules and their live settings. */
-public class DonutSuiteConfigScreen extends Screen {
+public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
     protected final Screen parent;
     private Module selectedModule;
+    private Module hoveredModule;
     private ModuleCategory selectedCategory;
     private String query = "", settingQuery = "", status = "";
     private EditBox search, settingSearch;
@@ -99,11 +101,13 @@ public class DonutSuiteConfigScreen extends Screen {
     }
 
     private void select(Module module) {
+        if (module != selectedModule || (narrow && !narrowDetails)) ModuleManager.uiAction(UiAction.MODULE_OPEN, module);
         selectedModule = module; settingQuery = ""; settingScroll.reset(); narrowDetails = true;
         layoutSettings();
     }
 
     private void category(ModuleCategory category) {
+        if (selectedCategory != category) ModuleManager.uiAction(UiAction.CATEGORY, null);
         selectedCategory = category; query = ""; search.setValue(""); moduleScroll.reset(); narrowDetails = false;
         settingSearch.setVisible(!narrow);
     }
@@ -114,9 +118,8 @@ public class DonutSuiteConfigScreen extends Screen {
         lastFrame = now; moduleScroll.update(dt); settingScroll.update(dt);
         if ((selectedModule != null && selectedModule.panel() != null) != hasPanelLayout) layoutSettings();
         hits.clear(); activePanel = null;
-        g.fill(0, 0, width, height, SuiteUi.BACKDROP);
-        SuiteUi.rounded(g, frame.x(), frame.y() + 4, frame.w(), frame.h(), 0x45000000);
-        SuiteUi.rounded(g, frame.x(), frame.y(), frame.w(), frame.h(), SuiteUi.SURFACE);
+        try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, frame, mouseX, mouseY, partialTick)) {
+        theme.background();
         SuiteUi.text(g, "DONUT SUITE", frame.x() + 16, frame.y() + 15, SuiteUi.TEXT);
         SuiteUi.text(g, "Your tools, in one place", frame.x() + 16, frame.y() + 29, SuiteUi.MUTED);
         g.fill(frame.x() + 12, frame.y() + 40, frame.right() - 12, frame.y() + 41, SuiteUi.BORDER);
@@ -132,6 +135,8 @@ public class DonutSuiteConfigScreen extends Screen {
         SuiteUi.text(g, SuiteUi.fit(font, bottom, frame.w() - 28), frame.x() + 14, frame.bottom() - 17,
                 ConfigManager.lastError() == null ? SuiteUi.MUTED : SuiteUi.ERROR);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
+        theme.foreground();
+        }
     }
 
     private void drawCategories(GuiGraphicsExtractor g, int mx, int my) {
@@ -165,6 +170,7 @@ public class DonutSuiteConfigScreen extends Screen {
     }
 
     private void drawModules(GuiGraphicsExtractor g, int mx, int my) {
+        Module hovered = null;
         double content = shownModules.size() * 45.0;
         moduleScroll.clamp(Math.max(0, content - listBounds.h()));
         g.enableScissor(listBounds.x(), listBounds.y(), listBounds.right(), listBounds.bottom());
@@ -176,6 +182,7 @@ public class DonutSuiteConfigScreen extends Screen {
             Module module = shownModules.get(i);
             SuiteUi.Rect r = new SuiteUi.Rect(listBounds.x(), listBounds.y() + i * 45 - (int)moduleScroll.current, listBounds.w() - 7, 40);
             if (r.bottom() <= listBounds.y() || r.y() >= listBounds.bottom()) continue;
+            if (r.contains(mx, my) && listBounds.contains(mx, my)) hovered = module;
             SuiteUi.rounded(g, r.x(), r.y(), r.w(), r.h(), module == selectedModule ? SuiteUi.SELECTED : r.contains(mx, my) ? SuiteUi.HOVER : SuiteUi.PANEL);
             if (module == selectedModule) SuiteUi.rounded(g, r.x(), r.y() + 8, 3, 24, SuiteUi.ACCENT);
             SuiteUi.text(g, SuiteUi.fit(font, module.name(), r.w() - (module.settingsOnly() ? 72 : 56)), r.x() + 10, r.y() + 8, SuiteUi.TEXT);
@@ -187,11 +194,15 @@ public class DonutSuiteConfigScreen extends Screen {
                 SuiteUi.Rect toggle = new SuiteUi.Rect(r.right() - 42, r.y() + 10, 36, 20);
                 SuiteUi.rounded(g, toggle.x(), toggle.y(), toggle.w(), toggle.h(), module.enabled() ? 0xFF315447 : 0xFF2C3039);
                 SuiteUi.label(g, module.enabled() ? "ON" : "OFF", toggle, module.enabled() ? SuiteUi.GOOD : SuiteUi.MUTED);
-                hits.add(new Hit(clipped(toggle, listBounds), () -> invoke(module::toggle), null));
+                hits.add(new Hit(clipped(toggle, listBounds), () -> toggleModule(module), null));
             }
-            hits.add(new Hit(clipped(r, listBounds), () -> select(module), module.settingsOnly() ? null : () -> invoke(module::toggle)));
+            hits.add(new Hit(clipped(r, listBounds), () -> select(module), module.settingsOnly() ? null : () -> toggleModule(module)));
         }
         g.disableScissor();
+        if (hovered != hoveredModule) {
+            hoveredModule = hovered;
+            if (hovered != null) ModuleManager.uiAction(UiAction.HOVER, hovered);
+        }
         SuiteUi.scrollbar(g, listBounds, moduleScroll.current, content);
     }
 
@@ -207,7 +218,7 @@ public class DonutSuiteConfigScreen extends Screen {
         if (module.settingsOnly()) {
             SuiteUi.rounded(g, state.x(), state.y(), state.w(), state.h(), SuiteUi.PANEL);
             SuiteUi.label(g, "Settings", state, SuiteUi.MUTED);
-        } else rowButton(g, state, module.enabled() ? "Enabled" : "Disabled", module.enabled(), mx, my, () -> invoke(module::toggle));
+        } else rowButton(g, state, module.enabled() ? "Enabled" : "Disabled", module.enabled(), mx, my, () -> toggleModule(module));
         SuiteUi.text(g, SuiteUi.fit(font, module.description(), availableHeader - 4), detailBounds.x() + 2, detailBounds.y() + 25, SuiteUi.MUTED);
         if (new SuiteUi.Rect(detailBounds.x(), detailBounds.y() + 22, availableHeader, 15).contains(mx, my)) {
             g.setTooltipForNextFrame(Component.literal(module.description()), mx, my);
@@ -253,17 +264,22 @@ public class DonutSuiteConfigScreen extends Screen {
         switch (setting.editor()) {
             case BOOLEAN -> {
                 boolean on = setting.serialize().getAsBoolean();
-                SuiteUi.text(g, on ? "On" : "Off", r.x() + 9, r.y() + 25, on ? SuiteUi.GOOD : SuiteUi.MUTED);
+                SuiteUi.text(g, on ? "On" : "Off", r.x() + 9, r.y() + 25, on ? SuiteUi.ACCENT : SuiteUi.MUTED);
                 SuiteUi.Rect toggle = new SuiteUi.Rect(r.right() - 38, r.y() + 22, 28, 12);
-                SuiteUi.rounded(g, toggle.x(), toggle.y(), toggle.w(), toggle.h(), on ? 0xFF43755F : 0xFF3A414E);
-                SuiteUi.rounded(g, toggle.x() + (on ? 16 : 2), toggle.y() + 2, 10, 8, on ? SuiteUi.GOOD : SuiteUi.MUTED);
+                if (SuiteUi.modernToggles) {
+                    SuiteUi.rounded(g, toggle.x(), toggle.y(), toggle.w(), toggle.h(), on ? SuiteUi.PRIMARY : SuiteUi.BORDER);
+                    SuiteUi.rounded(g, toggle.x() + (on ? 16 : 2), toggle.y() + 2, 10, 8, on ? SuiteUi.ACCENT : SuiteUi.MUTED);
+                } else {
+                    g.outline(toggle.x() + 14, toggle.y(), 12, 12, on ? SuiteUi.ACCENT : SuiteUi.MUTED);
+                    if (on) g.fill(toggle.x() + 17, toggle.y() + 3, toggle.x() + 23, toggle.y() + 9, SuiteUi.ACCENT);
+                }
                 hits.add(new Hit(clipped(r, settingBounds), () -> invoke(() -> SuiteUi.write(setting, new JsonPrimitive(!setting.serialize().getAsBoolean()))), null));
             }
             case NUMBER -> {
                 SuiteUi.Rect track = new SuiteUi.Rect(r.x() + 10, r.y() + 28, Math.max(20, r.w() - 91), 6);
                 double min = setting.minimum(), max = setting.maximum();
                 double fraction = max <= min ? 0 : Math.max(0, Math.min(1, (setting.serialize().getAsDouble() - min) / (max - min)));
-                SuiteUi.rounded(g, track.x(), track.y(), track.w(), track.h(), 0xFF333D4D);
+                SuiteUi.rounded(g, track.x(), track.y(), track.w(), track.h(), SuiteUi.BORDER);
                 SuiteUi.rounded(g, track.x(), track.y(), (int)Math.round(fraction * track.w()), track.h(), SuiteUi.ACCENT);
                 SuiteUi.text(g, SuiteUi.fit(font, value, 67), track.right() + 9, r.y() + 25, SuiteUi.ACCENT);
                 SuiteUi.Rect dragHit = new SuiteUi.Rect(track.x(), r.y() + 21, track.w(), 18);
@@ -296,6 +312,9 @@ public class DonutSuiteConfigScreen extends Screen {
     }
     private void openBind(Module module) {
         Minecraft.getInstance().gui.setScreen(new KeybindCaptureScreen(this, module.name(), module.keybind(), module::setKeybind));
+    }
+    private void toggleModule(Module module) {
+        invoke(() -> { module.toggle(); ModuleManager.uiAction(UiAction.TOGGLE, module); });
     }
     private void openEditor(Setting<?> setting) { Minecraft.getInstance().gui.setScreen(new SettingEditorScreen(this, setting)); }
     private void invoke(Runnable action) {
@@ -340,7 +359,7 @@ public class DonutSuiteConfigScreen extends Screen {
             setFocused(search); search.setFocused(true); return true;
         }
         if (!(getFocused() instanceof EditBox)) {
-            if (event.key() == InputConstants.KEY_RETURN && selectedModule != null && !selectedModule.settingsOnly()) { invoke(selectedModule::toggle); return true; }
+            if (event.key() == InputConstants.KEY_RETURN && selectedModule != null && !selectedModule.settingsOnly()) { toggleModule(selectedModule); return true; }
             if ((event.key() == InputConstants.KEY_UP || event.key() == InputConstants.KEY_DOWN) && !shownModules.isEmpty()) {
                 int at = shownModules.indexOf(selectedModule);
                 at = Math.max(0, Math.min(shownModules.size() - 1, at + (event.key() == InputConstants.KEY_UP ? -1 : 1)));
@@ -351,6 +370,7 @@ public class DonutSuiteConfigScreen extends Screen {
         }
         return super.keyPressed(event);
     }
+    @Override public void removed() { SuiteUi.removed(); super.removed(); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { ModuleManager.saveNow(); Minecraft.getInstance().gui.setScreen(parent); }
     private static SuiteUi.Rect clipped(SuiteUi.Rect rect, SuiteUi.Rect viewport) {

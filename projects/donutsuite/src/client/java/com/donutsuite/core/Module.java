@@ -37,12 +37,20 @@ public abstract class Module {
     public final int keybind() { return keybind; }
     public final void setKeybind(int key) {
         keybind = key;
+        onKeybindChanged(key);
         ModuleManager.configChanged();
     }
+    /** Keep a source module's native binding synchronized with the host configuration. */
+    protected void onKeybindChanged(int key) { }
     public JsonElement saveExtraData() { return JsonNull.INSTANCE; }
     public void loadExtraData(JsonElement data) { }
     public void onConfigLoaded() { }
     public boolean holdKeybind() { return false; }
+    public boolean allowsKeybindWithScreen(net.minecraft.client.gui.screens.Screen screen) {
+        return screen == null;
+    }
+    /** A source may give an action setting precedence over its module toggle binding. */
+    public boolean keybindReservedBySetting() { return false; }
     public boolean settingsOnly() { return false; }
     /** Sources declare the controls they own, allowing the host to release an earlier owner first. */
     public java.util.Set<String> conflictGroups() { return java.util.Set.of(); }

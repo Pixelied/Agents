@@ -22,7 +22,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Typed editors keep every host or source setting accessible, including structured values. */
-final class SettingEditorScreen extends Screen {
+final class SettingEditorScreen extends Screen implements ThemedScreen {
     private final Screen parent;
     private final Setting<?> setting;
     private final JsonElement original;
@@ -113,8 +113,8 @@ final class SettingEditorScreen extends Screen {
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
         long now = System.nanoTime(); scroll.update(lastFrame == 0 ? 1.0 / 60 : Math.min(0.1, (now - lastFrame) / 1.0E9)); lastFrame = now;
-        g.fill(0, 0, width, height, SuiteUi.BACKDROP);
-        SuiteUi.rounded(g, box.x(), box.y(), box.w(), box.h(), SuiteUi.SURFACE);
+        try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, partial)) {
+        theme.background();
         SuiteUi.text(g, SuiteUi.fit(font, setting.label(), box.w() - 32), box.x() + 16, box.y() + 16, SuiteUi.TEXT);
         String hint = rangeMode ? "Set both limits. The original setting validates and bounds the range."
                 : listMode ? "One entry per line. Empty lines are ignored."
@@ -132,6 +132,8 @@ final class SettingEditorScreen extends Screen {
         }
         if (!error.isEmpty()) SuiteUi.text(g, SuiteUi.fit(font, error, box.w() - 32), box.x() + 16, box.bottom() - 58, SuiteUi.ERROR);
         super.extractRenderState(g, mx, my, partial);
+        theme.foreground();
+        }
     }
 
     private void drawChoices(GuiGraphicsExtractor g, int mx, int my) {
@@ -282,6 +284,7 @@ final class SettingEditorScreen extends Screen {
         if ((event.modifiers() & InputConstants.MOD_CONTROL) != 0 && event.key() == InputConstants.KEY_RETURN) { apply(); return true; }
         return super.keyPressed(event);
     }
+    @Override public void removed() { SuiteUi.removed(); super.removed(); }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() {
         if (parent instanceof DonutSuiteConfigScreen suite) suite.refresh();
