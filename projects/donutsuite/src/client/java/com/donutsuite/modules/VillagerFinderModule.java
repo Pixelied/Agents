@@ -6,7 +6,7 @@ import com.donutsuite.core.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -30,7 +30,7 @@ public final class VillagerFinderModule extends Module {
         cooldown = 40;
         var box = client.player.getBoundingBox().inflate(range.get());
         for (Entity villager : client.level.getEntitiesOfClass(Entity.class, box)) {
-            if (villager.getType() != EntityType.VILLAGER) continue;
+            if (villager.getType() != EntityTypes.VILLAGER) continue;
             if (reported.add(villager.getUUID().toString())) {
                 client.player.sendSystemMessage(Component.literal("[Donut Suite] Villager at "
                         + villager.blockPosition().getX() + " " + villager.blockPosition().getY() + " "
