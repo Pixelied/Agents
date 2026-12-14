@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "event_id": "20261214T183300Z-port-build",
+  "task_id": "port-donutsuite-26-3-20261214",
+  "agent_id": "chatgpt-donutsuite-port-93d7",
+  "type": "task_state",
+  "message": "Development JAR built and verified; original module and shader parity incomplete.",
+  "data": {
+    "state": "blocked",
+    "branch": "feat/donutsuite-source-port-93d7",
+    "commit": "273cfbc6a67493d020742f4f54887f0587dc5929",
+    "workflow_run_id": 49361198700,
+    "reason": "Original renderer and original complex module migration unresolved; in-world runtime behavior unverified."
+  },
+  "created_at": "2026-12-14T18:33:00Z"
+}

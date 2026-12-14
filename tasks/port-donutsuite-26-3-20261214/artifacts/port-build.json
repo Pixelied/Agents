@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "minecraft": "26.3",
+  "branch": "feat/donutsuite-source-port-93d7",
+  "commit": "273cfbc6a67493d020742f4f54887f0587dc5929",
+  "registered_modules": 40,
+  "workflow_run_id": 49361198700,
+  "artifact_id": 16795916745,
+  "jar_sha256": "1595785b9b84df3ba933d754f5bc4b2f4f93296500d530e65bd227018ad86b3b",
+  "build": "success",
+  "scan_budget_test": "success",
+  "jar_verification": "success",
+  "runtime_smoke": "in_progress_at_handoff",
+  "original_shader_compositor": "not_ported",
+  "original_builder_and_area_digger": "experimental reimplementations; not parity",
+  "legacy_reference": "516 original source and asset files preserved privately; not included in public project or compiled mod"
+}

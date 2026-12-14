@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "event_id": "20261214T183300Z-release",
+  "task_id": "port-donutsuite-26-3-20261214",
+  "agent_id": "chatgpt-donutsuite-port-93d7",
+  "type": "release",
+  "message": "Released isolated project scope following partial build delivery.",
+  "data": {
+    "scope": "projects/donutsuite"
+  },
+  "created_at": "2026-12-14T18:33:00Z"
+}
