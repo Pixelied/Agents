@@ -30,7 +30,14 @@ public final class SchematicReader {
         if(x<1||y<1||z<1||n<1||n>MAX_BLOCKS)throw new IOException("Invalid dimensions or schematic exceeds 250,000 blocks");
         return (int)n;
     }
-    private static BlockState state(CompoundTag tag){return NbtUtils.readBlockState(BuiltInRegistries.BLOCK,tag);}
+    private static BlockState state(CompoundTag tag){
+        CompoundTag n=tag.copy();
+        if(!n.contains("id")&&n.contains("Name"))n.putString("id",n.getStringOr("Name","minecraft:air"));
+        if(!n.contains("Name")&&n.contains("id"))n.putString("Name",n.getStringOr("id","minecraft:air"));
+        if(n.contains("Properties")&&!n.contains("properties"))n.put("properties",n.getCompoundOrEmpty("Properties"));
+        if(n.contains("properties")&&!n.contains("Properties"))n.put("Properties",n.getCompoundOrEmpty("properties"));
+        return NbtUtils.readBlockState(BuiltInRegistries.BLOCK,n);
+    }
     private static BlockState[] palette(ListTag list)throws IOException{
         if(list.isEmpty()||list.size()>65536)throw new IOException("Invalid palette");
         BlockState[] p=new BlockState[list.size()];for(int i=0;i<p.length;i++)p[i]=state(list.getCompoundOrEmpty(i));return p;

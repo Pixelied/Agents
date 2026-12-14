@@ -109,11 +109,11 @@ public final class BuilderPort extends com.donutsuite.core.Module implements Vis
             else if(++tries>100)end(c,"Could not reach placement target.");
             return;
         }
-        tries=0;c.options.keyUp.setDown(false);
+        c.options.keyUp.setDown(false);
         c.player.getInventory().setSelectedSlot(slot);
         WorkActions.aim(c,hit.getLocation());
         c.gameMode.useItemOn(c.player,InteractionHand.MAIN_HAND,hit);
-        c.player.swing(InteractionHand.MAIN_HAND);
+        
         pending=p;wait=delay.get();
     }
     @Override public List<VisualTarget> visualTargets(){return snapshot;}

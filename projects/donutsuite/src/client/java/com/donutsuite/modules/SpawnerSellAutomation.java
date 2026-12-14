@@ -35,8 +35,8 @@ public final class SpawnerSellAutomation extends Module {
     private void go(Phase p){phase=p;ticks=0;wait=delay.get();}
     private void info(Minecraft c,String s){if(notify.get())SellMenuAutomation.message(c,"Spawner Sell: "+s);}
     private void abort(Minecraft c,String s){info(c,s);reset();}
-    private int find(ChestMenu m,Item item){
-        for(int i=0;i<SellMenuAutomation.grid(m);i++)if(m.getSlot(i).getItem().is(item))return i;
+    private int find(ChestMenu m,String item){
+        for(int i=0;i<SellMenuAutomation.grid(m);i++)if(SellMenuAutomation.itemIs(m.getSlot(i).getItem(),item))return i;
         return -1;
     }
     @Override public void tick(Minecraft c){
@@ -55,23 +55,23 @@ public final class SpawnerSellAutomation extends Module {
                 go(Phase.WAIT_FIRST);
             }
             case WAIT_FIRST->{
-                if(menu!=null&&find(menu,Items.GOLD_INGOT)>=0){firstId=menu.containerId;firstTitle=SellMenuAutomation.title(c);go(Phase.GOLD);}
+                if(menu!=null&&find(menu,"gold_ingot")>=0){firstId=menu.containerId;firstTitle=SellMenuAutomation.title(c);go(Phase.GOLD);}
                 else if(ticks>80)abort(c,"Spawner menu did not open.");
             }
             case GOLD->{
                 if(menu==null||menu.containerId!=firstId){abort(c,"Unexpected menu.");return;}
-                int i=find(menu,Items.GOLD_INGOT);
+                int i=find(menu,"gold_ingot");
                 if(i<0){abort(c,"Gold ingot not found.");return;}
                 SellMenuAutomation.click(c,menu,i,ContainerInput.PICKUP);
                 go(Phase.WAIT_SECOND);
             }
             case WAIT_SECOND->{
-                if(menu!=null&&(menu.containerId!=firstId||!SellMenuAutomation.title(c).equals(firstTitle)||ticks>6)&&find(menu,Items.LIME_STAINED_GLASS_PANE)>=0)go(Phase.LIME_1);
+                if(menu!=null&&(menu.containerId!=firstId||!SellMenuAutomation.title(c).equals(firstTitle)||ticks>6)&&find(menu,"lime_stained_glass_pane")>=0)go(Phase.LIME_1);
                 else if(ticks>80)abort(c,"Confirmation menu did not open.");
             }
             case LIME_1,LIME_2->{
                 if(menu==null){abort(c,"Confirmation screen closed.");return;}
-                int i=find(menu,Items.LIME_STAINED_GLASS_PANE);
+                int i=find(menu,"lime_stained_glass_pane");
                 if(i<0){abort(c,"Lime confirmation button not found.");return;}
                 SellMenuAutomation.click(c,menu,i,ContainerInput.PICKUP);
                 go(phase==Phase.LIME_1?Phase.LIME_2:Phase.CLOSE);

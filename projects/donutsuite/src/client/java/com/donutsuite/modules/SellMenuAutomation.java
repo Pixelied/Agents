@@ -37,13 +37,14 @@ public final class SellMenuAutomation extends Module {
         return c.gui.screen()==null?"":c.gui.screen().getTitle().getString().toLowerCase(Locale.ROOT);
     }
     static int grid(ChestMenu m){return Math.min(m.getRowCount()*9,m.slots.size());}
+    static boolean itemIs(ItemStack stack,String id){return !stack.isEmpty()&&BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("minecraft:"+id);}
     static int sellButton(ChestMenu m){
         int green=-1;
         for(int i=0;i<grid(m);i++){
             ItemStack s=m.getSlot(i).getItem();
             if(s.isEmpty())continue;
             if(s.getHoverName().getString().toLowerCase(Locale.ROOT).contains("sell"))return i;
-            if(s.is(Items.LIME_STAINED_GLASS_PANE)||s.is(Items.GREEN_STAINED_GLASS_PANE))green=i;
+            if(itemIs(s,"lime_stained_glass_pane")||itemIs(s,"green_stained_glass_pane"))green=i;
         }
         return green;
     }

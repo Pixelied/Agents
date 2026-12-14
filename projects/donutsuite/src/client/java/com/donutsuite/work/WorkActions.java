@@ -57,7 +57,7 @@ public final class WorkActions {
         c.player.getInventory().setSelectedSlot(slot);
         aim(c,hit.getLocation());
         boolean ok=first?c.gameMode.startDestroyBlock(hit.getBlockPos(),hit.getDirection()):c.gameMode.continueDestroyBlock(hit.getBlockPos(),hit.getDirection());
-        if(ok)c.player.swing(InteractionHand.MAIN_HAND);
+        
         return ok;
     }
     /** Walk only along confirmed clear, supported, same-height cells. */
