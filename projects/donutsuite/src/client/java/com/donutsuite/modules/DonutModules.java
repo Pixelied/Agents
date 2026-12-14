@@ -122,10 +122,8 @@ public final class DonutModules {
         // Conservative command macros. Dry-run is ON by default and can be disabled per module.
         modules.add(new CommandMacroModule("auto_rtp", "Auto RTP",
                 "Rate-limited /rtp macro. Dry-run is enabled by default.", "rtp", 30));
-        modules.add(new CommandMacroModule("auto_sell", "Auto Sell",
-                "Rate-limited /sell macro. Dry-run is enabled by default.", "sell", 60, ModuleCategory.ECONOMY));
-        modules.add(new CommandMacroModule("auto_spawner_sell", "Auto Spawner Sell",
-                "Configurable rate-limited sell command macro. Verify the server command before disabling dry-run.", "sell", 120, ModuleCategory.ECONOMY));
+        modules.add(new SellMenuAutomation());
+        modules.add(new SpawnerSellAutomation());
         modules.add(new CommandMacroModule("auto_tpahere", "Auto TPAHere",
                 "Rate-limited teleport-request macro. Edit the command field in donutsuite.json.", "tpahere player", 30));
         modules.add(new CommandMacroModule("auto_relog_method", "Auto Relog Method",
@@ -137,6 +135,8 @@ public final class DonutModules {
         modules.add(new CommandMacroModule("relog", "Relog",
                 "Configurable hub/rejoin command macro. Does not force-close the client connection.", "hub", 300));
 
+        modules.add(new AreaDiggerPort());
+        modules.add(new BuilderPort());
         modules.add(new AutoMineModule("auto_mine", "AutoMine",
                 "Holds the normal attack input while enabled. Use only where automated mining is permitted.", false));
         modules.add(new AutoMineModule("auto_sell_axe", "Auto Sell Axe",

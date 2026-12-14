@@ -1,7 +1,7 @@
 name: Donut Suite 26.3 build
 on:
   push:
-    branches: [project/donutsuite-26-3]
+    branches: [project/donutsuite-26-3, feat/donutsuite-source-port-93d7]
     paths:
       - 'projects/donutsuite/**'
   workflow_dispatch:
@@ -57,16 +57,16 @@ jobs:
           gradle-version: '9.8.2'
           cache-read-only: false
       - name: Install virtual display and software graphics
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers libgl1-mesa-dri
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers libgl1-mesa-dri libflite1
       - name: Launch actual Minecraft client and open Mod Menu configuration
         shell: bash
         run: |
           set +e
-          DONUTSUITE_CI_SMOKE=1 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a timeout 240s gradle --no-daemon runClient --args="--demo --width 854 --height 480" > runtime-smoke.txt 2>&1
+          DONUTSUITE_CI_SMOKE=1 LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null xvfb-run -a -s '-screen 0 1280x800x24 +extension GLX' timeout 120s gradle --no-daemon runClient --args="--width 1280 --height 800" > runtime-smoke.txt 2>&1
           status=$?
           set -e
           cat runtime-smoke.txt
-          grep -F "CI smoke PASS: 35 unique modules, disabled defaults, Mod Menu configuration opened." runtime-smoke.txt
+          grep -F "CI smoke PASS: 40 unique modules, disabled defaults, Mod Menu configuration opened." runtime-smoke.txt
           if [ "$status" -ne 0 ] && [ "$status" -ne 124 ]; then
             exit "$status"
           fi

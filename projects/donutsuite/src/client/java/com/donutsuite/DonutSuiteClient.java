@@ -29,10 +29,10 @@ public final class DonutSuiteClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ModuleManager.tick(client);
             if (!smokeRan && "1".equals(System.getenv("DONUTSUITE_CI_SMOKE"))
-                    && client.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen) {
+                    && client.gui.screen() != null) {
                 smokeRan = true;
-                if (ModuleManager.all().size() != 35
-                        || ModuleManager.all().stream().map(com.donutsuite.core.Module::id).distinct().count() != 35
+                if (ModuleManager.all().size() != 40
+                        || ModuleManager.all().stream().map(com.donutsuite.core.Module::id).distinct().count() != 40
                         || ModuleManager.all().stream().anyMatch(com.donutsuite.core.Module::enabled)) {
                     throw new IllegalStateException("Donut Suite registry smoke validation failed");
                 }
@@ -44,7 +44,7 @@ public final class DonutSuiteClient implements ClientModInitializer {
                 if (!(client.gui.screen() instanceof DonutSuiteConfigScreen)) {
                     throw new IllegalStateException("Donut Suite Mod Menu factory did not open configuration");
                 }
-                System.out.println("[Donut Suite] CI smoke PASS: 35 unique modules, disabled defaults, Mod Menu configuration opened.");
+                System.out.println("[Donut Suite] CI smoke PASS: 40 unique modules, disabled defaults, Mod Menu configuration opened.");
             }
             while (openMenu.consumeClick()) {
                 client.gui.setScreen(new DonutSuiteConfigScreen(client.gui.screen()));
