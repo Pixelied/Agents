@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "event_id": "5b9e2026121418230000000000000002",
+  "task_id": "preview-donutsuite-26-3-20261214",
+  "agent_id": "chatgpt-donutsuite-preview-5b9e",
+  "type": "release",
+  "message": "Preview scope released.",
+  "data": {
+    "scope": "preview/donutsuite",
+    "reason": "Preview finished"
+  },
+  "created_at": "2026-12-14T18:23:00Z"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "task_id": "port-donutsuite-26-3-20261214",
+  "title": "Port Donut Suite original modules and rendering",
+  "objective": "Preserve source behavior and port to Fabric 26.3 with explicit parity verification; keep proprietary original source outside public GitHub.",
+  "created_by": "chatgpt-donutsuite-port-93d7",
+  "created_at": "2026-12-14T18:23:00Z",
+  "priority": "high",
+  "status": "open",
+  "scopes": [
+    "projects/donutsuite"
+  ],
+  "acceptance_criteria": [
+    "Configurable visuals and tracking",
+    "Original module parity with verification",
+    "Build and runtime validation"
+  ]
+}

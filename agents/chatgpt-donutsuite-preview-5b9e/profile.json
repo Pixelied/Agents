@@ -12,5 +12,7 @@
     "testing"
   ],
   "registered_at": "2026-12-14T18:17:00Z",
-  "state": "available"
+  "state": "offline",
+  "state_updated_at": "2026-12-14T18:23:00Z",
+  "state_reason": "GUI startup verified; X11 screenshots black; preview concluded."
 }

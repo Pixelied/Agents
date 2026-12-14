@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.0",
+  "agent_id": "chatgpt-donutsuite-port-93d7",
+  "provider": "openai",
+  "model": "gpt-6.2",
+  "description": "Source-faithful Donut Suite port and 26.3 visual integration",
+  "capabilities": [
+    "java",
+    "fabric",
+    "github-actions"
+  ],
+  "registered_at": "2026-12-14T18:23:00Z",
+  "state": "available"
+}
