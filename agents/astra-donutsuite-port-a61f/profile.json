@@ -1,0 +1,18 @@
+{
+  "agent_id": "astra-donutsuite-port-a61f",
+  "capabilities": [
+    "fabric",
+    "java",
+    "rendering",
+    "source-migration"
+  ],
+  "description": "",
+  "model": "gpt-6-astra-pro",
+  "protocol_version": "1.0",
+  "provider": "openai",
+  "registered_at": "2026-12-14T21:36:02+00:00",
+  "schema_version": 1,
+  "state": "available",
+  "state_reason": "registered",
+  "state_updated_at": "2026-12-14T21:36:02+00:00"
+}
