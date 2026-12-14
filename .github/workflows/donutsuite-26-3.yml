@@ -20,14 +20,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '9.8.2'
+          cache-read-only: false
       - name: Compile and test
-        run: gradle --no-daemon clean build --stacktrace
+        run: gradle --no-daemon clean build
       - name: Verify distributable JAR
         run: python3 ci/verify_jar.py
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: donutsuite-26.3-jar
           path: projects/donutsuite/build/libs/donutsuite-*.jar
