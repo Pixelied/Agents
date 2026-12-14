@@ -1,64 +1,143 @@
 package com.donutsuite.core;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
-
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 
+/** Persists every setting plus original extra state, keybinds, and named presets. */
 public final class ConfigManager {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("donutsuite.json");
-
+    private static final Path ROOT = FabricLoader.getInstance().getConfigDir();
+    private static final AtomicJsonStore STORE = new AtomicJsonStore(ROOT.resolve("donutsuite.json"));
+    private static final Path PRESETS = ROOT.resolve("donutsuite/presets");
+    private static JsonObject retained = new JsonObject();
+    private static String lastError;
+    private static boolean readable = true;
     private ConfigManager() { }
 
+    public static String lastError() { return lastError; }
+
     public static void load(List<Module> modules) {
-        if (!Files.exists(FILE)) return;
+        lastError = null;
         try {
-            JsonObject root = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), JsonObject.class);
-            if (root == null || !root.has("modules") || !root.get("modules").isJsonObject()) return;
-            JsonObject moduleData = root.getAsJsonObject("modules");
-            for (Module module : modules) {
-                if (!moduleData.has(module.id()) || !moduleData.get(module.id()).isJsonObject()) continue;
-                JsonObject data = moduleData.getAsJsonObject(module.id());
-                if (data.has("settings") && data.get("settings").isJsonObject()) {
-                    JsonObject settings = data.getAsJsonObject("settings");
-                    for (Setting<?> setting : module.settings()) {
-                        JsonElement value = settings.get(setting.id());
-                        if (value != null) setting.deserialize(value);
-                    }
-                }
-                if (data.has("enabled")) module.setEnabled(data.get("enabled").getAsBoolean());
-            }
-        } catch (Exception exception) {
-            System.err.println("[Donut Suite] Could not load config: " + exception.getMessage());
+            retained = STORE.read();
+            readable = true;
+            apply(retained, modules);
+        } catch (IOException error) {
+            readable = false;
+            report("load configuration", error);
         }
     }
 
-    public static void save(List<Module> modules) {
-        JsonObject root = new JsonObject();
-        root.addProperty("schema", 1);
-        JsonObject moduleData = new JsonObject();
+    static void apply(JsonObject root, List<Module> modules) {
+        if (!root.has("modules") || !root.get("modules").isJsonObject()) return;
+        JsonObject moduleData = root.getAsJsonObject("modules");
         for (Module module : modules) {
-            JsonObject data = new JsonObject();
+            JsonElement entry = moduleData.get(module.id());
+            if (entry == null || !entry.isJsonObject()) continue;
+            JsonObject data = entry.getAsJsonObject();
+            if (data.has("settings") && data.get("settings").isJsonObject()) {
+                JsonObject settings = data.getAsJsonObject("settings");
+                for (Setting<?> setting : module.settings()) {
+                    JsonElement value = settings.get(setting.id());
+                    if (value == null) continue;
+                    try { setting.deserialize(value); }
+                    catch (RuntimeException malformed) { report(module.id() + "/" + setting.id(), malformed); }
+                }
+            }
+            if (data.has("keybind")) {
+                try { module.setKeybind(data.get("keybind").getAsInt()); }
+                catch (RuntimeException malformed) { report(module.id() + " keybind", malformed); }
+            }
+            if (data.has("extra")) {
+                try { module.loadExtraData(data.get("extra").deepCopy()); }
+                catch (RuntimeException malformed) { report(module.id() + " extra state", malformed); }
+            }
+            if (data.has("enabled")) {
+                try { module.setEnabled(data.get("enabled").getAsBoolean()); }
+                catch (RuntimeException failed) { report(module.id() + " enabled state", failed); }
+            }
+        }
+    }
+
+    static JsonObject snapshot(List<Module> modules, JsonObject previous) {
+        JsonObject root = previous.deepCopy();
+        root.addProperty("schema", 2);
+        JsonObject moduleData = root.has("modules") && root.get("modules").isJsonObject()
+                ? root.getAsJsonObject("modules") : new JsonObject();
+        for (Module module : modules) {
+            JsonElement old = moduleData.get(module.id());
+            JsonObject data = old != null && old.isJsonObject() ? old.getAsJsonObject().deepCopy() : new JsonObject();
             data.addProperty("enabled", module.enabled());
-            JsonObject settings = new JsonObject();
+            data.addProperty("keybind", module.keybind());
+            JsonObject settings = data.has("settings") && data.get("settings").isJsonObject()
+                    ? data.getAsJsonObject("settings").deepCopy() : new JsonObject();
             for (Setting<?> setting : module.settings()) settings.add(setting.id(), setting.serialize());
             data.add("settings", settings);
+            data.add("extra", module.saveExtraData());
             moduleData.add(module.id(), data);
         }
         root.add("modules", moduleData);
+        return root;
+    }
+
+    public static boolean save(List<Module> modules) {
+        if (!readable) return false; // Preserve a damaged file until a valid config is loaded.
         try {
-            Files.createDirectories(FILE.getParent());
-            Files.writeString(FILE, GSON.toJson(root), StandardCharsets.UTF_8);
-        } catch (IOException exception) {
-            System.err.println("[Donut Suite] Could not save config: " + exception.getMessage());
+            JsonObject next = snapshot(modules, retained);
+            STORE.write(next);
+            retained = next;
+            lastError = null;
+            return true;
+        } catch (IOException | RuntimeException error) {
+            report("save configuration", error);
+            return false;
         }
+    }
+
+    private static Path presetPath(String name) {
+        String clean = name.strip();
+        if (clean.isEmpty() || clean.length() > 64 || !clean.matches("[A-Za-z0-9 _.-]+")
+                || clean.equals(".") || clean.equals("..")) {
+            throw new IllegalArgumentException("Use 1-64 letters, numbers, spaces, dots, underscores or hyphens.");
+        }
+        Path path = PRESETS.resolve(clean + ".json").normalize();
+        if (!path.getParent().equals(PRESETS)) throw new IllegalArgumentException("Invalid preset name");
+        return path;
+    }
+
+    public static List<String> listPresets() {
+        if (!Files.isDirectory(PRESETS)) return List.of();
+        try (var files = Files.list(PRESETS)) {
+            return files.filter(Files::isRegularFile).map(path -> path.getFileName().toString())
+                    .filter(name -> name.toLowerCase(Locale.ROOT).endsWith(".json"))
+                    .map(name -> name.substring(0, name.length() - 5)).sorted(String.CASE_INSENSITIVE_ORDER).toList();
+        } catch (IOException error) {
+            report("list presets", error);
+            return List.of();
+        }
+    }
+
+    public static void savePreset(String name, List<Module> modules) throws IOException {
+        new AtomicJsonStore(presetPath(name)).write(snapshot(modules, retained));
+    }
+
+    public static void loadPreset(String name, List<Module> modules) throws IOException {
+        Path path = presetPath(name);
+        if (!Files.isRegularFile(path)) throw new IOException("Preset does not exist: " + name);
+        JsonObject data = new AtomicJsonStore(path).read();
+        ModuleManager.applyConfiguration(() -> apply(data, modules));
+        retained = data;
+        readable = true;
+        ModuleManager.configChanged();
+    }
+
+    private static void report(String operation, Exception error) {
+        lastError = "Could not " + operation + ": " + error.getMessage();
+        System.err.println("[Donut Suite] " + lastError);
     }
 }

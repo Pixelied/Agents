@@ -1,0 +1,1479 @@
+{
+  "schema_version": 1,
+  "target": {
+    "minecraft": "26.3",
+    "loader": "Fabric",
+    "java": 25
+  },
+  "baseline_commit": "273cfbc6a67493d020742f4f54887f0587dc5929",
+  "notes": [
+    "Audited is not ported. Compiled is not behaviorally verified.",
+    "Setting counts are static definitions and can include conditional settings.",
+    "Supporting helper classes are not counted as standalone modules."
+  ],
+  "modules": [
+    {
+      "id": "activity-inspector",
+      "display_name": "ActivityInspector",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ActivityInspector",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ActivityInspector.java",
+          "sha256": "e28d7ef3337eabebd5d6360438e81e054944554dd0df1061eb4ed01ebddc6273",
+          "lines": 274,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "amethyst-esp",
+      "display_name": "AmethystEsp",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "AmethystEsp",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AmethystEsp.java",
+          "sha256": "92ed3580510fa832ddd068a29c6d16d114ff02f7a68e99b506eb053cf2e3e035",
+          "lines": 421,
+          "setting_definitions": 9
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "anchor-hunter",
+      "display_name": "AnchorHunter",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AnchorHunter",
+          "path": "com/corz/client/categories/bots/AnchorHunter.java",
+          "sha256": "69620504d7f4a5fd6ee583ab1cd0028c474c9a128bd2800aa98028b148bc9e1e",
+          "lines": 2192,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "anti-vanish",
+      "display_name": "AntiVanish",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AntiVanish",
+          "path": "com/corz/client/categories/donutsmp/AntiVanish.java",
+          "sha256": "f324fb9a02793330a5df1d818c3b29e7b5a60b82d2b258b54ef71bd46e91850b",
+          "lines": 526,
+          "setting_definitions": 0
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "area-miner",
+      "display_name": "AutoAreaMiner",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoAreaMiner",
+          "path": "com/corz/client/categories/bots/AutoAreaMiner.java",
+          "sha256": "6abf6806d53df80e68cb317164430e3dae40172d9001919794b4f05e7f8d5595",
+          "lines": 573,
+          "setting_definitions": 31
+        },
+        {
+          "client": "Gooba",
+          "class": "AreaDig",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AreaDig.java",
+          "sha256": "57c9d28881ff4aedda5737482a3db8ff896c63ecdfab8602b8a0ed4b0a2f6aba",
+          "lines": 973,
+          "setting_definitions": 15
+        },
+        {
+          "client": "Gooba",
+          "class": "AutoAreaDigger",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoAreaDigger.java",
+          "sha256": "14bc80b3afd9d93019c92ee13b3d0de6a10ccda6126c9d9b9d441fb8d98d2e0b",
+          "lines": 4848,
+          "setting_definitions": 12
+        }
+      ],
+      "required_features": [
+        "original layer and pass traversal",
+        "pathfinding and stuck recovery",
+        "rotation and movement arbitration",
+        "tool selection and inventory swaps",
+        "durability repair",
+        "food handling",
+        "fluid and obstacle handling",
+        "safe region boundaries",
+        "leftover cleanup",
+        "all original settings",
+        "selection and path previews",
+        "stop and disconnect input release"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-auction-flipper",
+      "display_name": "AutoAuctionFlipper",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoAuctionFlipper",
+          "path": "com/corz/client/categories/bots/AutoAuctionFlipper.java",
+          "sha256": "100224b3cb5254fe74915128bdcbc3dc722349352290622575a78f7d907285c3",
+          "lines": 1470,
+          "setting_definitions": 32
+        }
+      ],
+      "required_features": [
+        "auction parsing",
+        "price evaluation",
+        "purchase and relisting state machine",
+        "chat receipt handling",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-builder",
+      "display_name": "AutoBuilder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoBuilder",
+          "path": "com/corz/client/categories/bots/AutoBuilder.java",
+          "sha256": "b3f4350eaba4bdccdcbdfb15c0eeebcfd830c7d1eb2e9a0909e60316edad0948",
+          "lines": 58646,
+          "setting_definitions": 150
+        }
+      ],
+      "required_features": [
+        "original schematic parsing and block-state properties",
+        "placement planning",
+        "support and dependency analysis",
+        "material management and restocking",
+        "pathfinding and movement recovery",
+        "server-confirmed placement tracking",
+        "orientation and silent rotation hooks",
+        "all original settings and presets",
+        "schematic and route previews",
+        "world change cleanup"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-elytra-finder",
+      "display_name": "AutoElytraFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoElytraFinder",
+          "path": "com/corz/client/categories/bots/AutoElytraFinder.java",
+          "sha256": "10a3e8a027c8907d010e4ae2b0af9ba9732c0d93006433023e89602b8c268846",
+          "lines": 5179,
+          "setting_definitions": 9
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-elytra-pilot",
+      "display_name": "AutoElytraPilot",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoElytraPilot",
+          "path": "com/corz/client/categories/bots/AutoElytraPilot.java",
+          "sha256": "9f010b31f5a998c7bd5229c6967fe96c9c87ca7dfa3edaa1bb1daa16ffd6d796",
+          "lines": 2810,
+          "setting_definitions": 13
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-mine",
+      "display_name": "AutoMine",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AutoMine",
+          "path": "com/corz/client/categories/donutsmp/AutoMine.java",
+          "sha256": "6b04660f67742f84db7e968821170f25ffb048d5794f6bf50e427f81ee90dd3a",
+          "lines": 238,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-relog-method",
+      "display_name": "AutoRelogMethod",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "AutoRelogMethod",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoRelogMethod.java",
+          "sha256": "da2b6685b0317d071f8ff7f79b11a447c5f71018aa812415d3505ca8e2188e14",
+          "lines": 141,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-rtp",
+      "display_name": "AutoRTP",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "AutoRTP",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoRTP.java",
+          "sha256": "b30c2b34fea516a54e88799f076ced82532e6d9c80f97fc3a6ffaff1f426b257",
+          "lines": 84,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-sell",
+      "display_name": "AutoSell",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AutoSell",
+          "path": "com/corz/client/categories/donutsmp/AutoSell.java",
+          "sha256": "5fbf64d0a48610cad16ae5f19e3fd971d4706bfe6c0c15ad05d8a4d9445b4b49",
+          "lines": 167,
+          "setting_definitions": 6
+        },
+        {
+          "client": "Gooba",
+          "class": "AutoSell",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoSell.java",
+          "sha256": "df0fa58dff0341ec61b6a7a27256d6431101910321fc34924754789b59cfffd5",
+          "lines": 543,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original menu state machine",
+        "item selection policy",
+        "all original settings",
+        "acknowledged inventory changes"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-sell-axe",
+      "display_name": "AutoSellAxe",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "AutoSellAxe",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoSellAxe.java",
+          "sha256": "3feb867b4989e0a363a30f84cf5d0188292cf5279515a65efda76c0219bbdec1",
+          "lines": 66,
+          "setting_definitions": 0
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-sell-chest",
+      "display_name": "AutoSellChest",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.AutoSellChest",
+          "path": "com/corz/client/categories/donutsmp/AutoSellChest.java",
+          "sha256": "d99e00497ef06d06a1170a314b9b6106e2dd734c18e71b152f440f7ab816c341",
+          "lines": 433,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "chest retrieval state machine",
+        "sale menu cycle",
+        "all original settings",
+        "container identity and acknowledgement"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-spawner-sell",
+      "display_name": "AutoSpawnerSell",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "AutoSpawnerSell",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoSpawnerSell.java",
+          "sha256": "e1eae85a501bde05a7f5d8dfd310b6abe9f4834ee3ddfe56eb55a8aea4bc9ccf",
+          "lines": 293,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "spawner container cycle",
+        "menu recognition",
+        "all original settings",
+        "acknowledged inventory changes"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-tool",
+      "display_name": "AutoTool",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.misc.AutoTool",
+          "path": "com/corz/client/categories/misc/AutoTool.java",
+          "sha256": "3e6136ed22e15ae68f0a84e7f1386bbe4b1e02136bb12a319851ab18e0a0a4d9",
+          "lines": 86,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-tpa-here",
+      "display_name": "AutoTpaHere",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.AutoTpaHere",
+          "path": "com/corz/client/categories/bots/AutoTpaHere.java",
+          "sha256": "923fc2afe1a07f3db8a30e9c20d549815acad7aaa77b76831c38424442eb189e",
+          "lines": 403,
+          "setting_definitions": 7
+        },
+        {
+          "client": "Gooba",
+          "class": "AutoTpahere",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AutoTpahere.java",
+          "sha256": "ca2eb40c441cbee4bdffb6e1772d4f766a64f9fed9fd47a6c5a233ebdbc5a79b",
+          "lines": 75,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "auto-villager-trade",
+      "display_name": "VillagerTradeBot",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.VillagerTradeBot",
+          "path": "com/corz/client/categories/bots/VillagerTradeBot.java",
+          "sha256": "d85126a5599fe9a6498024779774c4f0e00c4137086ec26519e94d919913a3ad",
+          "lines": 4237,
+          "setting_definitions": 35
+        }
+      ],
+      "required_features": [
+        "villager selection",
+        "trade selection",
+        "material and inventory management",
+        "movement and recovery",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "bedrock-void-esp",
+      "display_name": "BedrockVoidEsp",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "BedrockVoidEsp",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/BedrockVoidEsp.java",
+          "sha256": "e41d47f97c345ab1535ab491326a0272db38b0acaa85a5729d05851ac840f3ba",
+          "lines": 606,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "better-trident",
+      "display_name": "BetterTrident",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "BetterTrident",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/BetterTrident.java",
+          "sha256": "64378a4977643b2a06be30d1262068a3a5c57c8b2eacfd3538afb3ee4a5d3a7e",
+          "lines": 44,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "block-esp",
+      "display_name": "BlockESP",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.BlockESP",
+          "path": "com/corz/client/categories/visuals/BlockESP.java",
+          "sha256": "aacb3f43a948679e586c8a9af935a6794432e1b5378479c63ce53d1fefbaaf2c",
+          "lines": 249,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "bloodhound",
+      "display_name": "Bloodhound",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.Bloodhound",
+          "path": "com/corz/client/categories/donutsmp/Bloodhound.java",
+          "sha256": "bde6c2427c5f6c2095688b71c9eeabbbddd9b69f37a7f3211f30c8ef498f0c4e",
+          "lines": 628,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "bone-dropper",
+      "display_name": "BoneDropper",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.BoneDropper",
+          "path": "com/corz/client/categories/donutsmp/BoneDropper.java",
+          "sha256": "0886d28f22e77eb83bba6d6c9ef5394347f4d1670ba83b256296f1ebce9184e1",
+          "lines": 846,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "chunk-finder",
+      "display_name": "ChunkFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.ChunkFinder",
+          "path": "com/corz/client/categories/donutsmp/ChunkFinder.java",
+          "sha256": "1b8cefc793e8536e5b7679101f23e0afb0fce30b4164392c6a6c423530ef7310",
+          "lines": 2184,
+          "setting_definitions": 13
+        },
+        {
+          "client": "Gooba",
+          "class": "ChunkFinder",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ChunkFinder.java",
+          "sha256": "be24800593e60cad4904603d63423b8c8565ec4a8ca8dd39dfb6bb8d0d0f4ffe",
+          "lines": 530,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "chunk-finder-v2",
+      "display_name": "ChunkFinderV2",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.ChunkFinderV2",
+          "path": "com/corz/client/categories/donutsmp/ChunkFinderV2.java",
+          "sha256": "be7b281bd73ab7ad12f223ea142dd6002c093f462c8deba1efad4e722f37a726",
+          "lines": 1895,
+          "setting_definitions": 13
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "chunk-scanner",
+      "display_name": "ChunkScanner",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "ChunkScanner",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ChunkScanner.java",
+          "sha256": "b6f0ebf488aa38c95cd58d24c2893dd65a6bf0a82579c6d3ffa3a2116c92ab44",
+          "lines": 987,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "crystal-pvp-bot",
+      "display_name": "CrystalPvpBot",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.CrystalPvpBot",
+          "path": "com/corz/client/categories/bots/CrystalPvpBot.java",
+          "sha256": "6fcc82a8ffb303cf8c5feaf8afe87301f4f90cac5f803587962d7fe683fb4ccf",
+          "lines": 207,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Combat bot outside the utility scope."
+    },
+    {
+      "id": "deep-player-finder",
+      "display_name": "DeepPlayerFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.DeepPlayerFinder",
+          "path": "com/corz/client/categories/donutsmp/DeepPlayerFinder.java",
+          "sha256": "237e5335c1d7becfa588ac181940a353da3516b5df72b18bbf982b3fa23cdc51",
+          "lines": 242,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "fake-pay",
+      "display_name": "FakePay",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.FakePay",
+          "path": "com/corz/client/categories/donutsmp/FakePay.java",
+          "sha256": "230732f0c871e6c3b5d1e7030f6ffb1688a379e6830bcdf68108d5f7a715b008",
+          "lines": 222,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Fabricates local payment feedback; not real economy automation."
+    },
+    {
+      "id": "fake-ranks",
+      "display_name": "FakeRanks",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "FakeRanks",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/FakeRanks.java",
+          "sha256": "424dd1518ce8b86d3997da3d0e0a0d9c9793030b79d4eca86cb981ad564e036f",
+          "lines": 147,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Changes displayed ranks locally."
+    },
+    {
+      "id": "fake-scoreboard",
+      "display_name": "FakeScoreboard",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "FakeScoreboard",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/FakeScoreboard.java",
+          "sha256": "e4df36a124b531287b51b3feb850eb764502a54fcd7bd5f8db9e3b947bf3b801",
+          "lines": 486,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Changes the local scoreboard display."
+    },
+    {
+      "id": "fake-stats",
+      "display_name": "FakeStats",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.FakeStats",
+          "path": "com/corz/client/categories/donutsmp/FakeStats.java",
+          "sha256": "063124d44e8d9609f3e361d782f29052fbb3a8b4eb2f14fb52822a742093b35c",
+          "lines": 216,
+          "setting_definitions": 13
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Changes displayed statistics, without providing utility automation."
+    },
+    {
+      "id": "gambling-rigger",
+      "display_name": "GamblingRigger",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.GamblingRigger",
+          "path": "com/corz/client/categories/donutsmp/GamblingRigger.java",
+          "sha256": "13297354b2a7167ace76d9fc51c2bda2c4ddecad37726b8207aa02abeacf4645",
+          "lines": 304,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Not part of the mining, building, detection or economy utility scope."
+    },
+    {
+      "id": "home-method",
+      "display_name": "HomeMethod",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "HomeMethod",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/HomeMethod.java",
+          "sha256": "e90be58e2f18268205582184bcb57eb95cc1d8106bebd66eb592f366ced5c4dc",
+          "lines": 132,
+          "setting_definitions": 0
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "inventory-cleaner",
+      "display_name": "InventoryCleaner",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.misc.InventoryCleaner",
+          "path": "com/corz/client/categories/misc/InventoryCleaner.java",
+          "sha256": "78230924a82ed8ce557011f1230575b67ea909d2f685dab73e0efa7e2cd886e5",
+          "lines": 273,
+          "setting_definitions": 7
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "loot-esp",
+      "display_name": "LootESP",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.LootESP",
+          "path": "com/corz/client/categories/visuals/LootESP.java",
+          "sha256": "ab9f5ba5ab493e25f427e26e9fb31be08f52b80f3475d17dcbcaf85c20012d3c",
+          "lines": 412,
+          "setting_definitions": 11
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "mob-esp",
+      "display_name": "MobESP",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.MobESP",
+          "path": "com/corz/client/categories/visuals/MobESP.java",
+          "sha256": "64b2abfae5ad2c6d94f4fbbe1ec007149f9f2229af743fb670b7915f54caecf8",
+          "lines": 170,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "motion-scanner",
+      "display_name": "MotionScanner",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "MotionScanner",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/MotionScanner.java",
+          "sha256": "f58a47bd6d35007c5eac668e657a663383b0118472aa8c381992feb80cc74232",
+          "lines": 728,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "netherite-finder",
+      "display_name": "NetheriteFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.NetheriteFinder",
+          "path": "com/corz/client/categories/donutsmp/NetheriteFinder.java",
+          "sha256": "12844edae34291c49b8fdd48e3b37f546e5a6d19d369cb47656675051fe91aa2",
+          "lines": 440,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "panic-order",
+      "display_name": "PanicOrder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "PanicOrder",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/PanicOrder.java",
+          "sha256": "a1bf646c3a70a87af8e4817a4837886f737bbf7706af8c1908756bd9e02a449a",
+          "lines": 290,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "player-esp",
+      "display_name": "PlayerESP",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.PlayerESP",
+          "path": "com/corz/client/categories/visuals/PlayerESP.java",
+          "sha256": "37a929a5536816ee5ce80517ceda2d6fb3bbdee0efd0dd9e6748ea9fe80096ef",
+          "lines": 345,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "prime-chunk-finder",
+      "display_name": "PrimeChunkFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "PrimeChunkFinder",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/PrimeChunkFinder.java",
+          "sha256": "ab394a5390718975075845c1b4d5300f97afd5083ea48ce990e36232b381f838",
+          "lines": 320,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "region-map",
+      "display_name": "RegionMap",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.RegionMap",
+          "path": "com/corz/client/categories/donutsmp/RegionMap.java",
+          "sha256": "377adfacdd5e58dea591e498a23140235068b3c9c9faf69b08480c485b1751f5",
+          "lines": 583,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "relog",
+      "display_name": "Relog",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.Relog",
+          "path": "com/corz/client/categories/donutsmp/Relog.java",
+          "sha256": "b84671c90f9dad80641cbc535470bc0a5baaa44470ed1145087fef0e7205974a",
+          "lines": 169,
+          "setting_definitions": 1
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "rtp-base-alert",
+      "display_name": "RtpBaseAlert",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.RtpBaseAlert",
+          "path": "com/corz/client/categories/bots/RtpBaseAlert.java",
+          "sha256": "92938dc66a9375d79bdb4bd4a86507ab7538892b1cfec36b051e21189843b95e",
+          "lines": 362,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "seed-analyzer",
+      "display_name": "SeedAnalyzer",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SeedAnalyzer",
+          "path": "com/corz/client/categories/donutsmp/SeedAnalyzer.java",
+          "sha256": "d4d6b2b307484780995c33dc417d2ea21e4551f119a9822e1d365fae33415eb4",
+          "lines": 55,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "silent-home",
+      "display_name": "SilentHome",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SilentHome",
+          "path": "com/corz/client/categories/donutsmp/SilentHome.java",
+          "sha256": "5db6496e67ddb3444e091531c48262b623065b9c09832d7c6b53787ea806c850",
+          "lines": 332,
+          "setting_definitions": 3
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "silent-home-setter",
+      "display_name": "SilentHomeSetter",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "SilentHomeSetter",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SilentHomeSetter.java",
+          "sha256": "3d3e760b2d355893fd44a13d6adf2fec7edc4e669d6ad5b5d3ef5c9db95f7223",
+          "lines": 97,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "spawner-breaker",
+      "display_name": "SpawnerBreaker",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "SpawnerBreaker",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SpawnerBreaker.java",
+          "sha256": "cc6ebb15a725b8b0a10ff293b66e9bdac6362ab2cbf12223c429b02252b9954d",
+          "lines": 177,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "spawner-dropper",
+      "display_name": "SpawnerDropper",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "SpawnerDropper",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SpawnerDropper.java",
+          "sha256": "e48cbe3b508c0607cd5f02290b7f8db3d98cf1d173af2639c5837bc5ef290b50",
+          "lines": 237,
+          "setting_definitions": 4
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "spawner-finder",
+      "display_name": "SpawnerFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.SpawnerFinder",
+          "path": "com/corz/client/categories/visuals/SpawnerFinder.java",
+          "sha256": "af3640119d22a6bc3b513c140698a6d938dda03e9349cb60ad35ee765b891f3b",
+          "lines": 822,
+          "setting_definitions": 25
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "spawner-protect",
+      "display_name": "SpawnerProtect",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.SpawnerProtect",
+          "path": "com/corz/client/categories/bots/SpawnerProtect.java",
+          "sha256": "e9adca426bee02763351b607e680a58891b60b2584048babd4e3df0d3ffd4a3e",
+          "lines": 559,
+          "setting_definitions": 11
+        },
+        {
+          "client": "Gooba",
+          "class": "SpawnerProtect",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SpawnerProtect.java",
+          "sha256": "1f1b22de8f98d1033f4726c63e2299b7e5a62659d8a6745d1843f4ab6ea94ec5",
+          "lines": 609,
+          "setting_definitions": 4
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "special-item-buyer",
+      "display_name": "SpecialItemBuyer",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SpecialItemBuyer",
+          "path": "com/corz/client/categories/donutsmp/SpecialItemBuyer.java",
+          "sha256": "e310402c653f5c1e57b018ea2aeb324622d51e911445b7f284457bdef2f26c3d",
+          "lines": 2087,
+          "setting_definitions": 24
+        }
+      ],
+      "required_features": [
+        "item matching",
+        "price limits",
+        "purchase confirmation",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "staff-list",
+      "display_name": "StaffList",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.StaffList",
+          "path": "com/corz/client/categories/donutsmp/StaffList.java",
+          "sha256": "3a5ddb2dad5c3c4929f4341705d4f83e4ba11962a84633d51d2300422a1484f8",
+          "lines": 432,
+          "setting_definitions": 2
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "storage-esp",
+      "display_name": "StorageESP",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.visuals.StorageESP",
+          "path": "com/corz/client/categories/visuals/StorageESP.java",
+          "sha256": "f34d1b3c46b0f7740e5902f77d027951b01fd525a61f05b3aaf64ec53c0cd54f",
+          "lines": 236,
+          "setting_definitions": 10
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "sus-chunk-finder",
+      "display_name": "SusChunkFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SusChunkFinder",
+          "path": "com/corz/client/categories/donutsmp/SusChunkFinder.java",
+          "sha256": "be68a16b5e0fd0de8a411664d9a9622ff4beefae3f11d31949f60dcf09eccf09",
+          "lines": 554,
+          "setting_definitions": 13
+        },
+        {
+          "client": "Gooba",
+          "class": "SusChunkFinder",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SusChunkFinder.java",
+          "sha256": "aeb4576128397c05d2e29782202cd7cb75579d32bd9eb9c5e3ede42b5e671de1",
+          "lines": 1324,
+          "setting_definitions": 5
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "sus-chunk-finder-v2",
+      "display_name": "SusChunkFinderV2",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.SusChunkFinderV2",
+          "path": "com/corz/client/categories/donutsmp/SusChunkFinderV2.java",
+          "sha256": "373c4909487db80a3a46cd647a1eeff641735626b717534054fbe70e1f8d724f",
+          "lines": 577,
+          "setting_definitions": 10
+        },
+        {
+          "client": "Gooba",
+          "class": "SusChunkV2",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/SusChunkV2.java",
+          "sha256": "79d069f549e238c894256768730df39e4af11ef129c4566d6cbdcd7ea0502188",
+          "lines": 696,
+          "setting_definitions": 14
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "sword-pvp-bot",
+      "display_name": "SwordPvpBot",
+      "required": false,
+      "state": "excluded",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.bots.SwordPvpBot",
+          "path": "com/corz/client/categories/bots/SwordPvpBot.java",
+          "sha256": "14c10be8bcab44bb0e580bfa9d3045aef8c941e601f8fa550cee0b9f13cc3f11",
+          "lines": 147,
+          "setting_definitions": 6
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {},
+      "reason": "Combat bot outside the utility scope."
+    },
+    {
+      "id": "tunnel-base-finder",
+      "display_name": "TunnelBaseFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "TunnelBaseFinder",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/TunnelBaseFinder.java",
+          "sha256": "379660d2636fa1ae41ba3971e03ec32bcfd2543df27cefced7752f73e97b85c9",
+          "lines": 1111,
+          "setting_definitions": 17
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "velocity-detector",
+      "display_name": "VelocityDetector",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Gooba",
+          "class": "VelocityDetector",
+          "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/VelocityDetector.java",
+          "sha256": "86232546a32afd189e0074bede2ea50a19f1c51c6e781d401d649aba33821b20",
+          "lines": 874,
+          "setting_definitions": 8
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    },
+    {
+      "id": "wandering-trader-finder",
+      "display_name": "WanderingTraderFinder",
+      "required": true,
+      "state": "audited",
+      "origins": [
+        {
+          "client": "Corz",
+          "class": "com.corz.client.categories.donutsmp.WanderingTraderFinder",
+          "path": "com/corz/client/categories/donutsmp/WanderingTraderFinder.java",
+          "sha256": "8298c22910c9b83369f27e4b96685102ba67ecc5502d277c4094502182158743",
+          "lines": 329,
+          "setting_definitions": 15
+        }
+      ],
+      "required_features": [
+        "original algorithm and supporting hooks",
+        "all original settings"
+      ],
+      "evidence": {}
+    }
+  ],
+  "supporting_helpers": [
+    {
+      "client": "Gooba",
+      "class": "AmethystLeakScan",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AmethystLeakScan.java",
+      "sha256": "ca8d3ce9280bd41356a70e51c0cd5b00cdb2b81a181294f78d7314a9d0d89212",
+      "lines": 360,
+      "setting_definitions": 0
+    },
+    {
+      "client": "Gooba",
+      "class": "AreaPreview",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/AreaPreview.java",
+      "sha256": "40bc5456fc0a67e2b0857de142b13e5b0ae768b7720d7a362aa4626a06be8126",
+      "lines": 180,
+      "setting_definitions": 0
+    },
+    {
+      "client": "Gooba",
+      "class": "BotAim",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/BotAim.java",
+      "sha256": "59088d013cb4edd868a9462834ef0f5f06d2791359095cda4040b48244e7b321",
+      "lines": 139,
+      "setting_definitions": 0
+    },
+    {
+      "client": "Gooba",
+      "class": "ChunkGrowthTracker",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ChunkGrowthTracker.java",
+      "sha256": "316083d55920f866ffe080a45ad6f4bb920be8b0f2b70810a972ffdf009801e0",
+      "lines": 189,
+      "setting_definitions": 0
+    },
+    {
+      "client": "Gooba",
+      "class": "ChunkRegionJoiner",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/ChunkRegionJoiner.java",
+      "sha256": "4277a76072c1d7eb060f2ee05012f6d7ebc8d6d6dad1e57e0cc9e48530e686d6",
+      "lines": 144,
+      "setting_definitions": 0
+    },
+    {
+      "client": "Gooba",
+      "class": "DiggerWebhook",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/DiggerWebhook.java",
+      "sha256": "f8119643440bc998eae0bd11d21e77e2dbc4cdd299e06f0e379ac89230856a73",
+      "lines": 30,
+      "setting_definitions": 0
+    },
+    {
+      "client": "Gooba",
+      "class": "GrowthEvidence",
+      "path": "src/main/java/ru/avdeeeeeva/module/impl/donut/GrowthEvidence.java",
+      "sha256": "0f7ac42fb1d3673cdf1148ae56a87f09f1db0edc2fa11d2ee991a3d926bd75de",
+      "lines": 368,
+      "setting_definitions": 0
+    }
+  ]
+}

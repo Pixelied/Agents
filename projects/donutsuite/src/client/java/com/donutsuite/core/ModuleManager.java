@@ -1,27 +1,49 @@
 package com.donutsuite.core;
 
-import com.donutsuite.modules.DonutModules;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.ServiceLoader;
+import org.slf4j.LoggerFactory;
 
 public final class ModuleManager {
     private static final List<Module> MODULES = new ArrayList<>();
     private static final AtomicBoolean CONFIG_DIRTY = new AtomicBoolean(false);
     private static int saveCooldown;
     private static boolean loading;
+    private static final Set<Integer> DOWN_KEYS = new HashSet<>();
 
     private ModuleManager() { }
 
     public static void initialize() {
         MODULES.clear();
-        DonutModules.registerAll(MODULES);
-        loading = true;
-        ConfigManager.load(MODULES);
-        loading = false;
+        List<ModuleProvider> providers = ServiceLoader.load(ModuleProvider.class).stream()
+                .map(ServiceLoader.Provider::get).toList();
+        for (ModuleProvider provider : providers) provider.register(MODULES);
+        if (MODULES.stream().map(Module::id).distinct().count() != MODULES.size()) {
+            throw new IllegalStateException("Duplicate module IDs in source providers");
+        }
+        applyConfiguration(() -> ConfigManager.load(MODULES));
+        for (Module module : MODULES) module.onConfigLoaded();
+        for (ModuleProvider provider : providers) provider.installHooks();
+    }
+
+    public static void beforeEnable(Module next) {
+        // Source cleanup may restore a module paused earlier in the registry, so rescan.
+        int limit = Math.max(8, MODULES.size() * 2);
+        for (int attempt = 0; attempt < limit; attempt++) {
+            Module owner = MODULES.stream().filter(current -> current != next && current.enabled()
+                    && (next.conflictsWith(current) || current.conflictsWith(next))).findFirst().orElse(null);
+            if (owner == null) return;
+            owner.setEnabled(false);
+            LoggerFactory.getLogger("DonutSuite").info("Released {} controls before enabling {}", owner.id(), next.id());
+        }
+        throw new IllegalStateException("Cyclic module restoration prevents control handoff to " + next.id());
     }
 
     public static List<Module> all() { return Collections.unmodifiableList(MODULES); }
@@ -35,17 +57,15 @@ public final class ModuleManager {
     }
 
     public static void tick(Minecraft client) {
-        int activeScanners = (int) MODULES.stream()
-                .filter(module -> module.enabled() && module instanceof com.donutsuite.modules.BlockScannerModule scanner
-                        && scanner.canScan(client))
-                .count();
-        WorldScanBudget.beginTick(activeScanners);
+        pollKeybinds(client);
         for (Module module : MODULES) {
             if (!module.enabled()) continue;
             try {
                 module.tick(client);
-            } catch (Throwable error) {
-                module.setEnabled(false);
+            } catch (Exception | LinkageError error) {
+                LoggerFactory.getLogger("DonutSuite").error("Module {} failed", module.id(), error);
+                try { module.setEnabled(false); }
+                catch (Exception cleanup) { error.addSuppressed(cleanup); }
                 if (client.player != null) {
                     client.player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                             "[Donut Suite] Disabled " + module.name() + " after an error: " + error.getClass().getSimpleName()));
@@ -54,9 +74,34 @@ public final class ModuleManager {
         }
         if (CONFIG_DIRTY.get() && ++saveCooldown >= 20) {
             saveCooldown = 0;
-            ConfigManager.save(MODULES);
-            CONFIG_DIRTY.set(false);
+            if (ConfigManager.save(MODULES)) CONFIG_DIRTY.set(false);
         }
+    }
+
+    private static void pollKeybinds(Minecraft client) {
+        Set<Integer> current = new HashSet<>();
+        for (Module module : MODULES) {
+            if (module.settingsOnly()) continue;
+            int key = module.keybind();
+            if (key == -1) continue;
+            boolean down = InputBindings.isDown(key);
+            if (down) current.add(key);
+            boolean inGame = client.gui.screen() == null && client.player != null;
+            if (module.holdKeybind()) {
+                module.setEnabled(down && inGame);
+            } else if (down && !DOWN_KEYS.contains(key) && inGame) {
+                module.toggle();
+            }
+        }
+        DOWN_KEYS.clear();
+        DOWN_KEYS.addAll(current);
+    }
+
+    public static void applyConfiguration(Runnable action) {
+        boolean previous = loading;
+        loading = true;
+        try { action.run(); }
+        finally { loading = previous; }
     }
 
     public static void configChanged() {
@@ -64,7 +109,6 @@ public final class ModuleManager {
     }
 
     public static void saveNow() {
-        ConfigManager.save(MODULES);
-        CONFIG_DIRTY.set(false);
+        if (ConfigManager.save(MODULES)) CONFIG_DIRTY.set(false);
     }
 }

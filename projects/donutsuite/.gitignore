@@ -3,3 +3,7 @@ build/
 run/
 .idea/
 *.iml
+private/
+inputs/
+source-overlays/
+porting/private/

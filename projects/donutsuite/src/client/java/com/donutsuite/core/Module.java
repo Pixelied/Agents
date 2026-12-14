@@ -4,6 +4,8 @@ import net.minecraft.client.Minecraft;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 
 public abstract class Module {
     private final String id;
@@ -12,6 +14,7 @@ public abstract class Module {
     private final ModuleCategory category;
     private final List<Setting<?>> settings = new ArrayList<>();
     private boolean enabled;
+    private int keybind = -1;
 
     protected Module(String id, String name, String description, ModuleCategory category) {
         this.id = id;
@@ -31,11 +34,36 @@ public abstract class Module {
     public final ModuleCategory category() { return category; }
     public final List<Setting<?>> settings() { return Collections.unmodifiableList(settings); }
     public final boolean enabled() { return enabled; }
+    public final int keybind() { return keybind; }
+    public final void setKeybind(int key) {
+        keybind = key;
+        ModuleManager.configChanged();
+    }
+    public JsonElement saveExtraData() { return JsonNull.INSTANCE; }
+    public void loadExtraData(JsonElement data) { }
+    public void onConfigLoaded() { }
+    public boolean holdKeybind() { return false; }
+    public boolean settingsOnly() { return false; }
+    /** Sources declare the controls they own, allowing the host to release an earlier owner first. */
+    public java.util.Set<String> conflictGroups() { return java.util.Set.of(); }
+    public boolean conflictsWith(Module other) {
+        return conflictGroups().stream().anyMatch(other.conflictGroups()::contains);
+    }
+    public com.donutsuite.ui.ModulePanel panel() { return null; }
 
     public final void setEnabled(boolean enabled) {
         if (this.enabled == enabled) return;
+        if (enabled) ModuleManager.beforeEnable(this);
         this.enabled = enabled;
-        if (enabled) onEnable(); else onDisable();
+        try {
+            if (enabled) onEnable(); else onDisable();
+        } catch (RuntimeException | Error error) {
+            this.enabled = false;
+            if (enabled) {
+                try { onDisable(); } catch (RuntimeException | Error cleanup) { error.addSuppressed(cleanup); }
+            }
+            throw error;
+        }
         ModuleManager.configChanged();
     }
 

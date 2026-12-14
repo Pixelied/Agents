@@ -10,6 +10,14 @@ base {
     archivesName = project.archives_base_name
 }
 
+// A user-supplied private source port is compiled locally without entering this repository.
+// Its code, resources, source JAR and compiled artifacts must stay private unless permitted.
+def privatePort = providers.gradleProperty('donutsuitePrivatePort').orNull
+def privatePortDir = privatePort == null ? null : file(privatePort)
+if (privatePortDir != null && !privatePortDir.isDirectory()) {
+    throw new GradleException("Private port directory does not exist: ${privatePortDir}")
+}
+
 loom {
     splitEnvironmentSourceSets()
     mods {
@@ -17,6 +25,22 @@ loom {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
+    }
+    if (providers.gradleProperty('donutsuiteClientTests').isPresent()) {
+        runs.client.vmArg '-Dfabric.client.gametest'
+        runs.client.vmArg '-Dfabric.client.gametest.modid=donutsuite'
+    }
+}
+
+if (providers.gradleProperty('donutsuiteClientTests').isPresent()) {
+    sourceSets.client.java.srcDir('src/clientTest/java')
+}
+
+if (privatePortDir != null) {
+    sourceSets.client.java.srcDir(new File(privatePortDir, 'src/main/java'))
+    sourceSets.main.resources.srcDir(new File(privatePortDir, 'src/main/resources'))
+    if (!providers.gradleProperty('donutsuiteClientTests').isPresent()) {
+        sourceSets.client.java.exclude('com/donutsuite/source/test/**', 'com/donutsuite/ui/SourceGuiInteractionTest.java')
     }
 }
 
@@ -40,8 +64,25 @@ dependencies {
 
 processResources {
     inputs.property 'version', project.version
+    inputs.property 'source_mixins', privatePortDir == null ? [] : fileTree(new File(privatePortDir, 'src/main/resources')).matching { include 'donutsuite*.mixins.json' }.files.collect { it.name }.sort()
+    inputs.property 'artifact_license', privatePortDir == null ? 'MIT' : 'LicenseRef-Private-Source-Composite'
+    inputs.property 'client_tests', providers.gradleProperty('donutsuiteClientTests').isPresent()
+    inputs.property 'client_test_class', providers.gradleProperty('donutsuiteTestClass').getOrElse('com.donutsuite.ci.HostClientGameTest')
     filesMatching('fabric.mod.json') {
-        expand 'version': project.version
+        expand 'version': project.version, 'artifact_license': inputs.properties.artifact_license
+    }
+    doLast {
+        def metadataFile = new File(destinationDir, 'fabric.mod.json')
+        def metadata = new groovy.json.JsonSlurper().parse(metadataFile)
+        metadata.mixins = inputs.properties.source_mixins
+        if (privatePortDir == null) {
+            metadata.name = 'Donut Suite Host'
+            metadata.description = 'Standalone integration host. Original source providers are supplied privately.'
+        }
+        if (inputs.properties.client_tests) {
+            metadata.entrypoints['fabric-client-gametest'] = [inputs.properties.client_test_class]
+        }
+        metadataFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(metadata)) + '\n'
     }
 }
 
@@ -69,3 +110,18 @@ publishing {
         }
     }
 }
+
+// Independent persistence regression; the private module algorithms have separate client/world tests.
+sourceSets {
+    hostTest {
+        java.srcDir 'src/hostTest/java'
+        compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+}
+tasks.register('hostPersistenceTest', JavaExec) {
+    dependsOn tasks.named('compileHostTestJava')
+    classpath = sourceSets.hostTest.runtimeClasspath
+    mainClass = 'com.donutsuite.ci.AtomicPersistenceTest'
+}
+tasks.named('check') { dependsOn tasks.named('hostPersistenceTest') }

@@ -3,7 +3,9 @@
   "id": "donutsuite",
   "version": "${version}",
   "name": "Donut Suite",
-  "description": "A standalone client-side DonutSMP utility suite with configurable scanners, alerts and macros.",
+  "description": "A standalone DonutSMP utility suite with source-ported automation, mining, building and rendering.",
+  "license": "${artifact_license}",
+  "mixins": [],
   "environment": "client",
   "entrypoints": {
     "client": ["com.donutsuite.DonutSuiteClient"],
