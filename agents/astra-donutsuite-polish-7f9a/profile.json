@@ -1,0 +1,18 @@
+{
+  "agent_id": "astra-donutsuite-polish-7f9a",
+  "capabilities": [
+    "fabric",
+    "java",
+    "testing",
+    "ui"
+  ],
+  "description": "Root coordinator for user-authorized Donut Suite donut-themed GUI polish, configurable GUI keyboard shortcut, selected module improvements and controlled verification.",
+  "model": "gpt-6-astra-pro",
+  "protocol_version": "1.0",
+  "provider": "openai",
+  "registered_at": "2026-12-15T03:26:06+00:00",
+  "schema_version": 1,
+  "state": "available",
+  "state_reason": "registered",
+  "state_updated_at": "2026-12-15T03:26:06+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "acceptance_criteria": [
+    "The unified GUI has a readable, responsive donut-themed layout while retaining search, categories, settings, presets, bindings and original controls.",
+    "The GUI-opening shortcut works through a rebindable Minecraft Controls entry and the interface displays its current configured binding.",
+    "Selected module improvements preserve original algorithms and settings and receive verification appropriate to the changed behavior.",
+    "Compilation and controlled client tests cover changed GUI/input behavior, configuration persistence and available graphics backends, with limits stated accurately.",
+    "Public code and CI contain only independently authored host code and metadata; proprietary source, original assets and composite artifacts remain private."
+  ],
+  "created_at": "2026-12-15T03:26:06+00:00",
+  "created_by": "astra-donutsuite-polish-7f9a",
+  "objective": "Redesign the existing Donut Suite0.4.0 GUI with a coherent donut-themed interface, improve selected useful module behavior, and make the configurable GUI-opening keyboard shortcut clear. Preserve original source implementations, settings, master ownership and persistence. The user clarified that button means keyboard shortcut; no title/pause menu button is requested. Keep proprietary implementations and assets private.",
+  "priority": "high",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scopes": [
+    "ci/donutsuite-26-3",
+    "projects/donutsuite"
+  ],
+  "status": "open",
+  "task_id": "polish-donutsuite-gui-20261215",
+  "title": "Polish Donut Suite GUI, keyboard access and selected modules"
+}

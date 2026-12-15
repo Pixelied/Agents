@@ -1,0 +1,13 @@
+{
+  "agent_id": "astra-donutsuite-polish-7f9a",
+  "created_at": "2026-12-15T03:26:06+00:00",
+  "data": {
+    "scope": "ci/donutsuite-26-3"
+  },
+  "event_id": "2ef1739cb70e464ea45a496af38d7675",
+  "message": "Claimed ci/donutsuite-26-3",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "polish-donutsuite-gui-20261215",
+  "type": "scope_claimed"
+}
