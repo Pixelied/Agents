@@ -1,0 +1,13 @@
+{
+  "agent_id": "astra-donutsuite-minimal-5d2c",
+  "created_at": "2026-12-15T04:21:50+00:00",
+  "data": {
+    "scope": "projects/donutsuite"
+  },
+  "event_id": "3b3153a72c4b433395248ce3798edd1d",
+  "message": "Released projects/donutsuite: Minimal UI source frozen, public CI and private final release gates passed, final evidence recorded; no remaining implementation work.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "refine-donutsuite-minimal-ui-20261215",
+  "type": "scope_released"
+}

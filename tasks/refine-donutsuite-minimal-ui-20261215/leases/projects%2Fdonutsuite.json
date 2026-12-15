@@ -6,8 +6,10 @@
   "intent": "Refine only the Donut Suite 0.5.1 presentation and targeted verification on the intentionally stacked verified 0.5 lineage; preserve original engines, settings and private-source boundary.",
   "owner": "astra-donutsuite-minimal-5d2c",
   "protocol_version": "1.0",
+  "release_reason": "Minimal UI source frozen, public CI and private final release gates passed, final evidence recorded; no remaining implementation work.",
+  "released_at": "2026-12-15T04:21:50+00:00",
   "schema_version": 1,
   "scope": "projects/donutsuite",
-  "state": "active",
+  "state": "released",
   "task_id": "refine-donutsuite-minimal-ui-20261215"
 }

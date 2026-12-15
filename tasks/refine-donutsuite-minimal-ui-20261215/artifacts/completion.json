@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "task": "refine-donutsuite-minimal-ui-20261215",
+  "agent": "astra-donutsuite-minimal-5d2c",
+  "captured_at": "2026-12-15T04:21:50.779708+00:00",
+  "result": "Completed the authorized 0.5.1 minimal presentation refinement with targeted verification. No unrelated automation-engine changes or new blanket parity claims.",
+  "public_implementation": {
+    "repository": "Pixelied/Agents",
+    "branch": "feat/donutsuite-minimal-ui-5d2c",
+    "commit": "2f9ab446bd1c2c17ac8bf1088cd6da154a5bed06",
+    "stacked_on": "4651df76ed87404099963e95f673ebeb2a70408a",
+    "changed_files": 7,
+    "boundary": "Independently authored host UI, version, docs, workflow and evidence metadata only. Proprietary original source/assets, private tests and composite artifacts remain outside this public repository."
+  },
+  "public_ci": {
+    "run_id": 49461502420,
+    "run_url": "https://github.com/Pixelied/Agents/actions/runs/49461502420",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 152259440137,
+        "name": "build-host",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152260058151,
+        "name": "runtime-host (OPENGL)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152260058177,
+        "name": "runtime-host (VULKAN)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16843100837,
+        "name": "donutsuite-public-host-not-the-private-mod",
+        "size_in_bytes": 181316,
+        "expires_at": "2027-03-15T04:14:58Z",
+        "expired": false,
+        "digest": "sha256:debedaa18d3040a88214c05345f2289e58e4428975845d98a223d91e623e63f5"
+      },
+      {
+        "id": 16842886295,
+        "name": "donutsuite-host-runtime-VULKAN",
+        "size_in_bytes": 147836,
+        "expires_at": "2027-03-15T04:14:58Z",
+        "expired": false,
+        "digest": "sha256:e57a901532f499ff89fe68bfb066429a863edfa187d62c90cc9aba956458fa88"
+      },
+      {
+        "id": 16842582445,
+        "name": "donutsuite-host-runtime-OPENGL",
+        "size_in_bytes": 146299,
+        "expires_at": "2027-03-15T04:14:58Z",
+        "expired": false,
+        "digest": "sha256:affbb46ac5a62d5537d64eb972a4e6eb507f9e242978ca2c9bf7d209716314c1"
+      }
+    ],
+    "scope": "Public independently authored host only. Original modules, private source/assets and the composite JAR are absent from CI inputs and outputs. GUI/source-composite behavior is evidenced separately by the private release gates.",
+    "evidence": {
+      "path": "audit/minimal051/ci/summary.json",
+      "sha256": "cdf3ef34e9077bcca101bcc3b19895c4ba54395207f85cbcc6e21d6fd22cdc2e",
+      "bytes": 3094
+    }
+  },
+  "private_production": {
+    "source_revision": "sha256:c0da085b15bc6f569a1198d8a5bc13ba4dc4885b3dfcce40b9d664539251d045",
+    "source_files": 1579,
+    "jar_sha256": "2909c7ad5ce085f989ae8077fc078d5bd7c3fa61566a52dcc2a8345d2e6d890b",
+    "jar_bytes": 25115662,
+    "java25_classes": 2388,
+    "registered_original_implementations": 73,
+    "visible_entries": 45,
+    "master_entries": 10,
+    "original_assets_byte_identical": 477,
+    "development_fixtures_absent": true,
+    "private_production_byte_identical_to_0_5": true,
+    "storage": "Private user delivery. Only small checksums and scoped result summaries are indexed publicly.",
+    "build_log": {
+      "path": "test-results/minimal051/production-build.log",
+      "sha256": "06315c34c2651e9943b95ebea20a5f073b7f79da3b2c7c9c4cbc51e44dcac81d",
+      "bytes": 4339
+    },
+    "artifact_verification": {
+      "path": "test-results/minimal051/production-jar-verification.json",
+      "sha256": "c5de295962de95922986abc3c10c149a3d0688d56a03594ac79a7100898a31e3",
+      "bytes": 30563
+    }
+  },
+  "current_release_gates": {
+    "guiOpenGL": true,
+    "guiVulkan": true,
+    "cleanProductionBuild": true,
+    "installedProductionRestart": true,
+    "exactRuntimeInventory": true,
+    "privateProductionByteIdenticalTo05": true
+  },
+  "current_gui_suites": [
+    {
+      "backend": "OpenGL",
+      "cases": 8,
+      "assertions": 348,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/minimal051/gui-opengl-final.log",
+        "sha256": "1f1faf67500335c9f967a95b0e92a0a9bc2cd2ade6bba155f77c8216330a81b9",
+        "bytes": 33980
+      }
+    },
+    {
+      "backend": "Vulkan",
+      "cases": 8,
+      "assertions": 348,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/minimal051/gui-vulkan-final.log",
+        "sha256": "540dbda2c7ba1de43d7b8de62a691d5d7b9ce7e36d0c97e5a8fe08366b1c48ac",
+        "bytes": 44889
+      }
+    }
+  ],
+  "installed_production_restart": {
+    "result": "passed",
+    "separate_fixture": true,
+    "development_classpath_used": false,
+    "sequence": "Fresh OpenGL write process followed by a separate Vulkan read process using the same isolated configuration directory.",
+    "launches": [
+      {
+        "phase": "write",
+        "backend": "OpenGL",
+        "exit_code": 0,
+        "log": "test-results/minimal051/installed-write-opengl.log",
+        "log_sha256": "a301e5c726d4aef80c294c882d9ed05404c8b8bc7402f8e57ca0f3a2c5a4ef08",
+        "passed": true
+      },
+      {
+        "phase": "read",
+        "backend": "Vulkan",
+        "exit_code": 0,
+        "log": "test-results/minimal051/installed-read-vulkan.log",
+        "log_sha256": "c2119f3aa10ebc02038349d6359ac453dcb4c42e5f42793c681004ed0a0b1042",
+        "passed": true
+      }
+    ],
+    "persistent_values_verified": [
+      "native GUI shortcut changed from default Right Shift to G",
+      "Corz appearance selection",
+      "AutoSell pinned",
+      "collapsed item selection group",
+      "last selected Auto Miner",
+      "Auto Miner Layered mode and raw module binding 65",
+      "pause_when_full false",
+      "AutoSell Chest mode and raw module binding 66",
+      "basalt and polished basalt item selection",
+      "chest refill enabled and interval 80"
+    ],
+    "evidence": {
+      "path": "test-results/minimal051/installed-jar-verification.json",
+      "sha256": "9d3ef67e615362fbd43febecde9809a65ac89fb45cf1ee12d23606aaecd7b74c",
+      "bytes": 1579
+    }
+  },
+  "final_private_metadata": [
+    {
+      "path": "delivery-minimal051/METADATA_MANIFEST.json",
+      "sha256": "4f1887f29c1d27c928a9faaffceeb3a05454725c604069b4f949f94c59bf9f58",
+      "bytes": 2770
+    },
+    {
+      "path": "delivery-minimal051/feature-parity.json",
+      "sha256": "0b2150f590f029e1f04e953b6294e2027df0a4784c2b4a1b2d9658eacd1a2208",
+      "bytes": 473839
+    },
+    {
+      "path": "audit/minimal051/metadata-review-manifest-v3.json",
+      "sha256": "5f91370e8ec052e0a6b195f3e8c9f6c20f5ade8e2a6b81b510f580bb02b9925c",
+      "bytes": 2722
+    }
+  ],
+  "limits": [
+    "Actual graphical client tests ran on Linux Mesa software OpenGL/Vulkan; Apple Silicon macOS and physical GPU/native-driver performance were not verified.",
+    "Unchanged automation engines retain their explicitly inherited evidence. They were not rerun for this presentation-only revision.",
+    "No new live DonutSMP menu, transaction-acceptance or proceeds claim is made.",
+    "Public CI artifacts contain the host only, not the private installable source-composite mod."
+  ],
+  "workspace_verification": {
+    "unit_tests": "35 passed",
+    "validator": "Exactly four unchanged pre-existing unrelated insect handoff recipient errors; no new errors and no global validator success claim."
+  }
+}

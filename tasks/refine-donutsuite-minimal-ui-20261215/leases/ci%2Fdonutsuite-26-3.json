@@ -6,8 +6,10 @@
   "intent": "Logical scope is limited to .github/workflows/donutsuite-26-3.yml for this feature branch and public host validation; no proprietary inputs or artifacts.",
   "owner": "astra-donutsuite-minimal-5d2c",
   "protocol_version": "1.0",
+  "release_reason": "Minimal UI source frozen, public CI and private final release gates passed, final evidence recorded; no remaining implementation work.",
+  "released_at": "2026-12-15T04:21:50+00:00",
   "schema_version": 1,
   "scope": "ci/donutsuite-26-3",
-  "state": "active",
+  "state": "released",
   "task_id": "refine-donutsuite-minimal-ui-20261215"
 }

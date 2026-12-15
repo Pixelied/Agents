@@ -1,0 +1,18 @@
+{
+  "agent_id": "astra-donutsuite-minimal-5d2c",
+  "created_at": "2026-12-15T04:21:50+00:00",
+  "data": {
+    "completion_manifest": "tasks/refine-donutsuite-minimal-ui-20261215/artifacts/completion.json",
+    "production_jar_sha256": "2909c7ad5ce085f989ae8077fc078d5bd7c3fa61566a52dcc2a8345d2e6d890b",
+    "public_ci_run": 49461502420,
+    "public_commit": "2f9ab446bd1c2c17ac8bf1088cd6da154a5bed06",
+    "source_revision": "sha256:c0da085b15bc6f569a1198d8a5bc13ba4dc4885b3dfcce40b9d664539251d045",
+    "workspace_validator": "Exactly four unchanged pre-existing unrelated insect handoff recipient errors; no new errors and no global validator success claim."
+  },
+  "event_id": "c9f8b374b87e4677a02ffb6463c13b07",
+  "message": "Minimal Donut Suite 0.5.1 presentation is published and verified. All three public CI jobs and all six private current release gates passed; original private production code/assets are conserved. Final hashes, targeted GUI/installed-restart evidence and hardware/live-server limits are indexed in artifacts/completion.json.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "refine-donutsuite-minimal-ui-20261215",
+  "type": "progress"
+}
