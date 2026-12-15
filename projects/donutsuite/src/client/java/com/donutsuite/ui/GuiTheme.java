@@ -8,9 +8,9 @@ public interface GuiTheme {
     record Palette(int backdrop, int surface, int panel, int hover, int selected, int border,
                    int text, int muted, int accent, int good, int error, int primary, int primaryHover,
                    boolean modernToggles) {
-        public static final Palette DEFAULT = new Palette(0xA3131014, 0xFF211C20, 0xFF292328,
-                0xFF352C32, 0xFF493039, 0xFF44373E, 0xFFF7EDE5, 0xFFB3A1A7, 0xFFF29BAB,
-                0xFF9DCCB1, 0xFFEF9295, 0xFFB85D77, 0xFFCE758E, true);
+        public static final Palette DEFAULT = new Palette(0xA3090B0E, 0xFF15171A, 0xFF1B1D21,
+                0xFF22252A, 0xFF262A30, 0xFF30343A, 0xFFE8EBEF, 0xFF9AA0AA, 0xFF619EFF,
+                0xFF95B8A7, 0xFFD99090, 0xFF316FD5, 0xFF4885E8, true);
     }
     record Frame(int screenWidth, int screenHeight, int x, int y, int width, int height,
                  int mouseX, int mouseY, float partialTick) { }

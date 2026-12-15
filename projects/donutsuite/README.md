@@ -20,11 +20,14 @@ lookups, callbacks and settings. Each group appears once in the interface and
 owns one keybind. Its modes can select one implementation or several compatible
 ones; changing a mode releases previous controls before starting the new sources.
 
-Version 0.5 adds the Donut presentation: a warm dark palette, cream text,
-strawberry accents, a category rail, pinned and active filters, collapsible
-setting groups, and live module status. The provider can draw text and rounded
-surfaces using its original renderer. The complete original appearance remains
+Version 0.5.1 refines the Donut presentation with neutral near-black surfaces,
+white text, restrained DonutSMP blue accents, compact module rows and text-based
+category navigation. Pinned and active filters, collapsible setting groups and
+live module status remain available. The provider can draw text and rounded
+surfaces using its original renderer, and the original source appearance remains
 selectable. Interface preferences are stored separately from module settings.
+This revision changes presentation; it adds no new automation engines or claims
+of original-module feature parity.
 
 The supplied original clients and their adapted Java, shaders, textures and fonts
 remain private. Both original archives declare All-Rights-Reserved. The public
@@ -50,7 +53,7 @@ python3 ci/check_parity.py porting/feature-parity.json
 To compile a locally supplied private source overlay:
 
 ```sh
-gradle --no-daemon -PdonutsuitePrivatePort=/absolute/path/to/private-port -Pmod_version=0.5.0-source-port clean build
+gradle --no-daemon -PdonutsuitePrivatePort=/absolute/path/to/private-port -Pmod_version=0.5.1-source-port clean build
 ```
 
 The overlay contains `src/main/java`, `src/main/resources`, a

@@ -19,12 +19,12 @@ import net.minecraft.network.chat.Component;
 
 /** Independently authored presentation utilities for the public DonutSuite host. */
 final class SuiteUi {
-    static int BACKDROP = 0xA3131014, SURFACE = 0xFF211C20, PANEL = 0xFF292328;
-    static int HOVER = 0xFF352C32, SELECTED = 0xFF493039, BORDER = 0xFF44373E;
-    static int TEXT = 0xFFF7EDE5, MUTED = 0xFFB3A1A7, ACCENT = 0xFFF29BAB, GOOD = 0xFF9DCCB1, ERROR = 0xFFEF9295;
-    static int PRIMARY = 0xFFB85D77, PRIMARY_HOVER = 0xFFCE758E;
-    static final int GOLD = 0xFFE4B983;
-    static final float BODY = 9.0F;
+    static int BACKDROP = 0xA3090B0E, SURFACE = 0xFF15171A, PANEL = 0xFF1B1D21;
+    static int HOVER = 0xFF22252A, SELECTED = 0xFF262A30, BORDER = 0xFF30343A;
+    static int TEXT = 0xFFE8EBEF, MUTED = 0xFF9AA0AA, ACCENT = 0xFF619EFF, GOOD = 0xFF95B8A7, ERROR = 0xFFD99090;
+    static int PRIMARY = 0xFF316FD5, PRIMARY_HOVER = 0xFF4885E8;
+    static final int GOLD = 0xFFC6B28E;
+    static final float BODY = 8.0F;
     private static final GuiTheme FALLBACK = new GuiTheme() { public Palette palette() { return Palette.DEFAULT; } };
     private static final java.util.Map<Object, Double> togglePositions = new java.util.WeakHashMap<>();
     private static long previousFrame;
@@ -55,8 +55,9 @@ final class SuiteUi {
         void background(){
             if(theme!=null&&theme.background(graphics,frame))return;
             graphics.fill(0,0,frame.screenWidth(),frame.screenHeight(),BACKDROP);
-            rounded(graphics,frame.x(),frame.y()+4,frame.width(),frame.height(),0x45000000);
-            rounded(graphics,frame.x(),frame.y(),frame.width(),frame.height(),SURFACE);
+            rounded(graphics,frame.x(),frame.y()+3,frame.width(),frame.height(),5,0x35000000);
+            rounded(graphics,frame.x()-1,frame.y()-1,frame.width()+2,frame.height()+2,5,BORDER);
+            rounded(graphics,frame.x(),frame.y(),frame.width(),frame.height(),4,SURFACE);
             if(theme!=null)theme.flush(graphics);
         }
         void flush(){if(theme!=null)theme.flush(graphics);}
@@ -67,14 +68,14 @@ final class SuiteUi {
     private static GuiTheme drawing() { GuiTheme theme = ModuleManager.guiTheme(); return theme == null ? FALLBACK : theme; }
     static void flush(GuiGraphicsExtractor graphics) { drawing().flush(graphics); }
     static void rounded(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
-        rounded(g, (float)x, y, w, h, Math.min(5, Math.min(w, h) / 2.0F), color);
+        rounded(g, (float)x, y, w, h, Math.min(3, Math.min(w, h) / 2.0F), color);
     }
     static void rounded(GuiGraphicsExtractor g, float x, float y, float w, float h, float radius, int color) {
         if (w > 0 && h > 0) drawing().rounded(g, x, y, w, h, radius, color);
     }
     static void bordered(GuiGraphicsExtractor g, Rect r, int color, int border) {
-        rounded(g,r.x,r.y,r.w,r.h,6,border);
-        rounded(g,r.x+1,r.y+1,r.w-2,r.h-2,5,color);
+        rounded(g,r.x,r.y,r.w,r.h,3,border);
+        rounded(g,r.x+1,r.y+1,r.w-2,r.h-2,2,color);
     }
     static void text(GuiGraphicsExtractor g, String text, int x, int y, int color) {
         text(g, text, x, y, BODY, color);
@@ -144,16 +145,6 @@ final class SuiteUi {
         float diameter=r.h-4;
         rounded(g,r.x+2+(float)next*(r.w-diameter-4),r.y+2,diameter,diameter,diameter/2,mix(MUTED,TEXT,next));
     }
-    /** Small geometric brand mark; no downloaded or generated image asset. */
-    static void donut(GuiGraphicsExtractor g,float x,float y,float size) {
-        rounded(g,x,y+1,size,size,size/2,GOLD);
-        rounded(g,x+1,y,size-2,size-2,(size-2)/2,ACCENT);
-        rounded(g,x+size*.34F,y+size*.32F,size*.33F,size*.33F,size*.18F,SURFACE);
-        rounded(g,x+size*.18F,y+size*.28F,size*.16F,size*.055F,1,TEXT);
-        rounded(g,x+size*.60F,y+size*.18F,size*.055F,size*.14F,1,GOLD);
-        rounded(g,x+size*.67F,y+size*.60F,size*.14F,size*.055F,1,TEXT);
-        rounded(g,x+size*.30F,y+size*.73F,size*.055F,size*.13F,1,GOLD);
-    }
     static void dot(GuiGraphicsExtractor g,float x,float y,float diameter,int color) { rounded(g,x,y,diameter,diameter,diameter/2,color); }
     static void write(Setting<?> setting, JsonElement value) {
         setting.deserialize(value);
@@ -169,7 +160,14 @@ final class SuiteUi {
     }
     static String numberText(double n) {
         if (n == Math.rint(n) && Math.abs(n) < 1.0E15) return String.format(Locale.ROOT, "%.0f", n);
-        return String.format(Locale.ROOT, "%.6g", n);
+        String formatted = String.format(Locale.ROOT, "%.6g", n);
+        int exponent = formatted.indexOf('e'), end = exponent < 0 ? formatted.length() : exponent;
+        int decimal = formatted.indexOf('.');
+        if (decimal >= 0 && decimal < end) {
+            while (end > decimal + 1 && formatted.charAt(end - 1) == '0') end--;
+            if (formatted.charAt(end - 1) == '.') end--;
+        }
+        return formatted.substring(0, end) + (exponent < 0 ? "" : formatted.substring(exponent));
     }
     static String value(Setting<?> setting) {
         JsonElement value = setting.serialize();
@@ -213,7 +211,7 @@ final class SuiteUi {
             long now=System.nanoTime();double seconds=lastRender==0?1.0/60:Math.min(.1,(now-lastRender)/1.0E9);lastRender=now;
             hover+=((isHoveredOrFocused()?1:0)-hover)*(1-Math.exp(-seconds*22));
             int background = primary ? mix(PRIMARY,PRIMARY_HOVER,hover) : mix(PANEL,HOVER,hover);
-            rounded(g, getX(), getY(), getWidth(), getHeight(), active ? background : SURFACE);
+            if(primary||hover>0.01||isFocused())rounded(g, getX(), getY(), getWidth(), getHeight(), active ? background : SURFACE);
             if (isFocused()) bordered(g,new Rect(getX(),getY(),getWidth(),getHeight()),background,ACCENT);
             centered(g,getMessage().getString(),new Rect(getX(),getY(),getWidth(),getHeight()),BODY,active?TEXT:MUTED);
         }

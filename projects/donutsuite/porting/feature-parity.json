@@ -15,7 +15,8 @@
     "The production-source revision identifies a frozen source snapshot; this checkpoint does not claim that its final production JAR or installed-process checks have passed.",
     "Public CI builds only independently authored host code; original source, assets and composite artifacts remain private.",
     "Live DonutSMP acceptance, complete original parity and Apple Silicon hardware performance are not claimed.",
-    "Runtime controls and selections describe observed state, not factory defaults. Known inherited Gooba float quantization is checked explicitly before exact settings comparisons."
+    "Runtime controls and selections describe observed state, not factory defaults. Known inherited Gooba float quantization is checked explicitly before exact settings comparisons.",
+    "0.5.1 metadata checkpoint: production version/branch/source snapshot updated only. All module rows and 0.5 test records remain unchanged and explicitly inherited; the current presentation does not promote any module to verified."
   ],
   "modules": [
     {
@@ -222,7 +223,7 @@
         ],
         "current_behavior_scope": "GUI/configuration integration only. Module algorithms retain their explicitly historical evidence; no complete 0.5 algorithm rerun or parity claim is made here.",
         "limitations": [
-          "The server-specific 3×3 drill effect is explicitly emulated by the local server fixture.",
+          "The server-specific 3\u00d73 drill effect is explicitly emulated by the local server fixture.",
           "Inventory management includes tool, material, food and XP handling plus full-inventory pause. Automatic chest unloading is not provided by this original engine."
         ],
         "complete_behavior_parity": "not claimed",
@@ -243,7 +244,7 @@
             "audit/gooba/ENGINE_PORT_STATUS.md"
           ],
           "limitations": [
-            "The server-specific 3×3 drill effect is explicitly emulated by the local server fixture.",
+            "The server-specific 3\u00d73 drill effect is explicitly emulated by the local server fixture.",
             "Inventory management includes tool, material, food and XP handling plus full-inventory pause. Automatic chest unloading is not provided by this original engine."
           ],
           "complete_behavior_parity": "not claimed",
@@ -338,7 +339,7 @@
             "master_vulkan_panel_alias"
           ],
           "limitations": [
-            "The server-specific 3×3 drill effect is explicitly emulated by the local server fixture.",
+            "The server-specific 3\u00d73 drill effect is explicitly emulated by the local server fixture.",
             "Inventory management includes tool, material, food and XP handling plus full-inventory pause. Automatic chest unloading is not provided by this original engine."
           ],
           "complete_behavior_parity": "not claimed",
@@ -9929,17 +9930,17 @@
       "setting_definitions": 0
     }
   ],
-  "mod_version": "0.5.0",
-  "previous_host_commit": "c82888c1c184cacef7846d2e9471b02974e5748a",
-  "host_branch": "feat/donutsuite-donut-ui-7f9a",
-  "production_source_revision": "sha256:edecdf3f714ea118694a746a0e459cd8101745d30444fbc5bb7e0f23dfc425a3",
+  "mod_version": "0.5.1",
+  "previous_host_commit": "4651df76ed87404099963e95f673ebeb2a70408a",
+  "host_branch": "feat/donutsuite-minimal-ui-5d2c",
+  "production_source_revision": "sha256:c0da085b15bc6f569a1198d8a5bc13ba4dc4885b3dfcce40b9d664539251d045",
   "production_manifest": {
-    "path": "delivery-polish05/production-source-manifest.json",
-    "sha256": "b16f8e414c15d222039a089ea609552ec48a2b8a671f5bdfa1de5c448e778823",
+    "path": "delivery-minimal051/production-source-manifest.json",
+    "sha256": "6a6b47cdaf8ec44f5d277bafda52fb78e29fd9892636efedf5ab6b67afe90c30",
     "bytes": 331011,
     "file_count": 1579,
     "scope": "Production Java/resources and host build metadata; development tests excluded.",
-    "verification_stage": "Frozen production-source snapshot compiled/exercised by development GUI tests. Final production JAR and installed-process checks are outside this publication checkpoint."
+    "verification_stage": "Frozen 0.5.1 production-source snapshot. This metadata-only publication checkpoint does not claim final current graphical, production-JAR or installed-process outcomes; those are recorded in the separate private release evidence."
   },
   "inherited_0_3": {
     "host_commit": "6d4f94c23d105c1875d9446c252b52f5af5b9b72",
@@ -11819,9 +11820,9 @@
         "backend": "OpenGL",
         "originalSchematicActionAndReturn": true,
         "sizes": [
-          "2200×1200",
-          "1280×840",
-          "640×520"
+          "2200\u00d71200",
+          "1280\u00d7840",
+          "640\u00d7520"
         ],
         "shortHeightCategoriesReachable": true,
         "texturedAreaPanel": true
@@ -12191,9 +12192,9 @@
         "texturedAreaPanel": true,
         "shortHeightCategoriesReachable": true,
         "sizes": [
-          "2200×1200",
-          "1280×840",
-          "640×520"
+          "2200\u00d71200",
+          "1280\u00d7840",
+          "640\u00d7520"
         ],
         "originalSchematicActionAndReturn": true
       },
@@ -12415,6 +12416,54 @@
         "path": "src/hostTest/java/com/donutsuite/core/MasterModuleTest.java",
         "sha256": "5ce6075cbd612b659c3b409c8d62efb6c571c39a3d2c8537e6ca6407d9ddaf54"
       }
+    ]
+  },
+  "inherited_0_5": {
+    "host_commit": "4651df76ed87404099963e95f673ebeb2a70408a",
+    "release_metadata": {
+      "mod_version": "0.5.0",
+      "previous_host_commit": "c82888c1c184cacef7846d2e9471b02974e5748a",
+      "host_branch": "feat/donutsuite-donut-ui-7f9a",
+      "production_source_revision": "sha256:edecdf3f714ea118694a746a0e459cd8101745d30444fbc5bb7e0f23dfc425a3",
+      "production_manifest": {
+        "path": "delivery-polish05/production-source-manifest.json",
+        "sha256": "b16f8e414c15d222039a089ea609552ec48a2b8a671f5bdfa1de5c448e778823",
+        "bytes": 331011,
+        "file_count": 1579,
+        "scope": "Production Java/resources and host build metadata; development tests excluded.",
+        "verification_stage": "Frozen production-source snapshot compiled/exercised by development GUI tests. Final production JAR and installed-process checks are outside this publication checkpoint."
+      }
+    },
+    "evidence_keys_retained_verbatim": [
+      "current_0_5_suites",
+      "current_0_5_build",
+      "current_0_5_host_regressions"
+    ],
+    "reference_namespace": "Keys named current_0_5_* and all unchanged per-module 0.5 evidence refer to historical 0.5 tests on their recorded revisions. Their names and values are retained so existing references remain valid.",
+    "scope": "No earlier test is relabeled as a new 0.5.1 run. All 80 original module rows, provenance, states, required features and evidence are preserved unchanged."
+  },
+  "current_0_5_1_metadata": {
+    "change_scope": "Minimal presentation only: neutral near-black surfaces, white text, restrained blue accents, compact rows, text categories and display-only formatting. Original module engines and settings are unchanged.",
+    "source_revision": "sha256:c0da085b15bc6f569a1198d8a5bc13ba4dc4885b3dfcce40b9d664539251d045",
+    "previous_source_revision": "sha256:edecdf3f714ea118694a746a0e459cd8101745d30444fbc5bb7e0f23dfc425a3",
+    "production_manifest_comparison": {
+      "unchanged_path_set": true,
+      "file_count": 1579,
+      "changed_paths": [
+        "host/gradle.properties",
+        "host/src/client/java/com/donutsuite/ui/DonutSuiteConfigScreen.java",
+        "host/src/client/java/com/donutsuite/ui/GuiTheme.java",
+        "host/src/client/java/com/donutsuite/ui/SuiteUi.java"
+      ],
+      "private_production_file_hashes_unchanged": true,
+      "semantics": "Hash comparison of the two frozen source manifests. This establishes source conservation, not new behavioral verification."
+    },
+    "new_module_verification_claims": [],
+    "final_release_evidence": "Targeted 0.5.1 GUI, production build and installed restart results are reported separately. Public host CI is selected by the eventual exact published commit, not inherited from 0.5.",
+    "limits": [
+      "No complete original-client feature-parity claim.",
+      "No Apple Silicon macOS or physical-GPU performance claim.",
+      "No new live DonutSMP acceptance claim."
     ]
   }
 }
