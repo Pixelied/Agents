@@ -109,7 +109,10 @@ final class SuiteUi {
         text(g,value,rect.x+(rect.w-width(value,size))/2,rect.y+(rect.h-lineHeight(size))/2,size,color);
     }
     static EditBox field(Font font, Rect r, String hint, String value) {
-        EditBox box = new Input(font, r.x + 8, r.y + Math.max(3,(r.h-9)/2), Math.max(20, r.w - 16), Math.max(12, r.h - 8), hint);
+        return field(font, r, hint, value, 8);
+    }
+    static EditBox field(Font font, Rect r, String hint, String value, int inset) {
+        EditBox box = new Input(font, r.x + inset, r.y + Math.max(3,(r.h-9)/2), Math.max(20, r.w - inset - 8), Math.max(12, r.h - 8), hint);
         box.setBordered(false);
         box.setTextShadow(false);
         box.setTextColor(TEXT);
@@ -204,8 +207,17 @@ final class SuiteUi {
         private final boolean primary;
         private double hover;
         private long lastRender;
+        private final SuiteIcons.Glyph icon;
+        private final boolean iconOnly;
         Button(Rect rect, String title, boolean primary, Runnable action) {
-            super(rect.x, rect.y, rect.w, rect.h, Component.literal(title)); this.action = action; this.primary = primary;
+            this(rect, title, primary, action, null, false);
+        }
+        Button(Rect rect, String title, boolean primary, Runnable action, SuiteIcons.Glyph icon) {
+            this(rect, title, primary, action, icon, false);
+        }
+        Button(Rect rect, String title, boolean primary, Runnable action, SuiteIcons.Glyph icon, boolean iconOnly) {
+            super(rect.x, rect.y, rect.w, rect.h, Component.literal(title));
+            this.action = action; this.primary = primary; this.icon = icon; this.iconOnly = iconOnly;
         }
         @Override protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
             long now=System.nanoTime();double seconds=lastRender==0?1.0/60:Math.min(.1,(now-lastRender)/1.0E9);lastRender=now;
@@ -213,7 +225,18 @@ final class SuiteUi {
             int background = primary ? mix(PRIMARY,PRIMARY_HOVER,hover) : mix(PANEL,HOVER,hover);
             if(primary||hover>0.01||isFocused())rounded(g, getX(), getY(), getWidth(), getHeight(), active ? background : SURFACE);
             if (isFocused()) bordered(g,new Rect(getX(),getY(),getWidth(),getHeight()),background,ACCENT);
-            centered(g,getMessage().getString(),new Rect(getX(),getY(),getWidth(),getHeight()),BODY,active?TEXT:MUTED);
+            if (icon == null) {
+                centered(g,getMessage().getString(),new Rect(getX(),getY(),getWidth(),getHeight()),BODY,active?TEXT:MUTED);
+            } else {
+                int size = Math.min(12, getHeight()-4);
+                int glyphX = iconOnly ? getX()+(getWidth()-size)/2 : getX()+5;
+                int glyphY = getY()+(getHeight()-size)/2;
+                SuiteIcons.draw(g, icon, glyphX, glyphY, size, isHoveredOrFocused()?SuiteIcons.Tone.TEXT:SuiteIcons.Tone.MUTED);
+                if (!iconOnly) {
+                    Rect labelBounds = new Rect(getX()+size+6, getY(), Math.max(0,getWidth()-size-8), getHeight());
+                    centered(g, getMessage().getString(), labelBounds, BODY, active?TEXT:MUTED);
+                }
+            }
         }
         @Override public void onClick(MouseButtonEvent event, boolean twice) { if (active) action.run(); }
         @Override public boolean keyPressed(KeyEvent event) {
