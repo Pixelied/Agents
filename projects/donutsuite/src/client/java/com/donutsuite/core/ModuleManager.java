@@ -13,6 +13,8 @@ import org.slf4j.LoggerFactory;
 
 public final class ModuleManager {
     private static final List<Module> MODULES = new ArrayList<>();
+    private static final List<Module> IMPLEMENTATIONS = new ArrayList<>();
+    private static final java.util.Map<Module, MasterModule> OWNERS = new java.util.IdentityHashMap<>();
     private static List<ModuleProvider> providers = List.of();
     private static final AtomicBoolean CONFIG_DIRTY = new AtomicBoolean(false);
     private static int saveCooldown;
@@ -23,25 +25,68 @@ public final class ModuleManager {
 
     public static void initialize() {
         MODULES.clear();
+        IMPLEMENTATIONS.clear();
+        OWNERS.clear();
         providers = ServiceLoader.load(ModuleProvider.class).stream()
                 .map(ServiceLoader.Provider::get).toList();
-        for (ModuleProvider provider : providers) provider.register(MODULES);
-        if (MODULES.stream().map(Module::id).distinct().count() != MODULES.size()) {
-            throw new IllegalStateException("Duplicate module IDs in source providers");
-        }
+        for (ModuleProvider provider : providers) provider.register(IMPLEMENTATIONS);
+        MODULES.addAll(IMPLEMENTATIONS);
+        for (ModuleProvider provider : providers) provider.consolidate(MODULES);
+        validateRegistry();
         applyConfiguration(() -> ConfigManager.load(MODULES));
-        for (Module module : MODULES) module.onConfigLoaded();
+        for (Module module : ConfigManager.configurationEntries(MODULES)) module.onConfigLoaded();
         for (ModuleProvider provider : providers) provider.installHooks();
     }
 
+    private static void validateRegistry() {
+        OWNERS.clear();
+        if (IMPLEMENTATIONS.stream().map(Module::id).distinct().count() != IMPLEMENTATIONS.size()
+                || MODULES.stream().map(Module::id).distinct().count() != MODULES.size())
+            throw new IllegalStateException("Duplicate module IDs in source providers");
+        for (Module visible : MODULES) if (visible instanceof MasterModule master) {
+            if (IMPLEMENTATIONS.stream().anyMatch(m -> m.id().equals(master.id())))
+                throw new IllegalStateException("Master ID shadows an implementation: " + master.id());
+            for (Module member : master.members()) {
+                if (!IMPLEMENTATIONS.contains(member) || MODULES.contains(member) || OWNERS.put(member, master) != null)
+                    throw new IllegalStateException("A grouped source has multiple or visible owners: " + member.id());
+            }
+        }
+        for (Module member : IMPLEMENTATIONS) if (!MODULES.contains(member) && !OWNERS.containsKey(member))
+            throw new IllegalStateException("A source was removed without a master: " + member.id());
+    }
+
+    /** Dependency-free host regressions install stand-in implementations through the same registry checks. */
+    static void installModules(List<Module> implementations, List<Module> visible) {
+        MODULES.clear(); IMPLEMENTATIONS.clear(); OWNERS.clear(); DOWN_KEYS.clear();
+        IMPLEMENTATIONS.addAll(implementations); MODULES.addAll(visible);
+        validateRegistry();
+    }
+
+    static boolean routeState(Module source, boolean enabled) {
+        MasterModule owner = OWNERS.get(source);
+        return owner != null && owner.routeMemberState(source, enabled);
+    }
+    static boolean routeKeybind(Module source, int key) {
+        MasterModule owner = OWNERS.get(source);
+        return !loading && owner != null && owner.routeMemberBind(source, key);
+    }
+
+    public static Module displayModule(Module source) { return OWNERS.containsKey(source) ? OWNERS.get(source) : source; }
+    public static MasterModule ownerOf(Module source) { return OWNERS.get(source); }
+    public static List<Module> implementations() { return Collections.unmodifiableList(IMPLEMENTATIONS); }
+
     public static void beforeEnable(Module next) {
+        if (next instanceof MasterModule) return; // Compare the actual selected sources, preserving their exceptions.
         // Source cleanup may restore a module paused earlier in the registry, so rescan.
-        int limit = Math.max(8, MODULES.size() * 2);
+        int limit = Math.max(8, IMPLEMENTATIONS.size() * 2);
         for (int attempt = 0; attempt < limit; attempt++) {
-            Module owner = MODULES.stream().filter(current -> current != next && current.enabled()
+            Module owner = IMPLEMENTATIONS.stream().filter(current -> current != next && current.enabled()
                     && (next.conflictsWith(current) || current.conflictsWith(next))).findFirst().orElse(null);
             if (owner == null) return;
-            owner.setEnabled(false);
+            Module visible = displayModule(owner);
+            if (visible == displayModule(next) && visible instanceof MasterModule)
+                throw new IllegalStateException("Conflicting methods selected together in " + visible.name());
+            visible.setEnabled(false);
             LoggerFactory.getLogger("DonutSuite").info("Released {} controls before enabling {}", owner.id(), next.id());
         }
         throw new IllegalStateException("Cyclic module restoration prevents control handoff to " + next.id());
@@ -71,7 +116,8 @@ public final class ModuleManager {
     }
 
     public static Module find(String id) {
-        return MODULES.stream().filter(module -> module.id().equals(id)).findFirst().orElse(null);
+        Module source = IMPLEMENTATIONS.stream().filter(module -> module.id().equals(id)).findFirst().orElse(null);
+        return source != null ? source : MODULES.stream().filter(module -> module.id().equals(id)).findFirst().orElse(null);
     }
 
     public static void tick(Minecraft client) {

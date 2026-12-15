@@ -36,6 +36,7 @@ public abstract class Module {
     public final boolean enabled() { return enabled; }
     public final int keybind() { return keybind; }
     public final void setKeybind(int key) {
+        if (ModuleManager.routeKeybind(this, key)) return;
         keybind = key;
         onKeybindChanged(key);
         ModuleManager.configChanged();
@@ -58,8 +59,10 @@ public abstract class Module {
         return conflictGroups().stream().anyMatch(other.conflictGroups()::contains);
     }
     public com.donutsuite.ui.ModulePanel panel() { return null; }
+    public String searchText() { return name + " " + description; }
 
     public final void setEnabled(boolean enabled) {
+        if (ModuleManager.routeState(this, enabled)) return;
         if (this.enabled == enabled) return;
         if (enabled) ModuleManager.beforeEnable(this);
         this.enabled = enabled;

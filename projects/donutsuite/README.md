@@ -14,6 +14,12 @@ storage, recovery from damaged configuration files, and control-conflict
 arbitration. A provider supplies its original module objects and rendering hooks.
 The host does not pretend to supply those algorithms when the provider is absent.
 
+Version 0.4 adds a generic master-module owner. Providers can group related
+implementations after registration, while keeping the original objects, typed
+lookups, callbacks and settings. Each group appears once in the interface and
+owns one keybind. Its modes can select one implementation or several compatible
+ones; changing a mode releases previous controls before starting the new sources.
+
 The supplied original clients and their adapted Java, shaders, textures and fonts
 remain private. Both original archives declare All-Rights-Reserved. The public
 MIT license covers this independently authored host only. See
@@ -38,7 +44,7 @@ python3 ci/check_parity.py porting/feature-parity.json
 To compile a locally supplied private source overlay:
 
 ```sh
-gradle --no-daemon -PdonutsuitePrivatePort=/absolute/path/to/private-port -Pmod_version=0.3.0-source-port clean build
+gradle --no-daemon -PdonutsuitePrivatePort=/absolute/path/to/private-port -Pmod_version=0.4.0-source-port clean build
 ```
 
 The overlay contains `src/main/java`, `src/main/resources`, a
@@ -60,6 +66,12 @@ provider. Dedicated editors handle numbers, colors, ranges, JSON, lists and
 keyboard or mouse binds. Large setting collections scroll and reflow with window
 size; custom source panels can be opened through the same interface.
 
+Grouped modules remain searchable by their former names and IDs. A mode shows
+its applicable original settings, with live bindings to the source owners. The
+item-list editor searches registry names and IDs, displays actual item models,
+and supports selected-only view, keyboard navigation and scrolling. Changes stay
+in a draft until Apply; Cancel preserves the existing selection.
+
 Providers can supply their original theme effects through the generic `GuiTheme`
 interface. The host and its editor screens share the `ThemedScreen` marker, and
 dynamic palette choices remain connected to the source controls. Native module
@@ -73,6 +85,12 @@ provider set does not silently erase its settings. A damaged current file can
 recover from the backup; two invalid files produce a visible error and block
 destructive automatic saving.
 
+Schema 3 retains source entries alongside the master entry. Loading an older
+configuration migrates active methods and the selected original keybind into
+the group; when a master entry exists, its selection, settings and enabled state
+take precedence. Original source extra data and unknown fields remain durable.
+Applying a preset releases active workflows before changing their settings.
+
 Original providers declare which controls they own. Starting a conflicting
 automation disables the previous owner before the next starts. Source adapters
 also route internal module activation through this arbitration. Explicit source
@@ -82,7 +100,8 @@ owner until pending swaps are finished.
 
 ## Verification
 
-`gradle build` runs the independent atomic persistence regression. Public CI also
+`gradle build` runs the independent atomic persistence and master-module
+regressions. Public CI also
 validates JAR metadata and the parity-ledger structure, then starts the host,
 opens its actual Mod Menu configuration screen and captures it under separate
 OpenGL and Vulkan jobs. Each graphics job checks the backend Minecraft actually

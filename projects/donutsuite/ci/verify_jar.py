@@ -9,14 +9,14 @@ with ZipFile(jars[0]) as z:
  assert z.testzip() is None
  names=set(z.namelist());metadata=json.loads(z.read('fabric.mod.json'))
  assert metadata['id']=='donutsuite' and metadata['depends']['minecraft']=='26.3'
- assert metadata['version'].startswith('0.3.0')
+ assert metadata['version'].startswith('0.4.0')
  assert 'fabric-client-gametest' not in metadata.get('entrypoints',{}),'Test entrypoint in distributable'
  assert not any(n.startswith(('com/donutsuite/source/test/','assets/donutsuite_render_test/')) for n in names),'Test fixture in distributable'
  assert not any(n.startswith('com/donutsuite/ui/Source') and 'Test' in n for n in names),'GUI test fixture in distributable'
  assert 'donutsuite-render-tests.mixins.json' not in names,'Test mixin in distributable'
  for group in ('client','modmenu'):
   for entry in metadata['entrypoints'][group]:assert entry.replace('.','/')+'.class' in names,entry
- for name in ('core/ModuleManager','core/AtomicJsonStore','core/ModuleProvider','ui/DonutSuiteConfigScreen','ui/SettingEditorScreen','ui/PresetsScreen'):
+ for name in ('core/ModuleManager','core/MasterModule','core/AtomicJsonStore','core/ModuleProvider','ui/DonutSuiteConfigScreen','ui/ItemSelectionScreen','ui/SettingEditorScreen','ui/PresetsScreen'):
   cls=z.read('com/donutsuite/'+name+'.class');assert cls[:4]==b'\xca\xfe\xba\xbe' and int.from_bytes(cls[6:8],'big')==69
  private=metadata['license']=='LicenseRef-Private-Source-Composite'
  providers='META-INF/services/com.donutsuite.core.ModuleProvider'

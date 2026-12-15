@@ -45,8 +45,8 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
     public DonutSuiteConfigScreen(Screen parent) { this(parent, null); }
     public DonutSuiteConfigScreen(Screen parent, Module selectedModule) {
         super(Component.literal("Donut Suite"));
-        this.parent = parent; this.selectedModule = selectedModule;
-        if (selectedModule != null) { selectedCategory = selectedModule.category(); narrowDetails = true; }
+        this.parent = parent; this.selectedModule = ModuleManager.displayModule(selectedModule);
+        if (this.selectedModule != null) { selectedCategory = this.selectedModule.category(); narrowDetails = true; }
     }
 
     /** Compatibility entry point for source settings which alter their visibility or content. */
@@ -96,7 +96,7 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
     private boolean matches(Module module) {
         String term = query.strip().toLowerCase(Locale.ROOT);
         if (term.isEmpty()) return selectedCategory == null || module.category() == selectedCategory;
-        return (module.name() + " " + module.description() + " " + module.category().title()).toLowerCase(Locale.ROOT).contains(term)
+        return (module.searchText() + " " + module.category().title()).toLowerCase(Locale.ROOT).contains(term)
                 || module.settings().stream().anyMatch(s -> (s.label() + " " + s.description()).toLowerCase(Locale.ROOT).contains(term));
     }
 
@@ -316,7 +316,10 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
     private void toggleModule(Module module) {
         invoke(() -> { module.toggle(); ModuleManager.uiAction(UiAction.TOGGLE, module); });
     }
-    private void openEditor(Setting<?> setting) { Minecraft.getInstance().gui.setScreen(new SettingEditorScreen(this, setting)); }
+    private void openEditor(Setting<?> setting) {
+        Minecraft.getInstance().gui.setScreen(setting.editor() == Setting.Editor.ITEMS
+                ? new ItemSelectionScreen(this, setting) : new SettingEditorScreen(this, setting));
+    }
     private void invoke(Runnable action) {
         try { action.run(); status = ""; }
         catch (RuntimeException error) { status = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage(); }

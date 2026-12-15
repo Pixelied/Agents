@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import java.util.function.Function;
 
 public abstract class Setting<T> {
-    public enum Editor { BOOLEAN, NUMBER, CHOICE, TEXT, JSON, COLOR, KEYBIND, ACTION }
+    public enum Editor { BOOLEAN, NUMBER, CHOICE, TEXT, JSON, COLOR, KEYBIND, ACTION, ITEMS }
     private final String id;
     private final String label;
     private final String description;

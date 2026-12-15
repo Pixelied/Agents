@@ -134,4 +134,9 @@ tasks.register('hostPersistenceTest', JavaExec) {
     classpath = sourceSets.hostTest.runtimeClasspath
     mainClass = 'com.donutsuite.ci.AtomicPersistenceTest'
 }
-tasks.named('check') { dependsOn tasks.named('hostPersistenceTest') }
+tasks.register('hostMasterModuleTest', JavaExec) {
+    dependsOn tasks.named('compileHostTestJava')
+    classpath = sourceSets.hostTest.runtimeClasspath
+    mainClass = 'com.donutsuite.core.MasterModuleTest'
+}
+tasks.named('check') { dependsOn tasks.named('hostPersistenceTest'), tasks.named('hostMasterModuleTest') }

@@ -1,7 +1,7 @@
 name: Donut Suite 26.3 host validation
 on:
   push:
-    branches: [project/donutsuite-26-3, feat/donutsuite-source-port-93d7, feat/donutsuite-complete-port-a61f]
+    branches: [project/donutsuite-26-3, feat/donutsuite-source-port-93d7, feat/donutsuite-complete-port-a61f, 'feat/donutsuite-master-modules-*']
     paths:
       - 'projects/donutsuite/**'
       - '.github/workflows/donutsuite-26-3.yml'
