@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "task": "polish-donutsuite-gui-20261215",
+  "agent": "astra-donutsuite-polish-7f9a",
+  "captured_at": "2026-12-15T04:00:31.615332+00:00",
+  "result": "Completed the authorized 0.5 GUI, shortcut and selected module improvements with scoped verification; not a claim that every original feature has full parity.",
+  "public_implementation": {
+    "repository": "Pixelied/Agents",
+    "branch": "feat/donutsuite-donut-ui-7f9a",
+    "commit": "4651df76ed87404099963e95f673ebeb2a70408a",
+    "stacked_on": "c82888c1c184cacef7846d2e9471b02974e5748a",
+    "changed_files": 23,
+    "boundary": "Only independently authored host source, tests, build/workflow files and evidence metadata. No proprietary original source, original assets or composite artifact was uploaded."
+  },
+  "public_ci": {
+    "run_id": 49458076490,
+    "run_url": "https://github.com/Pixelied/Agents/actions/runs/49458076490",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 152248018186,
+        "name": "build-host",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152248313131,
+        "name": "runtime-host (VULKAN)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152248313157,
+        "name": "runtime-host (OPENGL)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16842440055,
+        "name": "donutsuite-public-host-not-the-private-mod",
+        "size_in_bytes": 181653,
+        "expires_at": "2027-03-15T03:49:27Z",
+        "expired": false,
+        "digest": "sha256:9bf42a99ec0d55ef7d7f150e2a5a371af0713ebc36d85f99647826787f9ba7d3"
+      },
+      {
+        "id": 16841771043,
+        "name": "donutsuite-host-runtime-OPENGL",
+        "size_in_bytes": 118766,
+        "expires_at": "2027-03-15T03:49:27Z",
+        "expired": false,
+        "digest": "sha256:0174c85b5df80cb53d554ad0cc82600137b242048804254603e53612502eb43b"
+      },
+      {
+        "id": 16841361366,
+        "name": "donutsuite-host-runtime-VULKAN",
+        "size_in_bytes": 119116,
+        "expires_at": "2027-03-15T03:49:27Z",
+        "expired": false,
+        "digest": "sha256:2b8ecd12efe3e69b62533ca8ae0e181b93ef793ff022b8898a3224ec39a1117a"
+      }
+    ],
+    "scope": "Public independently authored host only. Original source implementations/assets and composite artifact are absent from CI inputs and outputs. Actual original-font/shader/module behavior is evidenced separately in the private source suites.",
+    "evidence": {
+      "path": "audit/polish/ci/summary.json",
+      "sha256": "e430c368acb2f1574950d595e7c77a639152a86d82331f15b4c5252b278a7e03",
+      "bytes": 3411
+    },
+    "prior_failed_run": {
+      "run_id": 49457578210,
+      "reason": "Stale hardcoded 0.4 artifact-verifier version; fixed in the final commit and all three fresh jobs passed."
+    }
+  },
+  "private_production": {
+    "source_revision": "sha256:edecdf3f714ea118694a746a0e459cd8101745d30444fbc5bb7e0f23dfc425a3",
+    "source_files": 1579,
+    "jar_sha256": "cbbe42fcbf5bc9eedd93dd48509d6b6ea869f35e1da2f883a0e1297e72e29264",
+    "jar_bytes": 25115850,
+    "java25_classes": 2388,
+    "registered_original_implementations": 73,
+    "visible_entries": 45,
+    "master_entries": 10,
+    "original_assets_byte_identical": 477,
+    "development_fixtures_absent": true,
+    "storage": "Private user delivery; original source/assets and the composite JAR remain outside this public repository.",
+    "build_log": {
+      "path": "test-results/polish05/production-build.log",
+      "sha256": "c4a0ee0af21c7e9256edf025b9fc7bcb85a30551a423c292f43a32a29bbc90ee",
+      "bytes": 4338
+    },
+    "artifact_verification": {
+      "path": "test-results/polish05/production-jar-verification.json",
+      "sha256": "37b6d436c619d1095496b8c16d142755dcdab2f208a3da56878679d83327d458",
+      "bytes": 30562
+    }
+  },
+  "current_private_controlled_suites": [
+    {
+      "suite": "gui",
+      "backend": "OpenGL",
+      "cases": 8,
+      "assertions": 244,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/polish05/gui-opengl-attempt4.log",
+        "sha256": "a96a104cc2bf64c4ff86bdd038f95c1fd7077ec977df2d2b621de097496068ab",
+        "bytes": 33701
+      }
+    },
+    {
+      "suite": "gui",
+      "backend": "Vulkan",
+      "cases": 8,
+      "assertions": 244,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/polish05/gui-vulkan-attempt1.log",
+        "sha256": "bc8c3beee83aef55e9f7444a5f65e304cabb3d06fa6ccd523ffd496da6031e93",
+        "bytes": 44027
+      }
+    },
+    {
+      "suite": "master",
+      "backend": "OpenGL",
+      "cases": 8,
+      "assertions": 5614,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/polish05/master-opengl-attempt1.log",
+        "sha256": "c46c62c13977ea81ded87d67734682694587970a5dabe9de2ff278f61a0ab1bc",
+        "bytes": 29488
+      }
+    },
+    {
+      "suite": "master",
+      "backend": "Vulkan",
+      "cases": 8,
+      "assertions": 5614,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/polish05/master-vulkan-attempt1.log",
+        "sha256": "842318afd7488d5315cd0f0e1c3926671aba8e7cbb5838332327fbfc6be93c36",
+        "bytes": 35890
+      }
+    },
+    {
+      "suite": "selling",
+      "backend": "OpenGL",
+      "cases": 14,
+      "assertions": 508,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/polish05/selling-opengl-attempt1.log",
+        "sha256": "5669304561eb75ede87ace2ca7ccda6b22fbd4bbecdf12b7959243aca7d1f117",
+        "bytes": 48191
+      }
+    },
+    {
+      "suite": "automation_status",
+      "backend": "OpenGL",
+      "cases": 9,
+      "assertions": 313,
+      "result": "passed",
+      "evidence": {
+        "path": "test-results/polish05/automation-status-opengl-attempt2.log",
+        "sha256": "e0a2b79e84037089ba5ba7a0880ca2668b2fefac1089d59a095ba7253399c413",
+        "bytes": 45814
+      }
+    }
+  ],
+  "installed_production_restart": {
+    "result": "passed",
+    "development_classpath_used": false,
+    "separate_fixture": true,
+    "sequence": "OpenGL write \u2192 separate Vulkan read, same isolated game directory",
+    "launches": [
+      {
+        "phase": "write",
+        "backend": "OpenGL",
+        "exit_code": 0,
+        "log": "test-results/polish05/installed-write-opengl.log",
+        "log_sha256": "d17e53415a7b1cff087bb0cccfe0689e16acd24a4cb3e4f58fd91f9f031bb6e7",
+        "passed": true
+      },
+      {
+        "phase": "read",
+        "backend": "Vulkan",
+        "exit_code": 0,
+        "log": "test-results/polish05/installed-read-vulkan.log",
+        "log_sha256": "42c231f83a7926193eef3174e875d4fb443b180a32d6100bdd11f7c714c6f1e2",
+        "passed": true
+      }
+    ],
+    "retained_nondefault_values": [
+      "native GUI shortcut G",
+      "Corz appearance",
+      "pinned AutoSell",
+      "collapsed AutoSell/Item selection",
+      "selected Auto Miner",
+      "Layered area miner mode",
+      "miner module binding value 65",
+      "source pause_when_full false",
+      "Chest selling mode",
+      "seller module binding value 66",
+      "basalt and polished basalt",
+      "wait_for_refills true",
+      "refill interval80"
+    ],
+    "evidence": {
+      "path": "test-results/polish05/installed-jar-verification.json",
+      "sha256": "ce244a670f23047aad4b47df97c46b5ead93c6472c96aadd307fc84fc9df0a25",
+      "bytes": 1553
+    }
+  },
+  "limits": [
+    "Actual graphical client tests ran on Linux with Mesa software OpenGL/Vulkan. Apple Silicon macOS, physical GPU behavior and native-driver performance were not verified.",
+    "Economy automation used controlled local client/server fixtures. Current live DonutSMP menus, latency, permissions and server acceptance were not verified.",
+    "This release reran the listed changed-scope suites. Earlier feature evidence remains explicitly inherited; no blanket complete-original-client parity claim is made.",
+    "The public CI artifact is a host-only build, not the private installable source-composite mod."
+  ],
+  "workspace_verification": {
+    "unit_tests": "35 passed",
+    "validator": "Four unchanged pre-existing unrelated insect handoff recipient errors; no new errors and no claim of global validator success."
+  }
+}

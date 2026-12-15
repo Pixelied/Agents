@@ -6,8 +6,10 @@
   "intent": "Implement the donut-themed unified GUI, current keyboard-shortcut display/access, selected module improvements and focused tests on the dependent0.4 project lineage. Preserve private source boundary.",
   "owner": "astra-donutsuite-polish-7f9a",
   "protocol_version": "1.0",
+  "release_reason": "Implementation, public CI, private production/restart checks and final evidence complete; no remaining source edits.",
+  "released_at": "2026-12-15T04:00:31+00:00",
   "schema_version": 1,
   "scope": "projects/donutsuite",
-  "state": "active",
+  "state": "released",
   "task_id": "polish-donutsuite-gui-20261215"
 }

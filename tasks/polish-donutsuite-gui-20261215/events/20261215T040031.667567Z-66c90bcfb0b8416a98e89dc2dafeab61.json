@@ -1,0 +1,18 @@
+{
+  "agent_id": "astra-donutsuite-polish-7f9a",
+  "created_at": "2026-12-15T04:00:31+00:00",
+  "data": {
+    "completion_manifest": "tasks/polish-donutsuite-gui-20261215/artifacts/completion.json",
+    "private_source_revision": "sha256:edecdf3f714ea118694a746a0e459cd8101745d30444fbc5bb7e0f23dfc425a3",
+    "production_jar_sha256": "cbbe42fcbf5bc9eedd93dd48509d6b6ea869f35e1da2f883a0e1297e72e29264",
+    "public_ci_run": 49458076490,
+    "public_commit": "4651df76ed87404099963e95f673ebeb2a70408a",
+    "workspace_validator": "Four unchanged pre-existing unrelated insect handoff recipient errors; no new errors and no claim of global validator success."
+  },
+  "event_id": "66c90bcfb0b8416a98e89dc2dafeab61",
+  "message": "Donut Suite 0.5 GUI polish, native configurable shortcut and selected module improvements are verified and published on the isolated feature branch. Public CI and private scoped client/production checks passed; original source/assets remain private. Final evidence and limits are indexed in artifacts/completion.json.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "polish-donutsuite-gui-20261215",
+  "type": "progress"
+}

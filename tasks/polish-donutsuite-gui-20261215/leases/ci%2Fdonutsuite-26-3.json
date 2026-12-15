@@ -6,8 +6,10 @@
   "intent": "Logical scope maps only to .github/workflows/donutsuite-26-3.yml for the new project branch filter and public host verification; no proprietary CI inputs or artifacts.",
   "owner": "astra-donutsuite-polish-7f9a",
   "protocol_version": "1.0",
+  "release_reason": "Implementation, public CI, private production/restart checks and final evidence complete; no remaining source edits.",
+  "released_at": "2026-12-15T04:00:31+00:00",
   "schema_version": 1,
   "scope": "ci/donutsuite-26-3",
-  "state": "active",
+  "state": "released",
   "task_id": "polish-donutsuite-gui-20261215"
 }

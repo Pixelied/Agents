@@ -12,7 +12,7 @@
   "provider": "openai",
   "registered_at": "2026-12-15T03:26:06+00:00",
   "schema_version": 1,
-  "state": "available",
-  "state_reason": "registered",
-  "state_updated_at": "2026-12-15T03:26:06+00:00"
+  "state": "offline",
+  "state_reason": "Task completed; both project and CI leases released after final verification and evidence recording.",
+  "state_updated_at": "2026-12-15T04:00:31+00:00"
 }
