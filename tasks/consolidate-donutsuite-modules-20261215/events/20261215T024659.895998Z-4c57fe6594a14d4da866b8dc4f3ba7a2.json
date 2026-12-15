@@ -1,0 +1,20 @@
+{
+  "agent_id": "astra-donutsuite-master-4c2e",
+  "created_at": "2026-12-15T02:46:59+00:00",
+  "data": {
+    "canonical_project_branch": "project/donutsuite-26-3",
+    "canonical_project_head": "393f52b84c049470ee6e03ea1e6b512d7ee96d59",
+    "coordination_base": "805935450d364f4b40f1fb3d4ee9de4a25994537",
+    "scope_ci_file": ".github/workflows/donutsuite-26-3.yml",
+    "stack_dependency_branch": "feat/donutsuite-complete-port-a61f",
+    "stack_dependency_head": "6d4f94c23d105c1875d9446c252b52f5af5b9b72",
+    "workspace_unit_tests": "35 passed",
+    "workspace_validation": "Four pre-existing unrelated insect handoffs reference unknown recipient identities; no new coordination errors and no unrelated records modified."
+  },
+  "event_id": "4c57fe6594a14d4da866b8dc4f3ba7a2",
+  "message": "Read current workspace/project/lifecycle/security protocols and all relevant prior task events and released leases. Fresh main has no active leases. The new0.4.0 work intentionally depends on the current complete-port feature head rather than reverting to the older canonical0.2.0 host. Coordination alone is published to main.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "consolidate-donutsuite-modules-20261215",
+  "type": "progress"
+}

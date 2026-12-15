@@ -1,0 +1,13 @@
+{
+  "claimed_at": "2026-12-15T02:46:59+00:00",
+  "expires_at": "2026-12-15T05:46:59+00:00",
+  "generation": 1,
+  "heartbeat_at": "2026-12-15T02:46:59+00:00",
+  "intent": "Implement source-preserving master-module host integration, configuration migration, typed settings and independent regression coverage; original implementations/assets remain outside public GitHub.",
+  "owner": "astra-donutsuite-master-4c2e",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scope": "projects/donutsuite",
+  "state": "active",
+  "task_id": "consolidate-donutsuite-modules-20261215"
+}

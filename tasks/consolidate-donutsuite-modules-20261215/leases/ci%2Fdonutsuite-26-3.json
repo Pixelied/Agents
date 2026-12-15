@@ -1,0 +1,13 @@
+{
+  "claimed_at": "2026-12-15T02:46:59+00:00",
+  "expires_at": "2026-12-15T05:46:59+00:00",
+  "generation": 1,
+  "heartbeat_at": "2026-12-15T02:46:59+00:00",
+  "intent": "Logical scope maps only to .github/workflows/donutsuite-26-3.yml on the project lineage: run public host consolidation regression/compile/GUI checks and branch filters; no proprietary CI inputs or artifacts.",
+  "owner": "astra-donutsuite-master-4c2e",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scope": "ci/donutsuite-26-3",
+  "state": "active",
+  "task_id": "consolidate-donutsuite-modules-20261215"
+}

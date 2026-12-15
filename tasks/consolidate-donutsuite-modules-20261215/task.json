@@ -1,0 +1,22 @@
+{
+  "acceptance_criteria": [
+    "Every duplicate or overlap is mapped to a master module with preserved original implementations, settings and supported modes; the runtime registry contains no unintended duplicate modules.",
+    "Unified selective AutoSell handles both player inventory and chest content using the retained source systems and verified inventory/menu behavior.",
+    "Configuration migration, delegated lifecycle, conflicts and persistence receive meaningful independent regressions plus controlled runtime verification.",
+    "Java25/Fabric26.3 installable private composite and complete permitted source are delivered with an updated module inventory, parity checklist and actual test evidence.",
+    "Public repository and CI contain only independently authored host code, coordination and evidence metadata; no proprietary source or assets."
+  ],
+  "created_at": "2026-12-15T02:46:59+00:00",
+  "created_by": "astra-donutsuite-master-4c2e",
+  "objective": "Combine duplicate and overlapping Donut Suite0.3.0 modules into master modules while preserving original algorithms, settings and distinct useful modes; unify selective inventory and chest AutoSell. Build0.4.0 as an explicit dependency stack on the verified0.3.0 source-port host. Keep proprietary implementations/assets and composite artifacts private.",
+  "priority": "high",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scopes": [
+    "ci/donutsuite-26-3",
+    "projects/donutsuite"
+  ],
+  "status": "open",
+  "task_id": "consolidate-donutsuite-modules-20261215",
+  "title": "Consolidate Donut Suite overlapping modules into complete master modules"
+}

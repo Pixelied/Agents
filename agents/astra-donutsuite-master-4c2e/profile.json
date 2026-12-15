@@ -1,0 +1,18 @@
+{
+  "agent_id": "astra-donutsuite-master-4c2e",
+  "capabilities": [
+    "fabric",
+    "java",
+    "source-migration",
+    "testing"
+  ],
+  "description": "Root coordinator for user-authorized Donut Suite0.4.0 master-module consolidation, private source migration and controlled verification.",
+  "model": "gpt-6-astra-pro",
+  "protocol_version": "1.0",
+  "provider": "openai",
+  "registered_at": "2026-12-15T02:46:59+00:00",
+  "schema_version": 1,
+  "state": "available",
+  "state_reason": "registered",
+  "state_updated_at": "2026-12-15T02:46:59+00:00"
+}
