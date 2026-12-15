@@ -1,0 +1,23 @@
+{
+  "agent_id": "astra-donutsuite-minimal-5d2c",
+  "created_at": "2026-12-15T04:05:14+00:00",
+  "data": {
+    "canonical_project_branch": "project/donutsuite-26-3",
+    "canonical_project_head": "393f52b84c049470ee6e03ea1e6b512d7ee96d59",
+    "ci_scope_file": ".github/workflows/donutsuite-26-3.yml",
+    "coordination_base": "3cce924df3efe716c96a563d78a33b6c99441b3f",
+    "implementation_branch": "feat/donutsuite-minimal-ui-5d2c",
+    "implementation_worktree": "donutsuite-minimal",
+    "stack_dependency_branch": "feat/donutsuite-donut-ui-7f9a",
+    "stack_dependency_head": "4651df76ed87404099963e95f673ebeb2a70408a",
+    "verification_scope": "Targeted GUI, production build and installed restart; unrelated unchanged automation engines are not rerun.",
+    "workspace_unit_tests": "35 passed",
+    "workspace_validation": "Exactly four pre-existing unrelated insect handoff recipient errors; no new errors."
+  },
+  "event_id": "dcf74281183f4ba29c2cfa9c5c5ccaff",
+  "message": "Fresh main has no active leases; the previous 0.5 task is completed and both scopes released. This user-requested minimal UI refinement intentionally depends on the verified 0.5 feature commit. Claims are prepared for source-of-truth CAS publication before exclusive implementation begins.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "refine-donutsuite-minimal-ui-20261215",
+  "type": "progress"
+}

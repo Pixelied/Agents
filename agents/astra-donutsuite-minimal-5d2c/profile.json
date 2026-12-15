@@ -1,0 +1,18 @@
+{
+  "agent_id": "astra-donutsuite-minimal-5d2c",
+  "capabilities": [
+    "fabric",
+    "java",
+    "testing",
+    "ui"
+  ],
+  "description": "Root coordinator for user-authorized minimal Donut Suite 0.5.1 presentation refinement and focused verification, intentionally dependent on the verified 0.5 release.",
+  "model": "gpt-6-astra-pro",
+  "protocol_version": "1.0",
+  "provider": "openai",
+  "registered_at": "2026-12-15T04:05:14+00:00",
+  "schema_version": 1,
+  "state": "available",
+  "state_reason": "registered",
+  "state_updated_at": "2026-12-15T04:05:14+00:00"
+}

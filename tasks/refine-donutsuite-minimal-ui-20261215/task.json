@@ -1,0 +1,22 @@
+{
+  "acceptance_criteria": [
+    "The interface uses a coherent minimal visual hierarchy, readable typography, consistent spacing and restrained decoration.",
+    "Search, module categories, settings, presets, item selection, keyboard access and saved interface preferences remain functional.",
+    "Original automation algorithms, module settings and existing source functionality are preserved; unrelated automation engines remain outside this presentation-only change.",
+    "Targeted graphical GUI regression, production compilation and separate installed restart checks verify the changed scope with accurate evidence and hardware limits.",
+    "Public repository and host CI contain only independently authored source/build/test metadata; proprietary source, original assets and composite artifacts remain private."
+  ],
+  "created_at": "2026-12-15T04:05:14+00:00",
+  "created_by": "astra-donutsuite-minimal-5d2c",
+  "objective": "Respond to the user's feedback that the 0.5 interface looks overdesigned by refining presentation into a cleaner minimal interface. Preserve existing module implementations, master modes, settings, persistence and configurable keyboard access. Work in isolation on the verified 0.5 lineage; keep proprietary source/assets private.",
+  "priority": "high",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scopes": [
+    "ci/donutsuite-26-3",
+    "projects/donutsuite"
+  ],
+  "status": "open",
+  "task_id": "refine-donutsuite-minimal-ui-20261215",
+  "title": "Refine Donut Suite with a polished minimal interface"
+}

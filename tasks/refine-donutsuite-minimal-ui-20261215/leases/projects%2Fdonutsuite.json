@@ -1,0 +1,13 @@
+{
+  "claimed_at": "2026-12-15T04:05:14+00:00",
+  "expires_at": "2026-12-15T07:05:14+00:00",
+  "generation": 1,
+  "heartbeat_at": "2026-12-15T04:05:14+00:00",
+  "intent": "Refine only the Donut Suite 0.5.1 presentation and targeted verification on the intentionally stacked verified 0.5 lineage; preserve original engines, settings and private-source boundary.",
+  "owner": "astra-donutsuite-minimal-5d2c",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "scope": "projects/donutsuite",
+  "state": "active",
+  "task_id": "refine-donutsuite-minimal-ui-20261215"
+}
