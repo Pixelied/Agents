@@ -45,7 +45,8 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
     private Setting<?> draggedNumber;
     private SuiteUi.Rect draggedTrack;
     private ModulePanel activePanel;
-    private static final int MODULE_ROW = 26;
+    private static final int MODULE_ROW = 24;
+    private SuiteUi.Rect themeButton, presetsButton, closeButton;
 
     public DonutSuiteConfigScreen(Screen parent) { this(parent, null); }
     public DonutSuiteConfigScreen(Screen parent, Module selectedModule) {
@@ -72,12 +73,12 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         int w = Math.max(180, Math.min(890, width - marginX*2)), h = Math.max(150, Math.min(540, height - marginY*2));
         frame = new SuiteUi.Rect((width-w)/2, (height-h)/2, w, h);
         narrow = w < 500;
-        fullSidebar = w >= 560;
-        int rail = w >= 720 ? 114 : w >= 560 ? 96 : w >= 380 ? 78 : 57;
+        fullSidebar = w >= 400;
+        int rail = w >= 720 ? 116 : w >= 560 ? 106 : w >= 400 ? 94 : 32;
         sidebarBounds = new SuiteUi.Rect(frame.x()+8, frame.y()+36, rail, frame.h()-56);
         int bodyX = sidebarBounds.right()+12, top = frame.y()+36, bottom = frame.bottom()-20;
         int available = frame.right()-bodyX-12;
-        int listW = narrow ? available : Math.min(214, Math.max(135, (available-16)/3));
+        int listW = narrow ? available : Math.min(220, Math.max(146, (int)((available-16)*.36)));
         searchBounds = new SuiteUi.Rect(bodyX, top, listW, 20);
         listBounds = new SuiteUi.Rect(bodyX, top+44, listW, Math.max(30,bottom-top-44));
         int detailX = narrow ? bodyX : searchBounds.right()+16;
@@ -85,14 +86,17 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         search = addRenderableWidget(SuiteUi.field(font, searchBounds, "Search modules", query, 25));
         search.setResponder(value -> { query=value; moduleScroll.reset(); });
         int buttonY = frame.y()+4;
-        int closeX = frame.right()-32;
-        addRenderableWidget(new SuiteUi.Button(new SuiteUi.Rect(closeX,buttonY,24,20),"Close",false,this::onClose,SuiteIcons.Glyph.X,true));
-        if (frame.w()>=310) addRenderableWidget(new SuiteUi.Button(
-                new SuiteUi.Rect(closeX-74,buttonY,66,20),"Presets",false,
-                ()->Minecraft.getInstance().gui.setScreen(new PresetsScreen(this)),SuiteIcons.Glyph.LAYERS));
-        if (frame.w()>=440) addRenderableWidget(new SuiteUi.Button(
-                new SuiteUi.Rect(closeX-146,buttonY,66,20),GuiPreferences.originalTheme()?"Corz":"Donut",false,
-                ()->{GuiPreferences.toggleAppearance();ModuleManager.saveNow();refresh();},SuiteIcons.Glyph.SLIDERS));
+        int closeX = frame.right()-30;
+        closeButton = new SuiteUi.Rect(closeX,buttonY,22,20);
+        boolean iconHeader = frame.w()<440;
+        int actionWidth = iconHeader?24:66;
+        presetsButton = new SuiteUi.Rect(closeX-actionWidth-4,buttonY,actionWidth,20);
+        themeButton = new SuiteUi.Rect(presetsButton.x()-actionWidth-4,buttonY,actionWidth,20);
+        addRenderableWidget(new SuiteUi.Button(closeButton,"Close",false,this::onClose,SuiteIcons.Glyph.X,true));
+        addRenderableWidget(new SuiteUi.Button(presetsButton,"Presets",false,
+                ()->Minecraft.getInstance().gui.setScreen(new PresetsScreen(this)),SuiteIcons.Glyph.LAYERS,iconHeader));
+        addRenderableWidget(new SuiteUi.Button(themeButton,GuiPreferences.originalTheme()?"Corz":"Donut",false,
+                ()->{GuiPreferences.toggleAppearance();ModuleManager.saveNow();refresh();},SuiteIcons.Glyph.SLIDERS,iconHeader));
         if(selectedModule==null&&!ModuleManager.all().isEmpty())selectedModule=ModuleManager.all().getFirst();
         layoutSettings();
         if(search.isVisible())setInitialFocus(search);else clearFocus();
@@ -137,7 +141,7 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         moduleScroll.update(dt);settingScroll.update(dt);
         if((selectedModule!=null&&selectedModule.panel()!=null)!=hasPanelLayout)layoutSettings();
         hits.clear();activePanel=null;
-        try(SuiteUi.ThemeFrame theme=SuiteUi.beginTheme(g,frame,mouseX,mouseY,partialTick)) {
+        try(SuiteUi.ThemeFrame theme=SuiteUi.beginTheme(g,frame,mouseX,mouseY,partialTick); SuiteIcons.Frame icons=SuiteIcons.begin(g)) {
             theme.background();
             drawHeader(g,mouseX,mouseY);
             drawCategories(g,mouseX,mouseY);
@@ -148,25 +152,25 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
                 drawFilters(g,mouseX,mouseY);
                 drawModules(g,mouseX,mouseY);
             }
+            if(!narrow)line(g,detailBounds.x()-8,frame.y()+36,1,frame.h()-56,SuiteUi.mix(SuiteUi.SURFACE,SuiteUi.BORDER,.55));
             if(!narrow||narrowDetails)drawSettings(g,mouseX,mouseY,partialTick);
             search.setVisible(!narrow||!narrowDetails);settingSearch.setVisible(!narrow||narrowDetails);
             drawFooter(g,mouseX,mouseY);
             theme.flush();
             super.extractRenderState(g,mouseX,mouseY,partialTick);
+            theme.flush();
+            icons.flush();
             theme.foreground();
         }
     }
     private void drawHeader(GuiGraphicsExtractor g,int mx,int my) {
         SuiteIcons.draw(g,SuiteIcons.Glyph.DONUT,frame.x()+11,frame.y()+7,15,SuiteIcons.Tone.ACCENT);
-        SuiteUi.text(g,"DonutSuite",frame.x()+32,frame.y()+7,10.5F,SuiteUi.TEXT);
+        SuiteUi.text(g,SuiteUi.fit("DonutSuite",themeButton.x()-frame.x()-38,10.5F),frame.x()+32,frame.y()+7,10.5F,SuiteUi.TEXT);
         if(frame.w()>530)SuiteUi.text(g,"/ 26.3",frame.x()+109,frame.y()+10,6.8F,SuiteUi.MUTED);
         line(g,frame.x()+10,frame.y()+28,frame.w()-20,1,SuiteUi.mix(SuiteUi.SURFACE,SuiteUi.BORDER,.55));
-        if(frame.w()>=440) {
-            SuiteUi.Rect theme=new SuiteUi.Rect(frame.right()-178,frame.y()+4,66,20);
-            if(theme.contains(mx,my))tooltip(g,GuiPreferences.originalTheme()?"Switch to the Donut theme":"Switch to the original Corz theme",mx,my);
-        }
-        SuiteUi.Rect close=new SuiteUi.Rect(frame.right()-32,frame.y()+4,24,20);
-        if(close.contains(mx,my))tooltip(g,"Close the DonutSuite menu",mx,my);
+        if(themeButton.contains(mx,my))tooltip(g,GuiPreferences.originalTheme()?"Switch to the Donut theme":"Switch to the original Corz theme",mx,my);
+        if(presetsButton.contains(mx,my))tooltip(g,"Save and load presets",mx,my);
+        if(closeButton.contains(mx,my))tooltip(g,"Close DonutSuite",mx,my);
     }
     private void drawFooter(GuiGraphicsExtractor g,int mx,int my) {
         line(g,frame.x()+10,frame.bottom()-17,frame.w()-20,1,SuiteUi.mix(SuiteUi.SURFACE,SuiteUi.BORDER,.6));
@@ -184,7 +188,7 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         if(keyRect.contains(mx,my))tooltip(g,"Change the GUI shortcut in Minecraft Controls",mx,my);
     }
     private void drawCategories(GuiGraphicsExtractor g,int mx,int my) {
-        int step=Math.max(15,Math.min(26,sidebarBounds.h()/(ModuleCategory.values().length+1)));
+        int step=Math.max(10,Math.min(25,sidebarBounds.h()/(ModuleCategory.values().length+1)));
         int rowHeight=step-2;
         categoryRow(g,fullSidebar?"All modules":"All",null,new SuiteUi.Rect(sidebarBounds.x(),sidebarBounds.y(),sidebarBounds.w(),rowHeight),mx,my);
         int y=sidebarBounds.y()+step;
@@ -201,10 +205,12 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         int color=chosen?SuiteUi.TEXT:SuiteUi.MUTED;
         SuiteIcons.Glyph glyph = glyphForCategory(category);
         int iconSize = Math.min(13,Math.max(10,r.h()-7));
-        SuiteIcons.draw(g,glyph,r.x()+8,r.y()+(r.h()-iconSize)/2,iconSize,chosen?SuiteIcons.Tone.ACCENT:SuiteIcons.Tone.MUTED);
-        int labelX=r.x()+iconSize+15;
-        SuiteUi.text(g,SuiteUi.fit(title,Math.max(8,r.right()-labelX-3),7.5F),labelX,r.y()+(r.h()-SuiteUi.lineHeight(7.5F))/2,7.5F,color);
-        if(r.contains(mx,my)&&category!=null)tooltip(g,category.title(),mx,my);
+        SuiteIcons.draw(g,glyph,fullSidebar?r.x()+7:r.x()+(r.w()-iconSize)/2,r.y()+(r.h()-iconSize)/2,iconSize,chosen?SuiteIcons.Tone.ACCENT:SuiteIcons.Tone.MUTED);
+        if(fullSidebar) {
+            int labelX=r.x()+iconSize+13;
+            SuiteUi.text(g,SuiteUi.fit(title,Math.max(8,r.right()-labelX-3),7.7F),labelX,r.y()+(r.h()-SuiteUi.lineHeight(7.7F))/2,7.7F,color);
+        }
+        if(r.contains(mx,my))tooltip(g,category==null?"All modules":category.title(),mx,my);
         hits.add(new Hit("category:"+(category==null?"all":category.name()),r,()->category(category),null));
     }
     private static SuiteIcons.Glyph glyphForCategory(ModuleCategory category) {
@@ -232,9 +238,11 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         int iconSize = 10;
         int textWidth = (int)SuiteUi.width(title,7.3F);
         int groupWidth = iconSize + 4 + textWidth;
-        int left = r.x() + Math.max(2, (r.w()-groupWidth)/2);
-        SuiteIcons.draw(g,glyph,left,r.y()+4,iconSize,active?SuiteIcons.Tone.ACCENT:SuiteIcons.Tone.SUBTLE);
-        SuiteUi.text(g,title,left+14,r.y()+(r.h()-SuiteUi.lineHeight(7.3F))/2,7.3F,active?SuiteUi.TEXT:SuiteUi.MUTED);
+        boolean showText=groupWidth+4<=r.w();
+        int left = r.x() + Math.max(2, (r.w()-(showText?groupWidth:iconSize))/2);
+        SuiteIcons.draw(g,glyph,left,r.y()+4,iconSize,active?SuiteIcons.Tone.ACCENT:SuiteIcons.Tone.MUTED);
+        if(showText)SuiteUi.text(g,title,left+14,r.y()+(r.h()-SuiteUi.lineHeight(7.3F))/2,7.3F,active?SuiteUi.TEXT:SuiteUi.MUTED);
+        if(r.contains(mx,my))tooltip(g,title,mx,my);
         if(active)line(g,r.x()+5,r.bottom()-1,Math.max(2,r.w()-10),1,SuiteUi.ACCENT);
         hits.add(new Hit("filter:"+value.name().toLowerCase(Locale.ROOT),r,()->{filter=value;query="";search.setValue("");moduleScroll.reset();},null));
     }
@@ -246,7 +254,9 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
             revealSelected=false;
         }
         moduleScroll.clamp(Math.max(0,content-listBounds.h()));
+        SuiteUi.flush(g);
         g.enableScissor(listBounds.x(),listBounds.y(),listBounds.right(),listBounds.bottom());
+        SuiteIcons.clip(listBounds);
         if(shownModules.isEmpty()) {
             SuiteUi.text(g,query.isBlank()&&filter==Filter.FAVORITES?"No starred modules":"Nothing here yet",listBounds.x()+6,listBounds.y()+16,9,SuiteUi.TEXT);
             String note=filter==Filter.FAVORITES?"Star modules to add them.":filter==Filter.ACTIVE?"Enabled modules appear here.":"Try another search or category.";
@@ -261,26 +271,26 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
             if(module==selectedModule||over)SuiteUi.rounded(g,r.x(),r.y(),r.w(),r.h(),module==selectedModule?SuiteUi.SELECTED:SuiteUi.HOVER);
             if(module==selectedModule)line(g,r.x(),r.y()+5,1,12,SuiteUi.ACCENT);
             int trailing=module.settingsOnly()?24:50;
-            int iconSize=12;
-            SuiteIcons.draw(g,glyphForCategory(module.category()),r.x()+7,r.y()+6,iconSize,
-                    module==selectedModule?SuiteIcons.Tone.ACCENT:SuiteIcons.Tone.SUBTLE);
             float baseline=r.y()+(r.h()-SuiteUi.lineHeight(8.2F))/2;
-            SuiteUi.text(g,SuiteUi.fit(module.name(),Math.max(14,r.w()-trailing-30),8.2F),r.x()+25,baseline,8.2F,SuiteUi.TEXT);
-            SuiteUi.Rect star=new SuiteUi.Rect(r.right()-trailing,r.y()+2,22,21);
+            int nameWidth=Math.max(8,r.w()-trailing-12);
+            SuiteUi.text(g,SuiteUi.fit(module.name(),nameWidth,8.2F),r.x()+8,baseline,8.2F,module==selectedModule?SuiteUi.TEXT:SuiteUi.mix(SuiteUi.TEXT,SuiteUi.MUTED,.12));
+            SuiteUi.Rect star=new SuiteUi.Rect(r.right()-trailing,r.y(),22,r.h());
             boolean pinned=GuiPreferences.favorite(module.id());
             SuiteIcons.Glyph starIcon=pinned?SuiteIcons.Glyph.STAR_FILLED:SuiteIcons.Glyph.STAR;
-            SuiteIcons.draw(g,starIcon,star.x()+5,star.y()+4,13,pinned?SuiteIcons.Tone.ACCENT:over?SuiteIcons.Tone.MUTED:SuiteIcons.Tone.SUBTLE);
+            SuiteIcons.draw(g,starIcon,star.x()+5,star.y()+(star.h()-12)/2,12,pinned?SuiteIcons.Tone.ACCENT:over?SuiteIcons.Tone.TEXT:SuiteIcons.Tone.MUTED);
             hits.add(new Hit("favorite:"+module.id(),clipped(star,listBounds),()->GuiPreferences.toggleFavorite(module.id()),null));
             if(star.contains(mx,my)&&over)tooltip(g,pinned?"Remove "+module.name()+" from starred":"Star "+module.name(),mx,my);
             if(!module.settingsOnly()) {
-                SuiteUi.Rect toggle=new SuiteUi.Rect(r.right()-26,r.y()+6,22,10);
+                SuiteUi.Rect toggle=new SuiteUi.Rect(r.right()-26,r.y()+(r.h()-10)/2,22,10);
                 SuiteUi.toggle(g,toggle,module.enabled(),over,module);
                 hits.add(new Hit("toggle:"+module.id(),clipped(new SuiteUi.Rect(toggle.x()-2,r.y()+1,26,20),listBounds),()->toggleModule(module),null));
             }
             hits.add(new Hit("module:"+module.id(),clipped(r,listBounds),()->select(module),module.settingsOnly()?null:()->toggleModule(module)));
-            if(over&&!star.contains(mx,my)&&SuiteUi.width(module.name(),8.2F)>r.w()-trailing-30)tooltip(g,module.name(),mx,my);
+            if(over&&!star.contains(mx,my)&&SuiteUi.width(module.name(),8.2F)>nameWidth)tooltip(g,module.name(),mx,my);
         }
+        SuiteUi.flush(g);
         g.disableScissor();
+        SuiteIcons.clip(null);
         if(hovered!=hoveredModule){hoveredModule=hovered;if(hovered!=null)ModuleManager.uiAction(UiAction.HOVER,hovered);}
         SuiteUi.scrollbar(g,listBounds,moduleScroll.current,content);
     }
@@ -290,10 +300,11 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         boolean compact=narrow||detailBounds.h()<220;
         int titleX=x;
         if(narrow) {
-            SuiteUi.Rect back=new SuiteUi.Rect(x,y-2,52,20);
-            SuiteIcons.draw(g,SuiteIcons.Glyph.ARROW_LEFT,x,y+2,12,SuiteIcons.Tone.MUTED);
-            SuiteUi.text(g,"Modules",x+15,y+3,7.2F,back.contains(mx,my)?SuiteUi.TEXT:SuiteUi.MUTED);
-            hits.add(new Hit("back",back,()->{narrowDetails=false;layoutSettings();},null));titleX+=56;
+            SuiteUi.Rect back=new SuiteUi.Rect(x,y-2,20,20);
+            if(back.contains(mx,my))SuiteUi.rounded(g,back.x(),back.y(),back.w(),back.h(),SuiteUi.HOVER);
+            SuiteIcons.draw(g,SuiteIcons.Glyph.ARROW_LEFT,x+3,y+2,12,SuiteIcons.Tone.MUTED);
+            if(back.contains(mx,my))tooltip(g,"Back to modules",mx,my);
+            hits.add(new Hit("back",back,()->{narrowDetails=false;layoutSettings();},null));titleX+=24;
         }
         int controlsX=x+w;
         if(!module.settingsOnly()) {
@@ -318,17 +329,20 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
         if(!compact)SuiteUi.text(g,SuiteUi.fit(module.description(),w,7.2F),x,y+18,7.2F,SuiteUi.MUTED);
         SuiteUi.Rect descriptionBox=new SuiteUi.Rect(titleX,y,Math.max(1,controlsX-titleX),compact?18:30);
         if(descriptionBox.contains(mx,my))tooltip(g,module.description(),mx,my);
+        SuiteUi.Rect statusArea=statusBounds;
         if(module.panel()!=null&&panelBounds==null) {
             SuiteUi.Rect preview=new SuiteUi.Rect(x+w-48,statusBounds.y()-2,48,20);
             rowButton(g,"preview",preview,"Preview",false,mx,my,()->Minecraft.getInstance().gui.setScreen(new ModulePanelScreen(this,module)));
-            statusBounds=new SuiteUi.Rect(statusBounds.x(),statusBounds.y(),w-56,statusBounds.h());
+            statusArea=new SuiteUi.Rect(statusBounds.x(),statusBounds.y(),Math.max(0,w-56),statusBounds.h());
         }
-        drawStatus(g,module.settingsOnly()?new ModuleStatus(ModuleStatus.Tone.IDLE,"Preferences","Changes are saved with your configuration.",-1,List.of()):module.displayStatus(),statusBounds,mx,my);
+        drawStatus(g,module.settingsOnly()?new ModuleStatus(ModuleStatus.Tone.IDLE,"Preferences","Changes are saved with your configuration.",-1,List.of()):module.displayStatus(),statusArea,mx,my);
         fieldSurface(g,settingSearchBounds,settingSearch.isFocused());
         SuiteIcons.draw(g,SuiteIcons.Glyph.SEARCH,settingSearchBounds.x()+7,settingSearchBounds.y()+4,12,SuiteIcons.Tone.SUBTLE);
         buildSettingRows(module);
         settingScroll.clamp(Math.max(0,settingsContent-settingBounds.h()));
+        SuiteUi.flush(g);
         g.enableScissor(settingBounds.x(),settingBounds.y(),settingBounds.right(),settingBounds.bottom());
+        SuiteIcons.clip(settingBounds);
         if(settingRows.isEmpty())SuiteUi.text(g,settingQuery.isBlank()?"No settings for this selection":"No matching settings",settingBounds.x()+6,settingBounds.y()+12,8,SuiteUi.MUTED);
         int rowY=settingBounds.y()-(int)settingScroll.current;
         for(SettingsRow row:settingRows) {
@@ -336,7 +350,9 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
             if(r.bottom()<=settingBounds.y()||r.y()>=settingBounds.bottom())continue;
             if(row.setting()==null)drawGroup(g,module,row,r,mx,my);else drawSetting(g,row.setting(),r,mx,my);
         }
+        SuiteUi.flush(g);
         g.disableScissor();
+        SuiteIcons.clip(null);
         SuiteUi.scrollbar(g,settingBounds,settingScroll.current,settingsContent);
         if(panelBounds!=null&&module.panel()!=null) {
             SuiteUi.flush(g);activePanel=module.panel();
@@ -355,7 +371,7 @@ public class DonutSuiteConfigScreen extends Screen implements ThemedScreen {
             case PAUSED -> SuiteIcons.Glyph.PAUSE;
             default -> SuiteIcons.Glyph.ACTIVITY;
         };
-        SuiteIcons.draw(g,stateIcon,r.x(),r.y()-2,11,state.tone()==ModuleStatus.Tone.IDLE?SuiteIcons.Tone.SUBTLE:SuiteIcons.Tone.ACCENT);
+        SuiteIcons.draw(g,stateIcon,r.x(),r.y()-2,11,state.tone()==ModuleStatus.Tone.IDLE?SuiteIcons.Tone.MUTED:SuiteIcons.Tone.TEXT);
         String heading=needsAttention&&!state.detail().isBlank()?state.title()+": "+state.detail():state.title();
         if(!needsAttention&&state.tone()!=ModuleStatus.Tone.IDLE&&!state.metrics().isEmpty())
             heading+="  ·  "+state.metrics().stream().limit(2).map(m->m.label()+" "+m.value()).collect(java.util.stream.Collectors.joining("  ·  "));
