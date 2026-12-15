@@ -115,7 +115,7 @@ final class SettingEditorScreen extends Screen implements ThemedScreen {
         long now = System.nanoTime(); scroll.update(lastFrame == 0 ? 1.0 / 60 : Math.min(0.1, (now - lastFrame) / 1.0E9)); lastFrame = now;
         try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, partial)) {
         theme.background();
-        SuiteUi.text(g, SuiteUi.fit(font, setting.label(), box.w() - 32), box.x() + 16, box.y() + 16, SuiteUi.TEXT);
+        SuiteUi.text(g, SuiteUi.fit(setting.label(), box.w() - 32, 13), box.x() + 16, box.y() + 13, 13, SuiteUi.TEXT);
         String hint = rangeMode ? "Set both limits. The original setting validates and bounds the range."
                 : listMode ? "One entry per line. Empty lines are ignored."
                 : setting.editor() == Setting.Editor.JSON ? "Structured setting · edit valid JSON; its original validation still applies."
@@ -131,6 +131,7 @@ final class SettingEditorScreen extends Screen implements ThemedScreen {
             SuiteUi.text(g, count + " entries", field.x(), field.y() - 14, SuiteUi.ACCENT);
         }
         if (!error.isEmpty()) SuiteUi.text(g, SuiteUi.fit(font, error, box.w() - 32), box.x() + 16, box.bottom() - 58, SuiteUi.ERROR);
+        theme.flush();
         super.extractRenderState(g, mx, my, partial);
         theme.foreground();
         }
@@ -147,7 +148,7 @@ final class SettingEditorScreen extends Screen implements ThemedScreen {
             if (row.bottom() <= choices.y() || row.y() >= choices.bottom()) continue;
             boolean selected = setting.serialize().getAsString().equals(value);
             SuiteUi.rounded(g, row.x(), row.y(), row.w(), row.h(), selected ? SuiteUi.SELECTED : row.contains(mx, my) ? SuiteUi.HOVER : SuiteUi.PANEL);
-            SuiteUi.label(g, (selected ? "✓ " : "") + value, row, selected ? SuiteUi.ACCENT : SuiteUi.TEXT);
+            SuiteUi.label(g, (selected ? "› " : "") + value, row, selected ? SuiteUi.ACCENT : SuiteUi.TEXT);
             choiceHits.add(new ChoiceHit(row, value));
         }
         g.disableScissor();
@@ -163,7 +164,7 @@ final class SettingEditorScreen extends Screen implements ThemedScreen {
         SuiteUi.rounded(g, slider.x(), slider.y(), (int)(slider.w() * f), slider.h(), SuiteUi.ACCENT);
         SuiteUi.text(g, SuiteUi.numberText(setting.minimum()), slider.x(), slider.bottom() + 8, SuiteUi.MUTED);
         String max = SuiteUi.numberText(setting.maximum());
-        SuiteUi.text(g, max, slider.right() - font.width(max), slider.bottom() + 8, SuiteUi.MUTED);
+        SuiteUi.text(g, max, slider.right() - SuiteUi.width(max, SuiteUi.BODY), slider.bottom() + 8, SuiteUi.BODY, SuiteUi.MUTED);
         SuiteUi.text(g, "Step " + SuiteUi.numberText(setting.increment()), slider.x(), slider.bottom() + 26, SuiteUi.MUTED);
     }
 
@@ -191,6 +192,7 @@ final class SettingEditorScreen extends Screen implements ThemedScreen {
 
     private void drawColors(GuiGraphicsExtractor g) {
         colorBars.clear();
+        SuiteUi.flush(g);
         int previewX = box.right() - 66, previewY = field.bottom() + 12;
         for (int y = 0; y < 6; y++) for (int x = 0; x < 6; x++) g.fill(previewX + x * 7, previewY + y * 7, previewX + x * 7 + 7, previewY + y * 7 + 7, (x + y) % 2 == 0 ? 0xFFDDDDDD : 0xFF777777);
         g.fill(previewX, previewY, previewX + 42, previewY + 42, previewColor);

@@ -37,6 +37,7 @@ public final class ConfigManager {
     }
 
     static void apply(JsonObject root, List<Module> modules) {
+        GuiPreferences.load(root.get("interface"));
         if (!root.has("modules") || !root.get("modules").isJsonObject()) return;
         ModuleManager.applyConfiguration(() -> applyEntries(root.getAsJsonObject("modules"), modules));
     }
@@ -100,6 +101,7 @@ public final class ConfigManager {
     static JsonObject snapshot(List<Module> modules, JsonObject previous) {
         JsonObject root = previous.deepCopy();
         root.addProperty("schema", 3);
+        root.add("interface", GuiPreferences.snapshot(previous.get("interface")));
         JsonObject moduleData = root.has("modules") && root.get("modules").isJsonObject()
                 ? root.getAsJsonObject("modules") : new JsonObject();
         for (Module module : configurationEntries(modules)) {

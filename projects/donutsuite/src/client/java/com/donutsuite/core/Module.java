@@ -59,7 +59,7 @@ public abstract class Module {
         return conflictGroups().stream().anyMatch(other.conflictGroups()::contains);
     }
     public com.donutsuite.ui.ModulePanel panel() { return null; }
-    public String searchText() { return name + " " + description; }
+    public String searchText() { return id + " " + name + " " + description; }
 
     public final void setEnabled(boolean enabled) {
         if (ModuleManager.routeState(this, enabled)) return;
@@ -85,4 +85,7 @@ public abstract class Module {
     public void tick(Minecraft client) { }
 
     public String stateLabel() { return enabled ? "ON" : "OFF"; }
+    public ModuleStatus displayStatus() {
+        return enabled ? ModuleStatus.running("Enabled", "") : ModuleStatus.idle("");
+    }
 }

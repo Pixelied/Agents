@@ -237,6 +237,19 @@ public class MasterModule extends Module {
         return members.stream().filter(Module::enabled).map(Module::stateLabel).filter(s -> !s.equals("ON"))
                 .findFirst().orElse("ON");
     }
+    @Override public ModuleStatus displayStatus() {
+        List<Module> selected = selectedMembers();
+        if (selected.size() == 1) return selected.getFirst().displayStatus();
+        long running = selected.stream().filter(Module::enabled).count();
+        if (enabled()) {
+            ModuleStatus issue = selected.stream().map(Module::displayStatus)
+                    .filter(s -> s.tone() == ModuleStatus.Tone.ERROR || s.tone() == ModuleStatus.Tone.WARNING)
+                    .findFirst().orElse(null);
+            if (issue != null) return issue;
+            return ModuleStatus.running(running + " methods active", "Each selected method keeps its original settings.");
+        }
+        return ModuleStatus.idle(selected.isEmpty() ? "Choose a method below." : selected.size() + " methods selected");
+    }
     @Override public String searchText() {
         return super.searchText() + " " + members.stream().map(m -> m.name() + " " + m.id()).collect(java.util.stream.Collectors.joining(" "));
     }

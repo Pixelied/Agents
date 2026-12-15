@@ -139,4 +139,11 @@ tasks.register('hostMasterModuleTest', JavaExec) {
     classpath = sourceSets.hostTest.runtimeClasspath
     mainClass = 'com.donutsuite.core.MasterModuleTest'
 }
-tasks.named('check') { dependsOn tasks.named('hostPersistenceTest'), tasks.named('hostMasterModuleTest') }
+tasks.register('hostGuiPreferencesTest', JavaExec) {
+    dependsOn tasks.named('compileHostTestJava')
+    classpath = sourceSets.hostTest.runtimeClasspath
+    mainClass = 'com.donutsuite.core.GuiPreferencesPreservationTest'
+}
+tasks.named('check') {
+    dependsOn tasks.named('hostPersistenceTest'), tasks.named('hostMasterModuleTest'), tasks.named('hostGuiPreferencesTest')
+}

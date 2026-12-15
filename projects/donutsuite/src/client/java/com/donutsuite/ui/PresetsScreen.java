@@ -60,7 +60,7 @@ final class PresetsScreen extends Screen implements ThemedScreen {
         rows.clear();
         try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, dt)) {
         theme.background();
-        SuiteUi.text(g, "PRESETS", box.x() + 16, box.y() + 17, SuiteUi.TEXT);
+        SuiteUi.text(g, "Presets", box.x() + 16, box.y() + 13, 14, SuiteUi.TEXT);
         SuiteUi.text(g, SuiteUi.fit(font, "Module states, keybinds and every setting, saved together.", box.w() - 32), box.x() + 16, box.y() + 36, SuiteUi.MUTED);
         SuiteUi.rounded(g, field.x(), field.y(), field.w(), field.h(), SuiteUi.PANEL);
         g.enableScissor(list.x(), list.y(), list.right(), list.bottom());
@@ -79,6 +79,7 @@ final class PresetsScreen extends Screen implements ThemedScreen {
         }
         g.disableScissor(); SuiteUi.scrollbar(g, list, scroll.current, presets.size() * 34);
         if (!message.isBlank()) SuiteUi.text(g, SuiteUi.fit(font, message, box.w() - 32), box.x() + 16, box.bottom() - 63, failed ? SuiteUi.ERROR : SuiteUi.GOOD);
+        theme.flush();
         super.extractRenderState(g, mx, my, dt);
         theme.foreground();
         }

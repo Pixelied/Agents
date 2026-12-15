@@ -24,5 +24,9 @@ public final class HostClientGameTest implements FabricClientGameTest {
             System.out.println("[HOST TEST] PASS loaded resources, provider registry, Mod Menu and 20 rendered GUI ticks; source modules=" + ModuleManager.all().size());
         });
         context.setScreen(TitleScreen::new);
+        try (var world = context.worldBuilder().setUseConsistentSettings(true).create()) {
+            GuiShortcutClientTest.runInWorld(context);
+        }
+        context.waitForScreen(TitleScreen.class);
     }
 }

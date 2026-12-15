@@ -20,6 +20,12 @@ lookups, callbacks and settings. Each group appears once in the interface and
 owns one keybind. Its modes can select one implementation or several compatible
 ones; changing a mode releases previous controls before starting the new sources.
 
+Version 0.5 adds the Donut presentation: a warm dark palette, cream text,
+strawberry accents, a category rail, pinned and active filters, collapsible
+setting groups, and live module status. The provider can draw text and rounded
+surfaces using its original renderer. The complete original appearance remains
+selectable. Interface preferences are stored separately from module settings.
+
 The supplied original clients and their adapted Java, shaders, textures and fonts
 remain private. Both original archives declare All-Rights-Reserved. The public
 MIT license covers this independently authored host only. See
@@ -44,7 +50,7 @@ python3 ci/check_parity.py porting/feature-parity.json
 To compile a locally supplied private source overlay:
 
 ```sh
-gradle --no-daemon -PdonutsuitePrivatePort=/absolute/path/to/private-port -Pmod_version=0.4.0-source-port clean build
+gradle --no-daemon -PdonutsuitePrivatePort=/absolute/path/to/private-port -Pmod_version=0.5.0-source-port clean build
 ```
 
 The overlay contains `src/main/java`, `src/main/resources`, a
@@ -65,6 +71,14 @@ visibility conditions, action buttons and extra persisted state supplied by the
 provider. Dedicated editors handle numbers, colors, ranges, JSON, lists and
 keyboard or mouse binds. Large setting collections scroll and reflow with window
 size; custom source panels can be opened through the same interface.
+
+Change the GUI shortcut in **Options → Controls → Key Binds → Donut Suite**.
+The footer shows its current binding and opens the native editor when clicked.
+Queued GUI presses are drained while another screen owns input, so typing in an
+editor or capturing a new binding does not open another copy of the interface.
+Ctrl/Cmd+F focuses search. Pins, collapsed groups, the last selected module and
+Donut/original appearance persist with the configuration and presets. Loading a
+legacy preset without interface metadata leaves those preferences intact.
 
 Grouped modules remain searchable by their former names and IDs. A mode shows
 its applicable original settings, with live bindings to the source owners. The
@@ -100,11 +114,12 @@ owner until pending swaps are finished.
 
 ## Verification
 
-`gradle build` runs the independent atomic persistence and master-module
-regressions. Public CI also
+`gradle build` runs the independent atomic persistence, interface preservation
+and master-module regressions. Public CI also
 validates JAR metadata and the parity-ledger structure, then starts the host,
 opens its actual Mod Menu configuration screen and captures it under separate
-OpenGL and Vulkan jobs. Each graphics job checks the backend Minecraft actually
+OpenGL and Vulkan jobs, then exercises native GUI shortcut rebinding and
+options persistence in a controlled world. Each graphics job checks the backend Minecraft actually
 selected; a requested backend that silently falls back does not count as a pass.
 
 The private source tests exercise real integrated Minecraft worlds, original

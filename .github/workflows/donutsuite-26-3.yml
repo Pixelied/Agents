@@ -1,7 +1,7 @@
 name: Donut Suite 26.3 host validation
 on:
   push:
-    branches: [project/donutsuite-26-3, feat/donutsuite-source-port-93d7, feat/donutsuite-complete-port-a61f, 'feat/donutsuite-master-modules-*']
+    branches: [project/donutsuite-26-3, feat/donutsuite-source-port-93d7, feat/donutsuite-complete-port-a61f, 'feat/donutsuite-master-modules-*', 'feat/donutsuite-donut-ui-*']
     paths:
       - 'projects/donutsuite/**'
       - '.github/workflows/donutsuite-26-3.yml'
@@ -59,7 +59,7 @@ jobs:
           cache-read-only: false
       - name: Install virtual display and software graphics
         run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers libgl1-mesa-dri libegl1 libflite1
-      - name: Test resource-loaded Mod Menu GUI on the requested backend
+      - name: Test resource-loaded GUI and keyboard access on the requested backend
         shell: bash
         env:
           DONUTSUITE_TEST_BACKEND: ${{ matrix.backend }}
@@ -68,8 +68,9 @@ jobs:
           ALSOFT_DRIVERS: 'null'
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1280x800x24 +extension GLX' timeout 180s gradle --no-daemon -PdonutsuiteClientTests runClient --args="--width 1280 --height 800 --graphicsBackend ${DONUTSUITE_TEST_BACKEND}" 2>&1 | tee runtime-host.txt
+          xvfb-run -a -s '-screen 0 1280x800x24 +extension GLX' timeout 300s gradle --no-daemon -PdonutsuiteClientTests runClient --args="--width 1280 --height 800 --graphicsBackend ${DONUTSUITE_TEST_BACKEND}" 2>&1 | tee runtime-host.txt
           grep -F '[HOST TEST] PASS loaded resources' runtime-host.txt
+          grep -F '[HOST TEST] PASS GUI shortcut:' runtime-host.txt
           if [ "$DONUTSUITE_TEST_BACKEND" = OPENGL ]; then
             grep -F 'Using graphics backend OpenGL' runtime-host.txt
           else

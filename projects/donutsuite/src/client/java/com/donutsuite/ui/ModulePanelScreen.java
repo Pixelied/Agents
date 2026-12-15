@@ -21,8 +21,10 @@ final class ModulePanelScreen extends Screen implements ThemedScreen {
         try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, new SuiteUi.Rect(8,8,width-16,height-16), mx, my, dt)) {
         theme.background();
         SuiteUi.text(g, module.name() + " · Preview", 16, 22, SuiteUi.TEXT);
+        theme.flush();
         if (module.panel() != null) module.panel().extract(g, panel.x(), panel.y(), panel.w(), panel.h(), mx, my, dt);
         else SuiteUi.text(g, "Enable the module's panel setting to show its preview.", 16, 60, SuiteUi.MUTED);
+        theme.flush();
         super.extractRenderState(g, mx, my, dt);
         theme.foreground();
         }

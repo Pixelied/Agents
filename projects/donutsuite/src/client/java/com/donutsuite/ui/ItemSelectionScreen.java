@@ -173,13 +173,14 @@ public final class ItemSelectionScreen extends Screen implements ThemedScreen {
         lastFrame = now;
         try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, partial)) {
             theme.background();
-            SuiteUi.text(g, SuiteUi.fit(font, setting.label(), box.w() - 24), box.x() + 12, box.y() + 13, SuiteUi.TEXT);
+            SuiteUi.text(g, SuiteUi.fit(setting.label(), box.w() - 24, 13), box.x() + 12, box.y() + 11, 13, SuiteUi.TEXT);
             if (box.h() >= 300) SuiteUi.text(g, SuiteUi.fit(font, "Choose items, then Apply. Search also accepts registry IDs.", box.w() - 24),
                     box.x() + 12, box.y() + 31, SuiteUi.MUTED);
             SuiteUi.rounded(g, searchBounds.x(), searchBounds.y(), searchBounds.w(), searchBounds.h(), SuiteUi.PANEL);
             String status = error.isEmpty() ? selected.size() + " selected · " + filtered.size() + " shown" : error;
             SuiteUi.text(g, SuiteUi.fit(font, status, box.w() - 24), box.x() + 12, box.bottom() - 53, error.isEmpty() ? SuiteUi.MUTED : SuiteUi.ERROR);
-            super.extractRenderState(g, mx, my, partial);
+            theme.flush();
+        super.extractRenderState(g, mx, my, partial);
             theme.foreground();
         }
     }
@@ -236,10 +237,12 @@ public final class ItemSelectionScreen extends Screen implements ThemedScreen {
                 for (int i = firstRow * columns; i < Math.min(filtered.size(), lastRow * columns); i++) {
                     SuiteUi.Rect cell = cell(i);
                     boolean chosen = selected.contains(filtered.get(i).id());
-                    SuiteUi.rounded(g, cell.x(), cell.y(), cell.w(), cell.h(), chosen ? SuiteUi.SELECTED : i == hovered ? SuiteUi.HOVER : SuiteUi.PANEL);
-                    if (isFocused() && i == cursor) g.outline(cell.x(), cell.y(), cell.w(), cell.h(), SuiteUi.ACCENT);
+                    int background = chosen ? SuiteUi.SELECTED : i == hovered ? SuiteUi.HOVER : SuiteUi.PANEL;
+                    if (isFocused() && i == cursor) SuiteUi.bordered(g, cell, background, SuiteUi.ACCENT);
+                    else SuiteUi.rounded(g, cell.x(), cell.y(), cell.w(), cell.h(), background);
                 }
                 // Native items have a separate renderer. Keep their models after every row background.
+                SuiteUi.flush(g);
                 g.nextStratum();
                 for (int i = firstRow * columns; i < Math.min(filtered.size(), lastRow * columns); i++) {
                     Entry entry = filtered.get(i);
@@ -250,8 +253,8 @@ public final class ItemSelectionScreen extends Screen implements ThemedScreen {
                     SuiteUi.text(g, SuiteUi.fit(font, entry.name(), textWidth), cell.x() + 32, cell.y() + 10, entry.unavailable() ? SuiteUi.ERROR : SuiteUi.TEXT);
                     SuiteUi.text(g, SuiteUi.fit(font, entry.id(), textWidth), cell.x() + 32, cell.y() + 24, SuiteUi.MUTED);
                     int checkX = cell.right() - 22, checkY = cell.y() + 14;
-                    g.outline(checkX, checkY, 13, 13, selected.contains(entry.id()) ? SuiteUi.ACCENT : SuiteUi.BORDER);
-                    if (selected.contains(entry.id())) g.fill(checkX + 3, checkY + 3, checkX + 10, checkY + 10, SuiteUi.ACCENT);
+                    SuiteUi.bordered(g, new SuiteUi.Rect(checkX, checkY, 13, 13), SuiteUi.PANEL, selected.contains(entry.id()) ? SuiteUi.ACCENT : SuiteUi.BORDER);
+                    if (selected.contains(entry.id())) SuiteUi.rounded(g, checkX + 3, checkY + 3, 7, 7, 2, SuiteUi.ACCENT);
                 }
                 if (filtered.isEmpty()) SuiteUi.text(g, SuiteUi.fit(font,
                         selectedOnly ? "No selected items match this search." : "No items match this search.", viewport.w() - 16),

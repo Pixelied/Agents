@@ -29,10 +29,11 @@ final class KeybindCaptureScreen extends Screen implements ThemedScreen {
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         try (SuiteUi.ThemeFrame theme = SuiteUi.beginTheme(g, box, mx, my, dt)) {
         theme.background();
-        SuiteUi.text(g, "PRESS A KEY OR MOUSE BUTTON", box.x() + 16, box.y() + 18, SuiteUi.ACCENT);
+        SuiteUi.text(g, "Set a shortcut", box.x() + 16, box.y() + 14, 14, SuiteUi.TEXT);
         SuiteUi.text(g, SuiteUi.fit(font, label, box.w() - 32), box.x() + 16, box.y() + 43, SuiteUi.TEXT);
-        SuiteUi.text(g, "Current: " + InputBindings.label(previous), box.x() + 16, box.y() + 66, SuiteUi.MUTED);
+        SuiteUi.text(g, "Press a key or mouse button. Current: " + InputBindings.label(previous), box.x() + 16, box.y() + 66, SuiteUi.MUTED);
         SuiteUi.text(g, "Escape cancels. Backspace clears.", box.x() + 16, box.y() + 88, SuiteUi.MUTED);
+        theme.flush();
         super.extractRenderState(g, mx, my, dt);
         theme.foreground();
         }
