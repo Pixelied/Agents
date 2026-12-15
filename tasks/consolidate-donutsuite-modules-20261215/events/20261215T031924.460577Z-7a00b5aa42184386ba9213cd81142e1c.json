@@ -1,0 +1,77 @@
+{
+  "agent_id": "astra-donutsuite-master-4c2e",
+  "created_at": "2026-12-15T03:19:24+00:00",
+  "data": {
+    "controlled_verification": "Master suites passed 8 cases/5604 assertions on each backend against v2; final v3 changed only inventory sell progress guards outside their covered code. Final v3 AutoSell passed 14 cases/508 assertions. Production JAR was separately loaded by nondevelopment Fabric for Vulkan write then OpenGL read, preserving the requested master settings and bindings.",
+    "limits": [
+      "Linux software graphics; Apple Silicon hardware not tested.",
+      "Controlled server-contract tests, not current live DonutSMP acceptance.",
+      "Original functionality remains compiled or scoped-tested in the ledger; no complete parity claim.",
+      "Unrelated Gooba Freecam float normalization observed across restart; no blanket config file-equality claim."
+    ],
+    "private_evidence": [
+      {
+        "path": "test-results/master04/production-build.log",
+        "sha256": "acc87daffaca928c3d87086b2daf7bce9fa31271864bc847518c8f175ee3ca78"
+      },
+      {
+        "path": "test-results/master04/production-jar-verification.json",
+        "sha256": "ee23db2aab4b26700e317447243e353e541cfb722a30442dbf02dbea8d7bec45"
+      },
+      {
+        "path": "test-results/master04/autosell-opengl3.log",
+        "sha256": "2b5d7c928497cdad6fc454e568735b4453e4d349a12301b9375fd78f4cf7542b"
+      },
+      {
+        "path": "test-results/master04/master-vulkan2.log",
+        "sha256": "07bdb7c4d727b3ba198d1a608418d72034a9b16783a4feaecbdcc981a0723d72"
+      },
+      {
+        "path": "test-results/master04/master-opengl2.log",
+        "sha256": "753333c454a9f218682ca7a090397d37fc1c14f3d546a4d974dd7e358514b9db"
+      },
+      {
+        "path": "test-results/master04/installed-jar-results.json",
+        "sha256": "239eb952729f1bf0ad889fa758553bb54ada97a273f7e2612d92613b8eb4e472"
+      }
+    ],
+    "private_installable_jar_sha256": "0ac8c929e778ffcdc7f4f168a4cdfdbf5bfe0028181df619d979c9ac31fc9d50",
+    "private_production_source_revision": "sha256:5e387bd7577d32a1e67e5cb8ed4702ff8f947b369372365868e1c6b729bc89fa",
+    "public_branch": "feat/donutsuite-master-modules-4c2e",
+    "public_ci_jobs": [
+      {
+        "conclusion": "success",
+        "id": 152232625137,
+        "name": "build-host",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 152233111175,
+        "name": "runtime-host (VULKAN)",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 152233111238,
+        "name": "runtime-host (OPENGL)",
+        "status": "completed"
+      }
+    ],
+    "public_ci_url": "https://github.com/Pixelied/Agents/actions/runs/49453515636",
+    "public_commit": "c82888c1c184cacef7846d2e9471b02974e5748a",
+    "public_scope": "15 independently authored host, test, build and metadata files; no proprietary code, assets or composite JAR uploaded.",
+    "registry": {
+      "masters": 10,
+      "original_implementations": 73,
+      "visible_entries": 45
+    },
+    "workspace_verification": "35 unit tests passed. Full validator still fails on the same four pre-existing unrelated insect handoff recipient references; no task records cause validation errors."
+  },
+  "event_id": "7a00b5aa42184386ba9213cd81142e1c",
+  "message": "Completed source-preserving master consolidation, selective inventory/chest selling, private production and installed-JAR checks, and exact-commit public host CI. Scope and remaining limits are recorded explicitly.",
+  "protocol_version": "1.0",
+  "schema_version": 1,
+  "task_id": "consolidate-donutsuite-modules-20261215",
+  "type": "verification"
+}
